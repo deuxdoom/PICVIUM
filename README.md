@@ -56,7 +56,7 @@ PICVIUM은 사진·그래픽·카메라 RAW·벡터·문서 이미지를 한 창
 
 이 저장소는 배포 안내용이며 앱 소스는 공개하지 않습니다. 실행 파일은 [GitHub 릴리스](https://github.com/deuxdoom/PICVIUM/releases)로 배포합니다.
 
-**1.0.6 (2026-11-03)**: 일괄 레시피·AI, 주석·워터마크·캔버스, 2~4장 동기 비교, 확장 메타데이터, 애니메이션 제어와 JPEG XL 저장을 추가했습니다. 색 관리·정렬·폴더 자동 갱신·슬라이드쇼·파일 관리와 뷰어 안의 회전·모자이크, 메뉴 자동 숨김도 제공합니다. PDF는 가로 폭에 맞춰 맨 위부터 열고 긴 PDF의 확대 선명도를 개선했습니다. 설치형 Setup과 Portable ZIP을 제공합니다.
+**[1.0.7](https://github.com/deuxdoom/PICVIUM/releases/tag/1.0.7) · 2026-12-13** · 확대 위치를 유지한 채 모자이크를 적용하고 자주 쓰는 명령에 단축키를 지정할 수 있습니다. 기능별 도움말과 HDR 사진의 SDR 표시도 추가했습니다. [다운로드](#usage)
 
 PICVIUM은 사진을 뜻하는 **PIC**과 한국어 **비움**에서 출발했습니다. 쌓인 사진을 돌아보고, 필요한 만큼 다듬으며 남기고 싶은 순간에 집중하도록 돕습니다.
 
@@ -66,7 +66,7 @@ PICVIUM은 사진을 뜻하는 **PIC**과 한국어 **비움**에서 출발했�
 
 ## 💻 시스템 요구 사항
 
-- Windows 10/11 64비트. macOS·Linux 버전은 준비 중입니다.
+- Windows 10/11 64비트용 설치형과 포터블을 제공합니다.
 - .NET 10 런타임이 `lib/dotnet/`에 포함되어 있어 따로 설치할 필요가 없습니다.
 - PDF, EPS, X3F, GPR 보기와 AI 업스케일은 Windows x64용 구성 요소를 사용합니다. AI 업스케일에는 Vulkan GPU가 추가로 필요합니다.
 - 이미지 처리는 모두 내 PC에서 이루어지며, 이미지를 외부로 보내지 않습니다.
@@ -83,6 +83,7 @@ PICVIUM은 사진을 뜻하는 **PIC**과 한국어 **비움**에서 출발했�
 - 같은 폴더의 이전·다음·처음·마지막 이미지 이동과 폴더 썸네일 줄(도구 모음 버튼으로 켜고 끄기)
 - GIF·APNG·WebP·JPEG XL 애니메이션 재생, 여러 페이지 파일(TIFF·PDF 등)의 페이지 이동
 - EXIF 방향은 한 번만 적용해 이중 회전이 없습니다.
+- PQ·HLG 신호를 확인한 AVIF·HEIC 사진은 SDR로 톤 매핑하고, 지원하는 Ultra HDR JPEG는 내장 SDR 이미지를 표시합니다. 저장한 사본은 SDR입니다. HDR 원본을 따로 보관하세요.
 
 ### 정보
 
@@ -92,9 +93,13 @@ PICVIUM은 사진을 뜻하는 **PIC**과 한국어 **비움**에서 출발했�
 
 ### 편집과 저장
 
-**1.0.6 · 2026-11-03: 주석·워터마크·캔버스·테두리와 편집 레시피를 추가하고, 뷰어에서도 회전·모자이크를 바로 적용할 수 있습니다. 아래 화면은 1.0.2에서 촬영했습니다.**
+아래 화면은 1.0.2에서 촬영했습니다.
 
-뷰어의 회전 버튼이나 **L/R**로 바로 회전하고, **도구 → 모자이크**로 영역을 선택해 적용할 수 있습니다. **Ctrl+Z/Y**로 되돌리고 **Ctrl+S**로 저장하며, 원본 덮어쓰기는 확인 후 진행합니다. **보기 → 메뉴 자동 숨김**은 Alt/F10 또는 상단 마우스 접근으로 다시 엽니다.
+뷰어의 **도구 → 모자이크** 또는 우클릭 메뉴에서 모자이크를 켜세요. 강도를 정하고 가릴 부분을 드래그한 뒤 놓으면 한 번 적용됩니다. 휠로 확대·축소하고, 휠 버튼을 누른 채 끌어 위치를 바꿉니다. 드래그 중 **Esc**로 취소하거나 적용 후 **Ctrl+Z**로 되돌릴 수 있습니다. 편집 창에서 좌표를 직접 입력했다면 영역을 조정한 뒤 **적용**을 누릅니다.
+
+**저장**은 확인한 뒤 원본을 덮어씁니다. 사본을 만들려면 **다른 이름으로 저장(Ctrl+S)**에서 새 이름을 고르세요. 다중 페이지나 애니메이션에서 한 장을 편집했다면 원본과 다른 파일로 저장해야 합니다.
+
+뷰어의 **L/R**은 좌우 회전, **Ctrl+Y**는 다시 실행입니다. **보기 → 메뉴 자동 숨김**은 Alt/F10 또는 상단 마우스 접근으로 다시 엽니다.
 
 제목줄의 **편집 모드** 또는 **Ctrl+E**로 독립 편집 창을 엽니다. 도구를 골라 미리 보고 **적용**한 뒤, **다른 이름으로 저장**으로 결과를 저장합니다.
 
@@ -125,7 +130,8 @@ PICVIUM은 사진을 뜻하는 **PIC**과 한국어 **비움**에서 출발했�
 ### 사용자 지정과 Windows 연동
 
 - 도구 모음 사용자 지정(명령 추가·제거·순서·구분선, 아이콘 옆 이름 표시)과 [아이콘 테마](#-아이콘-테마)
-- 명령 검색(`Ctrl+Shift+P`), 단축키 목록(`F1`)
+- `Ctrl+Shift+P`로 명령을 검색합니다. 뷰어의 `F1`에서 명령별 단축키를 지정하거나 해제하고, 키 충돌을 확인하거나 기본값을 복원할 수 있습니다.
+- **도움말 → 기능별 도움말**에서 메뉴 위치와 사용법, 저장 조건을 검색합니다. 편집 창에서 `F1`을 누르면 현재 도구의 설명이 열립니다.
 - 한국어·English·Español·日本語·简体中文·繁體中文·Français·Italiano·Русский, 재시작 없이 바로 전환
 - 사용자 단위 파일 연결(관리자 권한 불필요), 바탕화면으로 설정, 파일 위치 열기, 휴지통으로 삭제
 - 이미 열린 창에서 새 파일을 여는 단일 실행, 설치형·포터블 배포
@@ -171,12 +177,10 @@ PICVIUM은 사진을 뜻하는 **PIC**과 한국어 **비움**에서 출발했�
 
 ## 🚀 다운로드 및 실행
 
-**PICVIUM 1.0.6 · 2026-11-03 · Windows x64**
+**현재 공개 버전 1.0.7 · 2026-12-13 · Windows x64** · [전체 변경 기록](CHANGELOG.md)
 
-일괄 작업·편집 장식·이미지 비교·저장 옵션을 확장했습니다. [변경 내용](CHANGELOG.md)을 확인하세요.
-
-1. 설치형은 `PICVIUM_v106_Setup.exe`를 실행합니다. 기본 위치는 `C:\Program Files\PICVIUM`이며 변경할 수 있습니다(관리자 권한 필요).
-2. 포터블은 `PICVIUM_v106_Portable.zip` 전체를 원하는 폴더에 풀고 `Picvium.exe`를 실행합니다.
+1. 설치형은 `PICVIUM_v107_Setup.exe`를 실행합니다. 기본 위치는 `C:\Program Files\PICVIUM`이며 변경할 수 있습니다(관리자 권한 필요).
+2. 포터블은 `PICVIUM_v107_Portable.zip` 전체를 원하는 폴더에 풀고 `Picvium.exe`를 실행합니다.
 
 최근 파일·폴더·대상 경로는 설정에 각각 최대 12개 저장되며 파일 메뉴에서 지울 수 있습니다. JPEG 방향 태그 회전은 확인 후 원본을 변경하며 방향 태그를 지원하는 앱에서 보입니다.
 
@@ -184,13 +188,13 @@ PICVIUM은 사진을 뜻하는 **PIC**과 한국어 **비움**에서 출발했�
 
 | 파일 | 크기(바이트) | SHA-256 |
 | --- | ---: | --- |
-| [PICVIUM_v106_Setup.exe](https://github.com/deuxdoom/PICVIUM/releases/download/1.0.6/PICVIUM_v106_Setup.exe) | 121,125,556 | `2D2BC6AD730995A2B14BE9A69EA8EAB90BB63E4A19E82AF05BBF5CE3ED21BBDF` |
-| [PICVIUM_v106_Portable.zip](https://github.com/deuxdoom/PICVIUM/releases/download/1.0.6/PICVIUM_v106_Portable.zip) | 141,412,026 | `7075766117C08B9035F09EF9B63AC03BBE162DAAC1B5CD571B7D9F20F9FCDBC5` |
+| [PICVIUM_v107_Setup.exe](https://github.com/deuxdoom/PICVIUM/releases/download/1.0.7/PICVIUM_v107_Setup.exe) | 121,234,280 | `C233214135A0ABDC5A5D4C57B9C7690BA10B887602688F8BEF8EA1B2480819C0` |
+| [PICVIUM_v107_Portable.zip](https://github.com/deuxdoom/PICVIUM/releases/download/1.0.7/PICVIUM_v107_Portable.zip) | 141,573,545 | `E5C49C134F40CF5557A2197EE5251753B91FB875A910EEE6E53DAA593D7115B2` |
 
-[릴리스 노트](https://github.com/deuxdoom/PICVIUM/releases/tag/1.0.6) · [SHA256SUMS.txt](https://github.com/deuxdoom/PICVIUM/releases/download/1.0.6/SHA256SUMS.txt)
+[릴리스 노트](https://github.com/deuxdoom/PICVIUM/releases/tag/1.0.7) · [SHA256SUMS.txt](https://github.com/deuxdoom/PICVIUM/releases/download/1.0.7/SHA256SUMS.txt)
 
 ```powershell
-Get-FileHash PICVIUM_v106_Setup.exe, PICVIUM_v106_Portable.zip -Algorithm SHA256
+Get-FileHash PICVIUM_v107_Setup.exe, PICVIUM_v107_Portable.zip -Algorithm SHA256
 ```
 
 <a id="folders"></a>
@@ -271,4 +275,4 @@ Total Commander나 WinRAR처럼 누구나 도구 모음 아이콘 테마를 만�
 ### 제3자 구성 요소
 
 함께 배포하는 제3자 구성 요소는 각자의 라이선스를 따르며, 위 조건은 그 라이선스가 부여하는 권리를 제한하지 않습니다. 고지 전문은 [licenses](licenses) 폴더와 배포본의 `licenses/`에 있습니다.
-네이티브 라이브러리는 `lib/`의 교체 가능한 파일로 둡니다. 앱의 **도움말 > Picvium 정보 > 라이선스**에서도 이 저장소의 `licenses` 폴더를 열 수 있습니다.
+네이티브 라이브러리는 `lib/`의 교체 가능한 파일로 둡니다.
