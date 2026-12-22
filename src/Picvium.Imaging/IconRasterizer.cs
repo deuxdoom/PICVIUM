@@ -13,7 +13,7 @@ public enum IconFileKind
 
 /// <summary>
 /// Renders one toolbar icon from a third-party theme (untrusted SVG or PNG) to at most <c>pixelSize</c> on its longer
-/// side. SVG passes the same validation as viewed SVG files (no scripts, external references or DTDs) and is drawn at
+/// side. SVG passes the same validation as viewed SVG files (no scripts, external references or entity declarations) and is drawn at
 /// the density of the target size, so it stays sharp at any display scale; PNG is checked by signature and size.
 /// </summary>
 public static class IconRasterizer

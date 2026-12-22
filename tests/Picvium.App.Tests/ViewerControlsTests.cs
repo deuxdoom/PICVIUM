@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Runtime.InteropServices;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -169,4 +170,19 @@ public sealed class ViewerControlsTests : IDisposable
             finally { window.Close(); }
             return 0;
         });
+
+    [Fact]
+    public void WindowsReceivesAndReleasesTheDisplayRequest()
+    {
+        if (!OperatingSystem.IsWindows()) return;
+        const uint Continuous = 0x80000000, System = 0x1, Display = 0x2;
+        // The call answers with the state this thread had before, so it reads back what the app requested.
+        SetThreadExecutionState(Continuous);
+        DisplayWake.Keep(true);
+        Assert.Equal(Continuous | System | Display, SetThreadExecutionState(Continuous | System | Display));
+        DisplayWake.Keep(false);
+        Assert.Equal(Continuous, SetThreadExecutionState(Continuous));
+    }
+
+    [DllImport("kernel32.dll")] private static extern uint SetThreadExecutionState(uint state);
 }
