@@ -420,6 +420,8 @@
     "about.components": "Image engine: {0}\nUI: Avalonia {1}\n.NET {2}",
     "about.license": "License: License.md; third-party notices: THIRD_PARTY_NOTICES.md (including the licenses folder of the distribution)",
     "about.homepage": "Website",
+    "about.support": "Donate",
+    "about.supportTip": "Buy me a coffee",
     "about.licenses": "Licenses",
     "assoc.title": "Associate Supported Images",
     "assoc.typeName": "{0} image",

@@ -5,6 +5,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
+using Path = Avalonia.Controls.Shapes.Path;
 using Picvium.App.Platform;
 using Picvium.App.Localization;
 
@@ -29,10 +30,11 @@ internal sealed partial class ShortcutsWindow : Window
 
 }
 
-/// <summary>help.about: product identity, version and homepage.</summary>
+/// <summary>help.about: product identity, version, homepage and developer support.</summary>
 internal sealed class AboutWindow : Window
 {
     public const string Homepage = "https://deuxdoom.github.io/PICVIUM/";
+    private const string SupportUrl = "https://litt.ly/deuxdoom";
 
     public AboutWindow()
     {
@@ -73,14 +75,30 @@ internal sealed class AboutWindow : Window
             TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 16, 0, 16),
             Text = assembly.GetCustomAttribute<AssemblyCopyrightAttribute>()?.Copyright ?? "" };
         copyright.Bind(TextBlock.ForegroundProperty, this.GetResourceObservable("TextSecondary"));
-        var close = Loc.Bind(new Button { Name = "AboutClose", MinWidth = 96, IsDefault = true, IsCancel = true },
+        var close = Loc.Bind(new Button { Name = "AboutClose", MinWidth = 88, IsDefault = true, IsCancel = true },
             ContentControl.ContentProperty, "common.close");
         close.Classes.Add("primary"); close.Click += (_, _) => Close();
-        var homepage = Loc.Bind(new Button { Name = "AboutHomepage", MinWidth = 132 }, ContentControl.ContentProperty, "about.homepage");
+        var homepage = Loc.Bind(new Button { Name = "AboutHomepage", MinWidth = 100 }, ContentControl.ContentProperty, "about.homepage");
         homepage.Click += (_, _) => _ = DesktopShell.OpenUri(this, new Uri(Homepage));
+        var support = new Button
+        {
+            Name = "AboutSupport", MinWidth = 116, Padding = new Thickness(12, 3),
+            Content = new StackPanel
+            {
+                Orientation = Orientation.Horizontal, Spacing = 6,
+                Children =
+                {
+                    CoffeeIcon(),
+                    Loc.Bind(new TextBlock { VerticalAlignment = VerticalAlignment.Center }, TextBlock.TextProperty, "about.support")
+                }
+            }
+        };
+        Loc.SetName(support, "about.support");
+        Loc.SetTip(support, "about.supportTip");
+        support.Click += (_, _) => _ = DesktopShell.OpenUri(this, new Uri(SupportUrl));
         Content = new StackPanel { Margin = new Thickness(24), Children = { card, copyright,
             new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Center,
-                Children = { homepage, close } } } };
+                Children = { homepage, support, close } } } };
         void LanguageChanged(object? sender, EventArgs e) => versionText.Text = L.F("about.version", version);
         Strings.Localizer.Changed += LanguageChanged;
         Closed += (_, _) =>
@@ -90,5 +108,18 @@ internal sealed class AboutWindow : Window
             logo.Source = wordmark.Source = null;
             logoBitmap?.Dispose(); wordmarkBitmap?.Dispose();
         };
+    }
+
+    private Panel CoffeeIcon()
+    {
+        var cup = new Path { Data = (Geometry?)this.FindResource("SupportCupGeometry"), StrokeThickness = 1.6 };
+        cup.Bind(Path.FillProperty, this.GetResourceObservable("SupportIconFill"));
+        cup.Bind(Path.StrokeProperty, this.GetResourceObservable("TextPrimary"));
+        var details = new Path { Data = (Geometry?)this.FindResource("SupportOutlineGeometry"),
+            StrokeThickness = 1.6, StrokeLineCap = PenLineCap.Round };
+        details.Bind(Path.StrokeProperty, this.GetResourceObservable("TextPrimary"));
+        var heart = new Path { Data = (Geometry?)this.FindResource("SupportHeartGeometry") };
+        heart.Bind(Path.FillProperty, this.GetResourceObservable("SupportHeartFill"));
+        return new Panel { Width = 24, Height = 24, IsHitTestVisible = false, Children = { cup, details, heart } };
     }
 }

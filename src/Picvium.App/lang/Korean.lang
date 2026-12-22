@@ -420,6 +420,8 @@
     "about.components": "이미지 엔진: {0}\nUI: Avalonia {1}\n.NET {2}",
     "about.license": "라이선스: License.md, 제3자 구성 요소 고지: THIRD_PARTY_NOTICES.md (배포 폴더의 licenses 포함)",
     "about.homepage": "홈페이지",
+    "about.support": "후원하기",
+    "about.supportTip": "개발자에게 커피 한 잔",
     "about.licenses": "라이선스",
     "assoc.title": "지원 이미지 연결",
     "assoc.typeName": "{0} 이미지",

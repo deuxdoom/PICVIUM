@@ -333,7 +333,7 @@ public sealed class ToolsViewerTests : IDisposable
                 await ViewerUi.Until(() => opened.Count == 1);
                 Assert.Equal(new Uri("https://deuxdoom.github.io/PICVIUM/"), opened[0]);
 
-                // 도움말 > Picvium 정보: official product branding, version, homepage and close.
+                // 도움말 > Picvium 정보: only an explicit click opens either external page.
                 await ViewerUi.Settle();
                 ViewerUi.Click(ViewerUi.Control<MenuItem>(window, "HelpMenu"));
                 await ViewerUi.Settle();
@@ -344,10 +344,20 @@ public sealed class ToolsViewerTests : IDisposable
                 Assert.NotNull(Find<Image>(about, "AboutWordmark").Source);
                 Assert.DoesNotContain(about.GetVisualDescendants(), c => c.Name is "AboutComponents" or "AboutLicenses");
                 ViewerUi.SaveFrame(about, "help-about");
+                Assert.Single(opened);
                 ViewerUi.Click(Find<Button>(about, "AboutHomepage"));
                 await ViewerUi.Until(() => opened.Count == 2);
+                Assert.Equal(opened[0], opened[1]);
+                var support = Find<Button>(about, "AboutSupport");
+                Assert.Equal("후원하기", Avalonia.Automation.AutomationProperties.GetName(support));
+                Assert.Equal("개발자에게 커피 한 잔", ToolTip.GetTip(support));
+                ViewerUi.Click(support);
+                await ViewerUi.Until(() => opened.Count == 3);
+                Assert.Equal(new Uri("https://litt.ly/deuxdoom"), opened[2]);
+                Assert.True(about.IsVisible);
                 ViewerUi.Click(Find<Button>(about, "AboutClose"));
                 await ViewerUi.Until(() => window.OwnedWindows.Count == 0);
+                Assert.Equal(3, opened.Count);
             }
             finally
             {

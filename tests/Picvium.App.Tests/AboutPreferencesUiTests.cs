@@ -58,9 +58,17 @@ public sealed class AboutPreferencesUiTests : IDisposable
                 Assert.DoesNotContain(about.GetVisualDescendants(), c => c.Name is "AboutComponents" or "AboutLicenses");
                 TextFits(about); ViewerUi.SaveFrame(about, "about-brand-" + language);
                 about.Width = 400; await ViewerUi.Settle(); TextFits(about);
-                foreach (var name in new[] { "AboutLogo", "AboutWordmark", "AboutVersion", "AboutHomepage", "AboutClose" })
+                var support = Find<Button>(about, "AboutSupport");
+                Assert.Equal(L.T("about.support"), support.GetVisualDescendants().OfType<TextBlock>().Single().Text);
+                Assert.Equal(L.T("about.support"), Avalonia.Automation.AutomationProperties.GetName(support));
+                Assert.Equal(L.T("about.supportTip"), ToolTip.GetTip(support));
+                Assert.True(Find<Button>(about, "AboutHomepage").Bounds.Right <= support.Bounds.Left);
+                Assert.True(support.Bounds.Right <= Find<Button>(about, "AboutClose").Bounds.Left);
+                foreach (var name in new[] { "AboutLogo", "AboutWordmark", "AboutVersion", "AboutHomepage", "AboutSupport", "AboutClose" })
                 {
                     var control = about.GetVisualDescendants().OfType<Control>().Single(c => c.Name == name);
+                    var origin = control.TranslatePoint(new Point(0, 0), about)!.Value;
+                    Assert.True(origin.X >= 0 && origin.Y >= 0);
                     var corner = control.TranslatePoint(new Point(control.Bounds.Width, control.Bounds.Height), about)!.Value;
                     Assert.True(corner.X <= about.ClientSize.Width + 1 && corner.Y <= about.ClientSize.Height + 1);
                 }

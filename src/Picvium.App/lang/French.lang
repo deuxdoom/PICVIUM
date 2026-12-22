@@ -420,6 +420,8 @@
     "about.components": "Moteur d'image : {0}\nInterface : Avalonia {1}\n.NET {2}",
     "about.license": "Licence : License.md ; mentions tierces : THIRD_PARTY_NOTICES.md (y compris le dossier licenses de la distribution)",
     "about.homepage": "Site web",
+    "about.support": "Soutenir",
+    "about.supportTip": "Offrez-moi un café",
     "about.licenses": "Licences",
     "assoc.title": "Associer les images prises en charge",
     "assoc.typeName": "Image {0}",

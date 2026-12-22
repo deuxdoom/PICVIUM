@@ -420,6 +420,8 @@
     "about.components": "图像引擎: {0}\nUI: Avalonia {1}\n.NET {2}",
     "about.license": "许可证: License.md；第三方声明: THIRD_PARTY_NOTICES.md (包括发行文件夹中的 licenses)",
     "about.homepage": "主页",
+    "about.support": "赞助",
+    "about.supportTip": "请开发者喝杯咖啡",
     "about.licenses": "许可证",
     "assoc.title": "关联支持的图像",
     "assoc.typeName": "{0} 图像",

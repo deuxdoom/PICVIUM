@@ -420,6 +420,8 @@
     "about.components": "Графический движок: {0}\nИнтерфейс: Avalonia {1}\n.NET {2}",
     "about.license": "Лицензия: License.md; уведомления сторонних компонентов: THIRD_PARTY_NOTICES.md (включая папку licenses дистрибутива)",
     "about.homepage": "Веб-сайт",
+    "about.support": "Поддержать",
+    "about.supportTip": "Угостить автора кофе",
     "about.licenses": "Лицензии",
     "assoc.title": "Сопоставление поддерживаемых изображений",
     "assoc.typeName": "Изображение {0}",
