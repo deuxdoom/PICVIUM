@@ -14,7 +14,11 @@ public sealed class EditorTextureUiTests : IDisposable
 {
     private readonly string _folder=Directory.CreateTempSubdirectory("picvium-texture-ui-").FullName;
     private static CancellationToken Token=>TestContext.Current.CancellationToken;
-    public void Dispose()=>Directory.Delete(_folder,true);
+    public void Dispose()
+    {
+        // The file saved a moment ago can stay open for some milliseconds; one that stays open longer still fails.
+        for(var i=0;;i++) try { Directory.Delete(_folder,true); return; } catch(IOException) when(i<20) { Thread.Sleep(50); }
+    }
     private async Task<string> Source()
     {
         var source=Path.Combine(_folder,"noisy.png");
