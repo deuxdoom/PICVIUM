@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+  <!-- Picvium original drawing for file.openFolder (UI_DESIGN_SYSTEM.md 7). Same coordinates as
+       FileOpenFillGeometry / FileOpenOutlineGeometry in src/Picvium.App/Styles/DesignTokens.axaml. -->
+  <!-- Fill layer: pastel peach #FFBE98 (UI_DESIGN_SYSTEM.md 7.3). -->
+  <path d="M3,15 L5.05,9.3 Q5.25,8.75 5.85,8.75 H16.9 Q17.75,8.75 17.45,9.55 L15.6,14.45 Q15.4,15 14.8,15 Z" fill="#FFBE98"/>
+  <!-- Outline layer: theme foreground (TextPrimary), 1.5 DIP. -->
+  <path d="M3,15 V5.5 Q3,4.75 3.75,4.75 H7.4 L9,6.35 H14.5 Q15.25,6.35 15.25,7.1 V8.75 M3,15 L5.05,9.3 Q5.25,8.75 5.85,8.75 H16.9 Q17.75,8.75 17.45,9.55 L15.6,14.45 Q15.4,15 14.8,15 Z"
+        fill="none" stroke="#0B0F14" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

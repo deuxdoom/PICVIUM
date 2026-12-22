@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+  <!-- Picvium original: folded image document, Fluent proportions, no copied reference paths. -->
+  <path d="M5,2.75 H11.5 L15.5,6.75 V16 Q15.5,17.25 14.25,17.25 H5 Q3.75,17.25 3.75,16 V4 Q3.75,2.75 5,2.75 Z" fill="#FFDB7A"/>
+  <!-- Outline layer: theme foreground (TextPrimary), 1.5 DIP. -->
+  <path d="M5,2.75 H11.5 L15.5,6.75 V16 Q15.5,17.25 14.25,17.25 H5 Q3.75,17.25 3.75,16 V4 Q3.75,2.75 5,2.75 Z M11.5,2.75 V6.75 H15.5 M6,14 L8.75,10.5 L10.75,13 L12,11.75 L13.25,14 M7,7.5 A.75,.75 0 1 1 7,9 A.75,.75 0 1 1 7,7.5"
+        fill="none" stroke="#0B0F14" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

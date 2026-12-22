@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+  <!-- Picvium original drawing for edit.resize (UI_DESIGN_SYSTEM.md 7). Same coordinates as ResizeFillGeometry /
+       ResizeOutlineGeometry in src/Picvium.App/Styles/DesignTokens.axaml. -->
+  <!-- Fill layer: pastel seafoam #9FE0D2 (UI_DESIGN_SYSTEM.md 7.3). -->
+  <path d="M3.75,10.75 H9.25 V16.25 H3.75 Z" fill="#9FE0D2"/>
+  <!-- Outline layer: theme foreground (TextPrimary), 1.5 DIP. -->
+  <path d="M3.75,10.75 H9.25 V16.25 H3.75 Z M11,9 L16.25,3.75 M11.5,3.75 H16.25 V8.5"
+        fill="none" stroke="#0B0F14" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

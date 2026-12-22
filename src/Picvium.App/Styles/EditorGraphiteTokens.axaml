@@ -1,0 +1,30 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- User's Refined Graphite reference, 2026-10-16. Shared semantic roles retain their existing keys. -->
+  <SolidColorBrush x:Key="Background">#1D2126</SolidColorBrush>
+  <SolidColorBrush x:Key="EditorTitleBar">#22272D</SolidColorBrush>
+  <SolidColorBrush x:Key="EditorToolbar">#252A30</SolidColorBrush>
+  <SolidColorBrush x:Key="EditorSidebar">#272C32</SolidColorBrush>
+  <SolidColorBrush x:Key="Canvas">#383B40</SolidColorBrush>
+  <SolidColorBrush x:Key="Surface">#30363D</SolidColorBrush>
+  <SolidColorBrush x:Key="SurfaceElevated">#363D45</SolidColorBrush>
+  <SolidColorBrush x:Key="EditorInput">#20252A</SolidColorBrush>
+  <SolidColorBrush x:Key="Border">#454C55</SolidColorBrush>
+  <SolidColorBrush x:Key="EditorSeparator">#373E46</SolidColorBrush>
+  <SolidColorBrush x:Key="TextPrimary">#F0F2F5</SolidColorBrush>
+  <SolidColorBrush x:Key="TextSecondary">#BAC3CE</SolidColorBrush>
+  <SolidColorBrush x:Key="EditorMutedText">#939EAA</SolidColorBrush>
+  <SolidColorBrush x:Key="Accent">#00C8FF</SolidColorBrush>
+  <SolidColorBrush x:Key="AccentText">#00C8FF</SolidColorBrush>
+  <SolidColorBrush x:Key="FocusRing">#00C8FF</SolidColorBrush>
+  <SolidColorBrush x:Key="Highlight">#7B61FF</SolidColorBrush>
+  <SolidColorBrush x:Key="Danger">#E5484D</SolidColorBrush>
+  <SolidColorBrush x:Key="Hover">#3B434C</SolidColorBrush>
+  <SolidColorBrush x:Key="Selected">#25414C</SolidColorBrush>
+  <SolidColorBrush x:Key="EditorOnAccentText">#0B0F14</SolidColorBrush>
+  <SolidColorBrush x:Key="EditorBackAccent">#E8C28A</SolidColorBrush>
+  <SolidColorBrush x:Key="EditorBackBackground">#3F3830</SolidColorBrush>
+  <SolidColorBrush x:Key="EditorBackHover">#4B4134</SolidColorBrush>
+  <!-- Neutral checkerboard only under the image, so brand hues do not tint transparent pixels. -->
+  <SolidColorBrush x:Key="EditorCheckerBackground">#1B1B1B</SolidColorBrush>
+  <SolidColorBrush x:Key="EditorCheckerTile">#292929</SolidColorBrush>
+</ResourceDictionary>

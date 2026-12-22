@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="48" viewBox="0 0 64 48">
+  <!-- Independent static SVG: masks, clip, pattern, filter and chained local references. -->
+  <defs>
+    <mask id="topLeft" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="48">
+      <rect width="32" height="24" fill="white"/>
+    </mask>
+    <clipPath id="topRight"><rect x="32" width="32" height="24"/></clipPath>
+    <pattern id="green" patternUnits="userSpaceOnUse" width="8" height="8">
+      <rect width="8" height="8" fill="lime"/>
+    </pattern>
+    <filter id="blue" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 1  0 0 0 1 0"/>
+    </filter>
+    <linearGradient id="white"><stop stop-color="white"/><stop offset="1" stop-color="white"/></linearGradient>
+    <linearGradient id="copy" href="#white"/>
+    <symbol id="tile" viewBox="0 0 32 24"><rect width="32" height="24" fill="url(#copy)"/></symbol>
+  </defs>
+  <rect width="64" height="48" fill="red" mask="url(#topLeft)"/>
+  <rect width="64" height="48" fill="url(#green)" clip-path="url(#topRight)"/>
+  <rect y="24" width="32" height="24" fill="red" filter="url(#blue)"/>
+  <use href="#tile" x="32" y="24" width="32" height="24"/>
+</svg>

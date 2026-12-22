@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+  <!-- Picvium original drawing for view.playPause, "pause" state (UI_DESIGN_SYSTEM.md 7). Same coordinates as
+       PauseGeometry in src/Picvium.App/Styles/DesignTokens.axaml. -->
+  <!-- Fill layer: pastel coral #FFA99E (UI_DESIGN_SYSTEM.md 7.3). -->
+  <path d="M5.5,4.75 Q5.5,4 6.25,4 H7.75 Q8.5,4 8.5,4.75 V15.25 Q8.5,16 7.75,16 H6.25 Q5.5,16 5.5,15.25 Z M11.5,4.75 Q11.5,4 12.25,4 H13.75 Q14.5,4 14.5,4.75 V15.25 Q14.5,16 13.75,16 H12.25 Q11.5,16 11.5,15.25 Z" fill="#FFA99E"/>
+  <!-- Outline layer: theme foreground (TextPrimary), 1.5 DIP. -->
+  <path d="M5.5,4.75 Q5.5,4 6.25,4 H7.75 Q8.5,4 8.5,4.75 V15.25 Q8.5,16 7.75,16 H6.25 Q5.5,16 5.5,15.25 Z M11.5,4.75 Q11.5,4 12.25,4 H13.75 Q14.5,4 14.5,4.75 V15.25 Q14.5,16 13.75,16 H12.25 Q11.5,16 11.5,15.25 Z"
+        fill="none" stroke="#0B0F14" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,78 @@
+# Generated 2026-10-13 11:35 by FixtureGenerator/make-fixtures.ps1
+# Pillow 12.3.0; Windows HEIF Image Extension 1.2.62.0; HEVC Video Extension 2.5.48.0; Microsoft Windows NT 10.0.26300.0
+# ANI fixtures added 2026-10-13 (RIFF/CUR by hand, PNG frame pixels by Pillow, make_fixtures.ani_fixtures).
+3d543d87fa3d8fcd7dc375152ec37d70619dd8c6ef4319a33586a0710489b7a4      822  anim-natural.ani
+aa6eb2b06e4417de83a184b44f8428bc66b10256a46eee0e1959c253c04cace7      870  anim-sequence.ani
+f6d951718919784c1eb2ed4a408743259967d72d74e7cd8350f2fd9becace76e    15086  hand-3size.cur
+387e0b12dec4bdeec68efe819040443e43cdd44e754267f469fddaf837f81326      964  vector-gdi.emf
+4cacc7e9a390a4625ed62f0034421747fadc15333fafd2a2ecbc2ef12a28ad5b      218  vector-hand.wmf
+599b602572c181d1fc3c114422d089930cb3c3623f316b4f698cfe6ac22b04c6      230  vector-inline.svg
+72ef2b89437afeceb76f9ef6790b6ed24d457b6f45431f7f6ed3d70efff816c9      550  vector-shapes.svg
+f148cfb266ff39902987f9955fcb56c580d62879dd1c4b50d8f0c4d9a7e01fdf      274  vector-shapes.svgz
+e38b607680f3c3ee3c2def0e552cd92c7e54ab53a297bbe707f68403484f3213      190  anim-alpha.webp
+9a957cbec231213d901500fa4d6fd1c5587cab805e316f1232675fa747549261      526  anim-blend.png
+a857f7b82ffe8cc886bbae215541685b0798dfec1ae4d96603d22756b3b0bd17     3424  anim-dispose.gif
+cc5706476f9bb38c0a4ebb662b180ed90e68b149c91fa689286b7da43e204a8e      427  anim-partial.gif
+07c44868aad81d3c9df5ca9df9a787b4afbb5d494e899c86c793e42e23f3be92    15086  hand-3size.ico
+7b6ddb668c916fc4b22a4f89be5de52e0d779be36fdc68dfae016cf6826a8ceb      360  hand-rle8.rle
+b4cda0de7565d3edc777abf96d764066e7a6e24deb946fa1daef5e2400413bde     4286  hand.cur
+3008419d0776f1225f171924393247dc16f66a855b9b903b9cf14f05022b6325     1304  hand.dcx
+2edc953ac9ac78be904277afe5272328467c7310b1ea65b4eb277dbfb3295b6a     2990  hand.pict
+e8bf9d106ee277427c0045be9e5f8e702006586cf2d14750a4079754aa54725a     9260  hand.psb
+ae569897622e651e869c7ad567a56a6aacef326da95ab9112f795113d7e0cd04     9256  hand.psd
+3360e986644a4c645bc6f43b020d4dd420096ec84444b78edaa51a5e2d0a72bc     9234  hand.tga
+5ad65dfc958dcb3cedceb083548247c0afdd57b92180d2c22e0ea34fb5b4dd77      388  hand.wbmp
+1f547680999fbcaf2d5f64deea7db673dfbf0fef3ce6d9e9aa6b961bdb8bf28f     1360  pillow-3page.tif
+cc613cf4c4df15b5cb4fd6c8ad47b6d344d8bab02150a3c0036d1057ea6e95e4      562  pillow-anim.gif
+0d6fc4d47c744fb263031b3a7035fe0d351afd67d7a3ff3e03311f74f97cb1ea      226  pillow-anim.webp
+51616cebde23146a849aa14f5a748043aa7444044095db8862b0793d53388038       66  pillow-lossless.webp
+49dafba1619c52a6aff9d2c63501ee4de2f85df3c31f86a0b8079a89c4a393b8     1227  pillow-png.ico
+ffb9df2bf40bba80dc62db6e66919173059cfa8bf8f9f139e89f41304122b57f      428  pillow-rle.tga
+d81562217065b14e5339a986011ab40cfe8c58ea71f19eb23122d1b7aa577aec      332  pillow.avif
+4b8b49556ce75bdbf3c9a1697f69e9a074a642d0a2f34181f663033c8d1031d6     9270  pillow.bmp
+4b8b49556ce75bdbf3c9a1697f69e9a074a642d0a2f34181f663033c8d1031d6     9270  pillow.dib
+65a35cc38be1d44de1b82f834a24ef23c2647a672a41bf85c9f2be3bac2cddd9      289  pillow.gif
+bc20eba34165e14588382224fb9ad0890087ac41cc0277334250b760478ee31d      566  pillow.j2k
+45ecda66da9819eb2ca4e9d4aedaaeb50af9c0accd395210291aa177c9fa562e      651  pillow.jp2
+654c54ef85688d494d384fdbdd5663383e933e064fcbe809c498a8530ae25bf2      680  pillow.pcx
+49ba7c63865ce9ace6c461089938179a31e37c096ed417dadbd384ee117e0a1a      698  wic.heic
+49ba7c63865ce9ace6c461089938179a31e37c096ed417dadbd384ee117e0a1a      698  wic.hif
+# T1-FMT-C2a independent DNG generator: devdocs/codec-audit/t1-fmt-c-probe/make_synthetic_dng.py
+d6cc2d6775af340284d6e7d4e7745975b2bd6149ed5d8ad181b118d53bd7a71a     5894  raw-cfa12-preview.dng
+d25f9906842bd571fb63226da8e19d6ea76e57a4c03233f62645208793a08aa9     6662  raw-cfa16.dng
+2182e6d6d9a7bdb328b27f596a1a267bb18574338d28496b56957d7e7b2d7ad9     3590  raw-cfa8-bggr.dng
+0337a6777f4112b473d24cd2cf014b28fcc3d824f982f5010cb45d86490fc37d      815  orient-1.jpg
+be981647d7cad18ffbe578de2639e6ebe6bbbf4530917f309136ac2b2be0d9fa      815  orient-2.jpg
+717629a2c9859103515d7fcd3be4b157d29a3aa7762a9b7cee57f789652dff19      815  orient-3.jpg
+dacb0e2d123f1ffda2632b91c06f0746b784c8c03a19edfe40049d4db4b8108c      815  orient-4.jpg
+280e8be70cc9762ae715bcc567c118bdda91c93829a968b70ab027368544f903      815  orient-5.jpg
+75e2e6eb816f2564765db7ac0492a3763fbcb04cef73da11f5ea5f47dd42fd34      815  orient-6.jpg
+4443a6f9bc73ca2e4eb624c9b3c694400e6fde60669fbdfa669fd57a61abe0ba      815  orient-7.jpg
+6936b428c0322ba1636e536d40709ab241080e3c62fe434e4b6b1732b5167b25      815  orient-8.jpg
+d1f07dde7660dbcb247f3c69c5f5e3eadecb48c0615d56ec70a0619482982c64     9368  orient-6.tif
+# T2-01 added 2026-10-13: make_metadata.py; Pillow 12.3.0 + hand-patched TIFF, ICC v4 via LittleCMS.
+87202c583a3608d68acea8dd6da39ecc466a6f2941bcb0731c4440865989f753     1882  metadata-corrupt-profile.jpg
+4d86bb29c9d1dd8d283bfc09572d9509347afdc665ae2ccf9cd7491ef9a58961     1882  metadata-independent.jpg
+15e067ee8f1a725fcbc1829ffa43c770aaaafb4524ecd5409d51077ede87f657     1882  metadata-invalid-tags.jpg
+ba0483702ae337e4ebd6f1966aac8d94e72f016f6c4215181a45754afbad2fdc    13256  metadata-long-tag.jpg
+ff79c6971bc9cdfd10f70a12217c568386b0502cf7366e54f1a3178c4f1087f7      678  metadata-none.jpg
+167aab177fe763db95b86b39786abd4ed371db0528825e7e5f9baab7e8e9d98d    14660  hand-x3f-0.x3f
+0f9e557a1fbc041e84baf51edf849fdc0972bca16f73053f6dcae2cd3dd54368    14660  hand-x3f-270.x3f
+8a30419342c9a435118f29038cdee8255b3ff7f5df0434ab0c19bea4d791335b    14660  hand-x3f-90.x3f
+# GPR fixtures added 2026-10-14 (12-bit synthetic CFA DNG encoded by the GoPro GPR SDK writer, FixtureGenerator/make-gpr-fixtures.ps1).
+db66dea4a41c0ba084907472bb95029766d0467477c7edf42d241ca3632f9c5c     7872  hand-gpr-1.gpr
+befa2c51aec8e55d162aa2f27dab1a4e2f614d639f02fdd1394c89369ddfae01     7872  hand-gpr-2.gpr
+52cdfb3abcc84015835bbd058ba651a4e7aff80d3b8a9c3a27022fa87e257179     7872  hand-gpr-6.gpr
+b9859f37fca208620b51b8dcd16060cc95291f7863a8430d34f1eb67d0cfa1c9     7872  hand-gpr-8.gpr
+# PDF fixtures added 2026-10-14; handwritten ISO 32000 + pypdf password encryption, no PDFium encoder.
+06f044e52b8e9a844f357751944b61f40ba37607c1b2176fc35c6da2b72ce100      868  pdf-active.pdf
+7f062b37feb0e6e6251405aaa3da4a392f495964d04e758eb63eb8c123a24ae2      749  pdf-pages.pdf
+a9aab21f585cf1438bca5e3dc620c2bd1677f9aaf85143e38ba495f531ad931d     1286  pdf-password.pdf
+# EPS fixtures added 2026-10-14; EPSF3.0 DOS header + independent Pillow TIFF/manual WMF, no PS execution.
+befc703eb607601067e41fca8910d9823a0341a21fdd295c5f8e7bd5fcbae762     9518  eps-orientation.eps
+02a188e1ec235f1593c4a35e4b89d9b85c1902eba3c4b203c922c09dca1621d4     1510  eps-tiff.eps
+62e575a69adc2baeede057bd1b06d9f8bb8d489ae91828cf81c9b6e010dcd442      368  eps-wmf.eps
+# D3a 2026-10-14: vector-effects.svg hand-authored; vector-plus/dual.emf via make-vector-emf.ps1 -Kind EmfPlusOnly/EmfPlusDual.
+71f08cc2b3dfbafc07087819703524eed9511cf80f2bb69821021a2502e4def2     1293  vector-effects.svg
+2b15cde2e38c2a89d8366dd35682fb4f1f9b3bf89a947f0e880fc00753478b75      508  vector-plus.emf
+e7fcf7c2eb9fe903d843f2451d7a889ea8daf4fc7b6b3ac45cc2f5a3d540bab1     1360  vector-dual.emf

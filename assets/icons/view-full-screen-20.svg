@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+  <!-- Picvium original drawing for view.fullScreen (UI_DESIGN_SYSTEM.md 7). Same coordinates as
+       FullScreenFillGeometry / FullScreenOutlineGeometry in src/Picvium.App/Styles/DesignTokens.axaml. -->
+  <!-- Fill layer: pastel ice blue #A9D6FF (UI_DESIGN_SYSTEM.md 7.3). -->
+  <path d="M7.25,7.25 H12.75 V12.75 H7.25 Z" fill="#A9D6FF"/>
+  <!-- Outline layer: theme foreground (TextPrimary), 1.5 DIP. -->
+  <path d="M3.75,7.5 V3.75 H7.5 M12.5,3.75 H16.25 V7.5 M16.25,12.5 V16.25 H12.5 M7.5,16.25 H3.75 V12.5 M7.25,7.25 H12.75 V12.75 H7.25 Z"
+        fill="none" stroke="#0B0F14" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

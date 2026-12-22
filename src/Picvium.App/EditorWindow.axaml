@@ -1,0 +1,60 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:Picvium.App.Localization"
+        x:Class="Picvium.App.EditorWindow" Width="1280" Height="860" MinWidth="640" MinHeight="480"
+        WindowStartupLocation="CenterOwner" Background="{DynamicResource Background}" Foreground="{DynamicResource TextPrimary}">
+    <Grid RowDefinitions="Auto,*,Auto">
+        <Border x:Name="EditorToolbar" Padding="12,8" Background="{DynamicResource EditorToolbar}" BorderBrush="{DynamicResource EditorSeparator}" BorderThickness="0,0,0,1">
+            <WrapPanel Orientation="Horizontal">
+                <ToggleButton x:Name="EditorPanelToggle" Classes="editorPanelToggle" IsChecked="True" Margin="0,0,6,4" l:Loc.Key="editor.tools" />
+                <Button x:Name="EditorUndoButton" Margin="0,0,6,4" l:Loc.Key="menu.edit.undo" Click="OnEditorUndo" />
+                <Button x:Name="EditorRedoButton" Margin="0,0,6,4" l:Loc.Key="menu.edit.redo" Click="OnEditorRedo" />
+                <Button x:Name="EditorBeforeButton" Margin="0,0,6,4" l:Loc.Key="editor.before" />
+                <Button x:Name="EditorZoomOutButton" Content="−" Margin="0,0,6,4" l:Loc.Tip="menu.view.zoomOut" l:Loc.Name="menu.view.zoomOut" Click="OnEditorZoomOut" />
+                <Button x:Name="EditorZoomInButton" Content="+" Margin="0,0,6,4" l:Loc.Tip="menu.view.zoomIn" l:Loc.Name="menu.view.zoomIn" Click="OnEditorZoomIn" />
+                <Button x:Name="EditorFitButton" Margin="0,0,6,4" l:Loc.Key="info.zoomFit" Click="OnEditorFit" />
+                <Button x:Name="EditorActualSizeButton" Content="1:1" Margin="0,0,6,4" l:Loc.Tip="menu.view.actualSize" l:Loc.Name="menu.view.actualSize" Click="OnEditorActualSize" />
+                <Button x:Name="EditorSaveOriginalButton" Margin="0,0,6,4" l:Loc.Key="edit.saveOriginal" l:Loc.Tip="save.overwriteTitle" Click="OnEditorSaveOriginal" />
+                <Button x:Name="EditorSaveButton" Classes="primary" Margin="0,0,6,4" l:Loc.Key="menu.file.saveAs" Click="OnEditorSave" />
+                <Button x:Name="EditorSaveRecipe" Margin="0,0,6,4" l:Loc.Key="recipe.save" Click="OnSaveRecipe" />
+                <Button x:Name="EditorLoadRecipe" Margin="0,0,6,4" l:Loc.Key="recipe.load" Click="OnLoadRecipe" />
+                <Button x:Name="EditorDoneButton" Margin="0,0,6,4" l:Loc.Key="editor.done" Click="OnEditorDone" />
+                <Button x:Name="EditorStopButton" Margin="0,0,6,4" l:Loc.Key="common.cancel" Click="OnEditorStop" IsVisible="False" />
+                <Button x:Name="EditorGuideButton" Content="F1" Margin="0,0,6,4" l:Loc.Tip="menu.help.guide" l:Loc.Name="menu.help.guide" Click="ShowEditorGuide" />
+                <ComboBox x:Name="EditorLanguageBox" Width="144" Margin="0,0,6,4" l:Loc.Name="menu.tools.language" />
+            </WrapPanel>
+        </Border>
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,*">
+            <Border x:Name="EditorSidebar" Width="280" Background="{DynamicResource EditorSidebar}"
+                    BorderBrush="{DynamicResource EditorSeparator}" BorderThickness="0,0,1,0">
+                <ScrollViewer x:Name="EditorToolScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="16" Spacing="12">
+                        <TextBlock l:Loc.Key="editor.tools" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" />
+                        <StackPanel x:Name="EditorCatalog" Spacing="10" />
+                        <StackPanel x:Name="EditorToolPanel" Spacing="12" IsVisible="False" />
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+            <Border x:Name="EditorViewport" Grid.Column="1" Background="{DynamicResource Canvas}" ClipToBounds="True">
+                <Panel>
+                    <Border x:Name="EditorImageSurface" IsHitTestVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Image x:Name="EditorImage" Stretch="Fill" />
+                    </Border>
+                    <Canvas x:Name="EditorCropOverlay" IsVisible="False" IsHitTestVisible="False">
+                        <Path x:Name="EditorCropShade" Fill="#8C0B0F14" />
+                        <Rectangle x:Name="EditorCropFrame" Stroke="White" StrokeThickness="1.5" StrokeDashArray="4,3" />
+                    </Canvas>
+                    <Canvas x:Name="EditorStraightenOverlay" IsVisible="False" IsHitTestVisible="False" />
+                    <Canvas x:Name="EditorLocalOverlay" IsVisible="False" IsHitTestVisible="False" />
+                </Panel>
+            </Border>
+        </Grid>
+        <Border Grid.Row="2" Padding="12,7" Background="{DynamicResource EditorToolbar}" BorderBrush="{DynamicResource EditorSeparator}" BorderThickness="0,1,0,0">
+            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+                <TextBlock x:Name="EditorDimensions" FontSize="12" Margin="0,0,14,0" />
+                <TextBlock x:Name="EditorStatus" Grid.Column="1" FontSize="12" TextWrapping="Wrap" />
+                <TextBlock x:Name="EditorRasterNote" Grid.Row="1" Grid.ColumnSpan="2" FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap" IsVisible="False" l:Loc.Key="editor.rasterNote" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+  <!-- Picvium original drawing for file.saveAs (UI_DESIGN_SYSTEM.md 7). Same coordinates as SaveFillGeometry /
+       SaveOutlineGeometry in src/Picvium.App/Styles/DesignTokens.axaml. -->
+  <!-- Fill layer: pastel periwinkle #A9C3FF (UI_DESIGN_SYSTEM.md 7.3). -->
+  <path d="M6.5,11.25 H13.5 V16.25 H6.5 Z" fill="#A9C3FF"/>
+  <!-- Outline layer: theme foreground (TextPrimary), 1.5 DIP. -->
+  <path d="M4.5,3.75 H13.5 L16.25,6.5 V15.5 Q16.25,16.25 15.5,16.25 H4.5 Q3.75,16.25 3.75,15.5 V4.5 Q3.75,3.75 4.5,3.75 Z M7,3.75 V7.25 H12.5 V3.75 M6.5,16.25 V11.25 H13.5 V16.25"
+        fill="none" stroke="#0B0F14" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,93 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- The executable is Picvium.exe (user instruction); namespaces and resource names stay Picvium.App. -->
+    <AssemblyName>Picvium</AssemblyName>
+    <RootNamespace>Picvium.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>../../design/branding/exports/platform/picvium.ico</ApplicationIcon>
+    <AvaloniaIncludeApplicationIconAsWindowIcon>false</AvaloniaIncludeApplicationIconAsWindowIcon>
+    <!-- Win32 FileDescription: the taskbar and Task Manager label (defaults to the assembly name). -->
+    <AssemblyTitle>Picvium</AssemblyTitle>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' == 'win-x64'">
+    <!-- Publish only (the SDK keeps the dev apphost unchanged): use the private runtime that scripts/Publish.ps1 copies
+         to lib\dotnet, then an installed one (D-099). -->
+    <AppHostRelativeDotNet>lib\dotnet</AppHostRelativeDotNet>
+    <AppHostDotNetSearch>AppRelative;Global</AppHostDotNetSearch>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="../../design/branding/exports/platform/picvium.ico" Link="Assets/picvium.ico" />
+    <AvaloniaResource Include="../../design/branding/exports/png/dark/picvium-icon-32.png" Link="Assets/picvium-icon-32.png" />
+    <AvaloniaResource Include="../../design/branding/exports/png/dark/picvium-icon-256.png" Link="Assets/picvium-icon-256.png" />
+    <AvaloniaResource Include="../../design/wordmark/exports/png/light/picvium-wordmark-320.png" Link="Assets/picvium-wordmark-320.png" />
+    <AvaloniaResource Include="../../design/wordmark/exports/png/dark/picvium-wordmark-320.png" Link="Assets/picvium-wordmark-dark-320.png" />
+    <AvaloniaResource Include="../../design/wordmark/exports/png/light/picvium-wordmark-960.png" Link="Assets/picvium-wordmark-960.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- UI languages load from lang/ beside the executable (T-I18N-01); Korean and English are also embedded as
+         complete fallbacks. UI fonts (SIL OFL 1.1) live in fonts/ and load per language. -->
+    <Content Include="lang/*.lang" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../licenses/photocraft/*" Link="licenses/photocraft/%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="lang/Korean.lang" LogicalName="Picvium.lang.Korean.lang" />
+    <EmbeddedResource Include="lang/English.lang" LogicalName="Picvium.lang.English.lang" />
+    <Content Include="fonts/*.otf;fonts/*.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="themes/README.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <DefaultIconThemeSource Include="themes/default/theme.json;../../assets/icons/*.svg" Exclude="../../assets/icons/window-*.svg" />
+  </ItemGroup>
+
+  <!-- Keep editable icon sources in the repo; distribute the same single .theme ZIP used by theme authors.
+       Built-in MSBuild tasks work on every host, without PowerShell or a new package dependency. -->
+  <Target Name="PackDefaultIconTheme" Inputs="@(DefaultIconThemeSource);$(MSBuildProjectFullPath)"
+          Outputs="$(IntermediateOutputPath)icon-theme/default.theme">
+    <PropertyGroup>
+      <_IconThemeWork>$([System.IO.Path]::GetFullPath('$(IntermediateOutputPath)icon-theme'))</_IconThemeWork>
+      <_IconThemeRoot>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/../../artifacts/'))</_IconThemeRoot>
+    </PropertyGroup>
+    <Error Condition="!$([System.String]::Copy('$(_IconThemeWork)').StartsWith('$(_IconThemeRoot)', System.StringComparison.OrdinalIgnoreCase))"
+           Text="Icon theme staging must stay inside the repository artifacts directory." />
+    <RemoveDir Directories="$(_IconThemeWork)/source" />
+    <MakeDir Directories="$(_IconThemeWork)/source" />
+    <Copy SourceFiles="@(DefaultIconThemeSource)" DestinationFolder="$(_IconThemeWork)/source" />
+    <ZipDirectory SourceDirectory="$(_IconThemeWork)/source" DestinationFile="$(_IconThemeWork)/default.theme" Overwrite="true" />
+    <ItemGroup><FileWrites Include="$(_IconThemeWork)/default.theme" /></ItemGroup>
+  </Target>
+  <Target Name="IncludeDefaultIconTheme" BeforeTargets="AssignTargetPaths" DependsOnTargets="PackDefaultIconTheme">
+    <ItemGroup>
+      <Content Include="$(IntermediateOutputPath)icon-theme/default.theme" Link="themes/default.theme"
+               CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+  </ItemGroup>
+
+  <!-- Precompile the core UI and Fluent theme used by the first window. Imaging and other desktop backends
+       keep their IL because they do not improve the empty viewer's startup. -->
+  <ItemGroup Condition="'$(RuntimeIdentifier)' == 'win-x64' And '$(PublishReadyToRun)' == 'true'">
+    <PublishReadyToRunExclude Include="Magick.NET.Core.dll;Magick.NET-Q16-AnyCPU.dll;Picvium.Imaging.dll;
+      Avalonia.FreeDesktop.dll;Avalonia.FreeDesktop.AtSpi.dll;
+      Avalonia.X11.dll;Avalonia.Native.dll;Tmds.DBus.Protocol.dll;Avalonia.DesignerSupport.dll;
+      Avalonia.Remote.Protocol.dll;Avalonia.Dialogs.dll;Avalonia.Vulkan.dll;Avalonia.OpenGL.dll;Avalonia.Win32.Automation.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Tests replace the operating-system actions (Platform/DesktopShell.cs) instead of touching the real desktop. -->
+    <InternalsVisibleTo Include="Picvium.App.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Picvium.Core/Picvium.Core.csproj" />
+    <!-- A RID publish builds the library without a RID; pass the target so it ships only that platform's native files
+         (T1-FMT-D3b). RID-less builds keep one shared configuration for the app, tests and the solution. -->
+    <ProjectReference Include="../Picvium.Imaging/Picvium.Imaging.csproj" Condition="'$(RuntimeIdentifier)' == ''" />
+    <ProjectReference Include="../Picvium.Imaging/Picvium.Imaging.csproj" Condition="'$(RuntimeIdentifier)' != ''"
+                      AdditionalProperties="PicviumTargetRid=$(RuntimeIdentifier)" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+  <!-- Picvium original drawing for view.zoomIn (UI_DESIGN_SYSTEM.md 7). Same coordinates as
+       ZoomLensFillGeometry / ZoomInOutlineGeometry in src/Picvium.App/Styles/DesignTokens.axaml. -->
+  <!-- Fill layer: pastel mint #9EE6C1 (UI_DESIGN_SYSTEM.md 7.3). -->
+  <path d="M8.5,3.25 A5.25,5.25 0 1 1 8.5,13.75 A5.25,5.25 0 1 1 8.5,3.25 Z" fill="#9EE6C1"/>
+  <!-- Outline layer: theme foreground (TextPrimary), 1.5 DIP. -->
+  <path d="M8.5,3.25 A5.25,5.25 0 1 1 8.5,13.75 A5.25,5.25 0 1 1 8.5,3.25 Z M12.25,12.25 L16.75,16.75 M6.25,8.5 H10.75 M8.5,6.25 V10.75"
+        fill="none" stroke="#0B0F14" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

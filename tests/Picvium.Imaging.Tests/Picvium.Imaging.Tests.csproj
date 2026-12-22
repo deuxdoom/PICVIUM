@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Independent fixtures (T1-FMT-B1); regenerate with FixtureGenerator/make-fixtures.ps1. -->
+    <Content Include="Fixtures/**" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../src/Picvium.App/fonts/**" Link="fonts/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Using Include="Xunit" />
+    <PackageReference Include="xunit.v3.mtp-v2" />
+    <PackageReference Include="Magick.NET-Q16-AnyCPU" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Picvium.Imaging/Picvium.Imaging.csproj" />
+  </ItemGroup>
+</Project>

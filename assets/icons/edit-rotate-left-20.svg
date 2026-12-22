@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+  <!-- Picvium original drawing for edit.rotateCcw (UI_DESIGN_SYSTEM.md 7). Same coordinates as RotateFillGeometry /
+       RotateLeftOutlineGeometry in src/Picvium.App/Styles/DesignTokens.axaml. -->
+  <!-- Fill layer: pastel lime #D4EE8E (UI_DESIGN_SYSTEM.md 7.3). -->
+  <path d="M8,8.5 H12 V12.5 H8 Z" fill="#D4EE8E"/>
+  <!-- Outline layer: theme foreground (TextPrimary), 1.5 DIP. -->
+  <path d="M14.07,14.57 A5.75,5.75 0 1 0 5.02,7.63 M7.74,6.36 L5.02,7.63 L4.76,4.64 M8,8.5 H12 V12.5 H8 Z"
+        fill="none" stroke="#0B0F14" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

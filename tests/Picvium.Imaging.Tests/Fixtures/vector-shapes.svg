@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="48">
+      <style>.white {fill: #fff}</style><defs><rect id="white" width="32" height="24" class="white"/>
+      <linearGradient id="gradient"><stop stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient></defs>
+      <rect width="32" height="24" fill="red"/><rect x="32" width="32" height="24" fill="lime"/>
+      <rect y="24" width="32" height="24" fill="blue"/><use href="#white" x="32" y="24"/>
+      <rect x="28" y="20" width="8" height="8" fill="url(#gradient)"/></svg>

@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Engine adapter. Magick.NET types stay internal to this project (ARCHITECTURE.md §2). -->
+  <PropertyGroup>
+    <!-- Animation frames live in native memory and are copied with pointers (DecodedAnimation, D-030). -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Target of the app publish (Picvium.App passes it; empty for RID-less dev/test builds, T1-FMT-D3b). The Picvium
+         RAW/GPR natives are verified for win-x64 only; PDFium's package carries natives for Windows RIDs only. -->
+    <PicviumWindowsX64 Condition="'$(PicviumTargetRid)' == '' Or '$(PicviumTargetRid)' == 'win-x64'">true</PicviumWindowsX64>
+    <PicviumWindows Condition="'$(PicviumTargetRid)' == '' Or $(PicviumTargetRid.StartsWith('win-'))">true</PicviumWindows>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Magick.NET-Q16-AnyCPU" />
+    <PackageReference Include="bblanchon.PDFium.Win32" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(PicviumWindows)' == 'true'">
+    <Content Include="../../licenses/pdfium/**/*" Link="licenses/pdfium/%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" IncludeInSingleFile="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Picvium.Imaging.Tests" />
+    <!-- AI upscale dialog tests build results with a fake engine (T5A-03). -->
+    <InternalsVisibleTo Include="Picvium.App.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Picvium.Core/Picvium.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(PicviumWindowsX64)' == 'true' And Exists('../../artifacts/native/raw/win-x64/Picvium.Raw.dll')">
+    <!-- Always replaceable: never embed this LGPL library in the single-file bundle. -->
+    <Content Include="../../artifacts/native/raw/win-x64/Picvium.Raw.dll" Link="lib/Picvium.Raw.dll"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" IncludeInSingleFile="false" />
+    <Content Include="../../licenses/raw/*" Link="licenses/raw/%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" IncludeInSingleFile="false" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(PicviumWindowsX64)' == 'true' And (Exists('../../artifacts/native/raw/win-x64/Picvium.Raw.dll') Or Exists('../../artifacts/native/gpr/win-x64/Picvium.Gpr.exe'))">
+    <!-- One copy of the Zig runtime notices for both native files. -->
+    <Content Include="../../licenses/zig-runtime/*" Link="licenses/zig-runtime/%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" IncludeInSingleFile="false" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(PicviumWindowsX64)' == 'true' And Exists('../../artifacts/native/gpr/win-x64/Picvium.Gpr.exe')">
+    <!-- Separate isolated worker process (T1-FMT-C3c); GprWorker starts it from lib/. -->
+    <Content Include="../../artifacts/native/gpr/win-x64/Picvium.Gpr.exe" Link="lib/Picvium.Gpr.exe"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" IncludeInSingleFile="false" />
+    <Content Include="../../licenses/gpr/*" Link="licenses/gpr/%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" IncludeInSingleFile="false" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(PicviumWindowsX64)' == 'true' And Exists('../../artifacts/native/realesrgan/win-x64/realesrgan-ncnn-vulkan.exe')">
+    <!-- AI upscale engine, models and Microsoft's OpenMP runtime, verified by Get-RealEsrgan.ps1 (T5A-02, D-075/D-076);
+         a separate process that RealEsrganEngine starts from lib/realesrgan. -->
+    <Content Include="../../artifacts/native/realesrgan/win-x64/**/*" Link="lib/realesrgan/%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" IncludeInSingleFile="false" />
+    <Content Include="../../licenses/realesrgan/*" Link="licenses/realesrgan/%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" IncludeInSingleFile="false" />
+  </ItemGroup>
+</Project>

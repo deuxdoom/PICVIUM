@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+  <!-- Picvium original drawing for view.fit (UI_DESIGN_SYSTEM.md 7). Same coordinates as
+       FitFillGeometry / FitOutlineGeometry in src/Picvium.App/Styles/DesignTokens.axaml. -->
+  <!-- Fill layer: pastel lavender #C8B6FF (UI_DESIGN_SYSTEM.md 7.3). -->
+  <path d="M6.75,7.25 H13.25 V12.75 H6.75 Z" fill="#C8B6FF"/>
+  <!-- Outline layer: theme foreground (TextPrimary), 1.5 DIP. -->
+  <path d="M3.75,4.75 H16.25 V15.25 H3.75 Z M6.75,7.25 H13.25 V12.75 H6.75 Z"
+        fill="none" stroke="#0B0F14" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+  <!-- Picvium original drawing for nav.next (UI_DESIGN_SYSTEM.md 7.2: neutral command, outline layer only).
+       Same coordinates as NavigateNextGeometry in src/Picvium.App/Styles/DesignTokens.axaml. -->
+  <path d="M4,10 H15.25 M10.75,5.25 L15.5,10 L10.75,14.75"
+        fill="none" stroke="#0B0F14" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

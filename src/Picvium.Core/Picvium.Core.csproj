@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Pure domain logic: no UI framework, imaging engine or OS API references (ARCHITECTURE.md §3). -->
+</Project>

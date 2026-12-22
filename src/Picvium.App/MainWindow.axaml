@@ -1,0 +1,564 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:chrome="clr-namespace:Avalonia.Controls.Chrome;assembly=Avalonia.Controls"
+        xmlns:local="clr-namespace:Picvium.App.Controls"
+        xmlns:l="clr-namespace:Picvium.App.Localization"
+        mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="720"
+        x:Class="Picvium.App.MainWindow"
+        Title="Picvium"
+        Icon="avares://Picvium/Assets/picvium.ico"
+        Width="1100" Height="720"
+        MinWidth="640" MinHeight="400"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource Background}"
+        Foreground="{DynamicResource TextPrimary}">
+    <Window.Resources>
+        <!-- Keep native Full decoration flags, but supply the titlebar in client content.
+             No default caption overlay should cover the interactive titlebar. -->
+        <ControlTheme x:Key="PicviumChrome" TargetType="chrome:WindowDrawnDecorations">
+            <Setter Property="DefaultTitleBarHeight" Value="40" />
+            <Setter Property="Template">
+                <WindowDrawnDecorationsTemplate>
+                    <chrome:WindowDrawnDecorationsContent />
+                </WindowDrawnDecorationsTemplate>
+            </Setter>
+        </ControlTheme>
+    </Window.Resources>
+    <Window.Styles>
+        <Style Selector="Button.caption">
+            <Setter Property="Width" Value="46" />
+            <Setter Property="Height" Value="40" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style Selector="Button.caption:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource Hover}" />
+        </Style>
+        <Style Selector="Button.caption.close:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource Danger}" />
+        </Style>
+        <Style Selector="Button.caption.close:pointerover">
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <!-- Toolbar command buttons: 32 DIP target, state shown by the background (UI_DESIGN_SYSTEM.md 7.2). -->
+        <Style Selector="Button.tool">
+            <Setter Property="Width" Value="32" />
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.tool:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource Hover}" />
+        </Style>
+        <Style Selector="Button.activeTool /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource Selected}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentText}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <!-- Disabled commands: both icon layers at 40% (UI_DESIGN_SYSTEM.md 7.2). -->
+        <Style Selector="Button.tool:disabled">
+            <Setter Property="Opacity" Value="0.4" />
+        </Style>
+        <Style Selector="Button.tool:disabled /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="Rectangle.toolSeparator">
+            <Setter Property="Width" Value="1" />
+            <Setter Property="Height" Value="20" />
+            <Setter Property="Margin" Value="4,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Fill" Value="{DynamicResource Border}" />
+        </Style>
+        <Style Selector="TextBlock.imageInfo">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <!-- One divider between status-bar groups; every field shares the 12 DIP text centre line. -->
+        <Style Selector="Border.infoSeparator">
+            <Setter Property="Width" Value="1" />
+            <Setter Property="Height" Value="12" />
+            <Setter Property="Margin" Value="10,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Background" Value="{DynamicResource Border}" />
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+    </Window.Styles>
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto,Auto" Margin="{Binding OffScreenMargin, RelativeSource={RelativeSource AncestorType=Window}}">
+        <Border x:Name="TitleBar" Background="{DynamicResource Background}"
+                BorderBrush="{DynamicResource Border}" BorderThickness="0,0,0,1"
+                chrome:WindowDecorationProperties.ElementRole="TitleBar">
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto" Height="40">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0" Spacing="8"
+                            IsHitTestVisible="False">
+                    <Image Width="20" Height="20" Source="avares://Picvium/Assets/picvium-icon-32.png" />
+                    <!-- Light wordmark export (design/wordmark), 14 DIP high. -->
+                    <Image x:Name="ViewerWordmark" Height="14" VerticalAlignment="Center" Stretch="Uniform"
+                           Source="avares://Picvium/Assets/picvium-wordmark-320.png"
+                           RenderOptions.BitmapInterpolationMode="HighQuality" />
+                </StackPanel>
+                <TextBlock x:Name="FileNameText" Grid.Column="1" Margin="12,0" VerticalAlignment="Center"
+                           FontSize="13" TextTrimming="CharacterEllipsis" IsHitTestVisible="False" />
+                <Button x:Name="EditorModeButton" Grid.Column="2" Margin="4,3,10,3" Padding="10,4" Click="OnActionClick"
+                        l:Loc.Key="editor.open" l:Loc.Name="editor.open" l:Loc.Tip="editor.open"
+                        chrome:WindowDecorationProperties.ElementRole="User" />
+                <StackPanel x:Name="CaptionButtons" Grid.Column="3" Orientation="Horizontal">
+                    <Button Classes="caption" Click="OnMinimize" l:Loc.Name="chrome.minimize"
+                            l:Loc.Tip="chrome.minimize" chrome:WindowDecorationProperties.ElementRole="MinimizeButton">
+                        <Path Width="20" Height="20" Stroke="{DynamicResource TextPrimary}" StrokeThickness="1.5"
+                              Data="{StaticResource WindowMinimizeGeometry}" />
+                    </Button>
+                    <Button x:Name="MaximizeButton" Classes="caption" Click="OnMaximizeRestore"
+                            
+                            chrome:WindowDecorationProperties.ElementRole="MaximizeButton">
+                        <Path x:Name="MaximizeIcon" Width="20" Height="20"
+                              Stroke="{DynamicResource TextPrimary}" StrokeThickness="1.5"
+                              Data="{StaticResource WindowMaximizeGeometry}" />
+                    </Button>
+                    <Button Classes="caption close" Click="OnClose" l:Loc.Name="chrome.close"
+                            l:Loc.Tip="chrome.closeTip" chrome:WindowDecorationProperties.ElementRole="CloseButton">
+                        <Path Width="20" Height="20" StrokeThickness="1.5" Data="{StaticResource WindowCloseGeometry}"
+                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+        <Border x:Name="MenuBarHost" Grid.Row="1" Background="{DynamicResource Background}"
+                BorderBrush="{DynamicResource Border}" BorderThickness="0,0,0,1" Padding="4,0">
+            <!-- Only commands with working handlers are exposed. Additional menus arrive with their features. -->
+            <Menu x:Name="MainMenu" Background="Transparent" l:Loc.Name="menu.bar">
+                <MenuItem x:Name="FileMenu" l:Loc.Key="menu.file">
+                    <MenuItem x:Name="OpenMenu" l:Loc.Key="menu.file.open" InputGesture="Ctrl+O" Click="OnActionClick" />
+                    <MenuItem x:Name="OpenFolderMenu" l:Loc.Key="menu.file.openFolder" InputGesture="Ctrl+Shift+O"
+                              Click="OnActionClick" />
+                    <MenuItem x:Name="RecentFilesMenu" l:Loc.Key="files.recentFiles" Click="OnActionClick" />
+                    <MenuItem x:Name="RecentFoldersMenu" l:Loc.Key="files.recentFolders" Click="OnActionClick" />
+                    <MenuItem x:Name="ClearRecentMenu" l:Loc.Key="files.clearRecent" Click="OnActionClick" />
+                    <MenuItem x:Name="PasteImageMenu" l:Loc.Key="files.pasteImage" Click="OnActionClick" />
+                    <Separator />
+                    <MenuItem x:Name="SaveAsMenu" l:Loc.Key="menu.file.saveAs" InputGesture="Ctrl+S" Click="OnActionClick"
+                              IsEnabled="False" />
+                    <MenuItem x:Name="ReloadMenu" l:Loc.Key="menu.file.reload" InputGesture="F5" Click="OnActionClick"
+                              IsEnabled="False" />
+                    <MenuItem l:Loc.Key="jpeg.title">
+                        <MenuItem x:Name="JpegLeftMenu" l:Loc.Key="menu.edit.rotateLeft" Click="OnActionClick" />
+                        <MenuItem x:Name="JpegRightMenu" l:Loc.Key="menu.edit.rotateRight" Click="OnActionClick" />
+                        <MenuItem x:Name="JpegHorizontalMenu" l:Loc.Key="menu.edit.flipHorizontal" Click="OnActionClick" />
+                        <MenuItem x:Name="JpegVerticalMenu" l:Loc.Key="menu.edit.flipVertical" Click="OnActionClick" />
+                    </MenuItem>
+                    <Separator />
+                    <MenuItem x:Name="DeleteMenu" l:Loc.Key="menu.file.delete" InputGesture="Delete" Click="OnActionClick" IsEnabled="False" />
+                    <MenuItem x:Name="RenameMenu" l:Loc.Key="files.rename" Click="OnActionClick" />
+                    <MenuItem x:Name="CopyToMenu" l:Loc.Key="files.copy" Click="OnActionClick" />
+                    <MenuItem x:Name="MoveToMenu" l:Loc.Key="files.move" Click="OnActionClick" />
+                    <Separator />
+                    <MenuItem x:Name="ExitMenu" l:Loc.Key="menu.file.exit" InputGesture="Escape" Click="OnActionClick" />
+                </MenuItem>
+                <!-- Hidden label sources for viewer actions that open the separate editor. -->
+                <MenuItem x:Name="EditMenu" l:Loc.Key="menu.edit" IsVisible="False">
+                    <MenuItem x:Name="CopyImageMenu" l:Loc.Key="menu.edit.copyImage" InputGesture="Ctrl+C" Click="OnActionClick"
+                              IsEnabled="False" />
+                    <Separator />
+                    <MenuItem x:Name="RotateMenu" l:Loc.Key="menu.edit.rotate" IsEnabled="False">
+                        <MenuItem x:Name="RotateLeftMenu" l:Loc.Key="menu.edit.rotateLeft" InputGesture="L"
+                                  Click="OnActionClick" />
+                        <MenuItem x:Name="RotateRightMenu" l:Loc.Key="menu.edit.rotateRight" InputGesture="R"
+                                  Click="OnActionClick" />
+                        <MenuItem x:Name="Rotate180Menu" l:Loc.Key="menu.edit.rotate180" Click="OnActionClick" />
+                        <Separator />
+                        <MenuItem x:Name="FlipHorizontalMenu" l:Loc.Key="menu.edit.flipHorizontal" Click="OnActionClick" />
+                        <MenuItem x:Name="FlipVerticalMenu" l:Loc.Key="menu.edit.flipVertical" Click="OnActionClick" />
+                    </MenuItem>
+                    <MenuItem x:Name="ResizeMenu" l:Loc.Key="menu.edit.resize" InputGesture="Ctrl+R" Click="OnActionClick"
+                              IsEnabled="False" />
+                    <MenuItem x:Name="AiUpscaleMenu" l:Loc.Key="menu.edit.aiUpscale" Click="OnActionClick" IsEnabled="False" />
+                    <MenuItem x:Name="CropMenu" l:Loc.Key="menu.edit.crop" InputGesture="X" Click="OnActionClick" IsEnabled="False" />
+                </MenuItem>
+                <MenuItem x:Name="ViewMenu" l:Loc.Key="menu.view">
+                    <MenuItem x:Name="SlideshowMenu" l:Loc.Key="slide.start" Click="OnActionClick" />
+                    <MenuItem x:Name="SlideshowPauseMenu" l:Loc.Key="slide.pause" Click="OnActionClick" />
+                    <MenuItem x:Name="SlideshowStopMenu" l:Loc.Key="slide.stop" Click="OnActionClick" />
+                    <Separator />
+                    <!-- view.* (T1-03). Gestures: + - 0 1 F, as in ACDSee/FastStone. -->
+                    <MenuItem x:Name="ZoomInMenu" l:Loc.Key="menu.view.zoomIn" InputGesture="OemPlus" Click="OnActionClick" IsEnabled="False" />
+                    <MenuItem x:Name="ZoomOutMenu" l:Loc.Key="menu.view.zoomOut" InputGesture="OemMinus" Click="OnActionClick" IsEnabled="False" />
+                    <MenuItem x:Name="FitMenu" l:Loc.Key="menu.view.fit" InputGesture="D0" Click="OnActionClick" IsEnabled="False" />
+                    <MenuItem x:Name="ActualSizeMenu" l:Loc.Key="menu.view.actualSize" InputGesture="D1" Click="OnActionClick"
+                              IsEnabled="False" />
+                    <MenuItem x:Name="SmoothMenu" l:Loc.Key="menu.view.smooth" ToggleType="CheckBox" Click="OnActionClick" />
+                    <Separator />
+                    <MenuItem x:Name="FullScreenMenu" l:Loc.Key="menu.view.fullScreen" InputGesture="F" Click="OnActionClick" />
+                    <MenuItem x:Name="AutoHideMenu" l:Loc.Key="menu.view.autoHideMenu" ToggleType="CheckBox" Click="OnActionClick" />
+                    <MenuItem x:Name="ToolBarMenu" l:Loc.Key="menu.view.toolBar" ToggleType="CheckBox" IsChecked="True"
+                              InputGesture="Ctrl+Shift+T" Click="OnActionClick" />
+                    <MenuItem x:Name="StatusBarMenu" l:Loc.Key="menu.view.statusBar" ToggleType="CheckBox" IsChecked="True"
+                              InputGesture="Ctrl+Shift+B" Click="OnActionClick" />
+                    <MenuItem x:Name="MetadataMenu" l:Loc.Key="menu.view.metadata" ToggleType="CheckBox" Click="OnActionClick" />
+                    <MenuItem x:Name="ThumbnailsMenu" l:Loc.Key="menu.view.thumbnails" ToggleType="CheckBox" Click="OnActionClick" />
+                    <MenuItem x:Name="CompareMenu" l:Loc.Key="compare.title" Click="OnActionClick" />
+                    <MenuItem x:Name="HistogramMenu" l:Loc.Key="viewer.histogram" Click="OnActionClick" />
+                    <MenuItem x:Name="PixelInspectorMenu" l:Loc.Key="viewer.pixelInspector" ToggleType="CheckBox" Click="OnActionClick" />
+                    <MenuItem x:Name="ExifOverlayMenu" l:Loc.Key="viewer.exifOverlay" ToggleType="CheckBox" Click="OnActionClick" />
+                    <MenuItem x:Name="CustomizeToolbarMenu" l:Loc.Key="menu.view.customizeToolbar" Click="OnActionClick" />
+                    <Separator x:Name="MediaSeparator" IsVisible="False" />
+                    <MenuItem x:Name="PlayPauseMenu" l:Loc.Key="menu.view.pause" InputGesture="P"
+                              Click="OnActionClick" IsVisible="False" />
+                    <MenuItem x:Name="PreviousFrameMenu" l:Loc.Key="animation.previousFrame" Click="OnActionClick" IsVisible="False" />
+                    <MenuItem x:Name="NextFrameMenu" l:Loc.Key="animation.nextFrame" Click="OnActionClick" IsVisible="False" />
+                    <MenuItem x:Name="AnimationSpeedMenu" l:Loc.Key="animation.speed" Click="OnActionClick" IsVisible="False" />
+                    <MenuItem x:Name="SaveFrameMenu" l:Loc.Key="animation.saveFrame" Click="OnActionClick" IsVisible="False" />
+                    <MenuItem x:Name="PreviousPageMenu" l:Loc.Key="menu.view.previousPage" InputGesture="PageUp"
+                              Click="OnActionClick" IsVisible="False" />
+                    <MenuItem x:Name="NextPageMenu" l:Loc.Key="menu.view.nextPage" InputGesture="PageDown"
+                              Click="OnActionClick" IsVisible="False" />
+                </MenuItem>
+                <!-- nav.* (T1-02): images of the open file's folder in natural file-name order. -->
+                <MenuItem x:Name="GoMenu" l:Loc.Key="menu.go">
+                    <MenuItem x:Name="PreviousImageMenu" l:Loc.Key="menu.go.previous" InputGesture="Left"
+                              Click="OnActionClick" IsEnabled="False" />
+                    <MenuItem x:Name="NextImageMenu" l:Loc.Key="menu.go.next" InputGesture="Right"
+                              Click="OnActionClick" IsEnabled="False" />
+                    <Separator />
+                    <MenuItem x:Name="FirstImageMenu" l:Loc.Key="menu.go.first" InputGesture="Home"
+                              Click="OnActionClick" IsEnabled="False" />
+                    <MenuItem x:Name="LastImageMenu" l:Loc.Key="menu.go.last" InputGesture="End"
+                              Click="OnActionClick" IsEnabled="False" />
+                </MenuItem>
+                <!-- tools.* (T-UI-02): ACDSee Tools (rotate, set wallpaper) and FastStone 도구 (바탕화면 설정).
+                     Batch rename, compare and lossless JPEG tools arrive with their tickets. -->
+                <MenuItem x:Name="ToolsMenu" l:Loc.Key="menu.tools">
+                    <MenuItem x:Name="CommandPaletteMenu" l:Loc.Key="menu.tools.commandPalette" Click="OnActionClick" />
+                    <MenuItem x:Name="BatchConvertMenu" l:Loc.Key="menu.tools.batchConvert" Click="OnActionClick" />
+                    <Separator />
+                    <MenuItem x:Name="ToolsRotateLeftMenu" l:Loc.Key="menu.tools.rotateLeft" InputGesture="L" Click="OnActionClick"
+                              IsEnabled="False" />
+                    <MenuItem x:Name="ToolsRotateRightMenu" l:Loc.Key="menu.tools.rotateRight" InputGesture="R" Click="OnActionClick"
+                              IsEnabled="False" />
+                    <MenuItem x:Name="ToolsMosaicMenu" l:Loc.Key="editor.mosaic" ToggleType="CheckBox" Click="OnActionClick" />
+                    <Separator />
+                    <MenuItem x:Name="WallpaperMenu" l:Loc.Key="menu.tools.wallpaper" IsEnabled="False">
+                        <MenuItem x:Name="WallpaperFillMenu" l:Loc.Key="menu.tools.wallpaperFill" Tag="Fill" Click="OnActionClick" />
+                        <MenuItem x:Name="WallpaperFitMenu" l:Loc.Key="menu.tools.wallpaperFit" Tag="Fit" Click="OnActionClick" />
+                        <MenuItem x:Name="WallpaperStretchMenu" l:Loc.Key="menu.tools.wallpaperStretch" Tag="Stretch" Click="OnActionClick" />
+                        <MenuItem x:Name="WallpaperTileMenu" l:Loc.Key="menu.tools.wallpaperTile" Tag="Tile" Click="OnActionClick" />
+                        <MenuItem x:Name="WallpaperCenterMenu" l:Loc.Key="menu.tools.wallpaperCenter" Tag="Center" Click="OnActionClick" />
+                    </MenuItem>
+                    <MenuItem x:Name="RevealMenu" l:Loc.Key="menu.tools.reveal" Click="OnActionClick" IsEnabled="False" />
+                    <Separator />
+                    <MenuItem x:Name="LanguageMenu" l:Loc.Key="menu.tools.language" />
+                    <!-- Installed toolbar icon themes, found again on every open (T-ICON-01). -->
+                    <MenuItem x:Name="IconThemeMenu" l:Loc.Key="menu.tools.iconTheme"><Separator /></MenuItem>
+                    <MenuItem x:Name="FileAssociationsMenu" l:Loc.Key="menu.tools.fileAssociations" Click="OnActionClick" />
+                    <MenuItem x:Name="SettingsMenu" l:Loc.Key="menu.tools.settings" Click="OnActionClick" />
+                </MenuItem>
+                <!-- help.* (T-UI-02): FastStone 도움말 / ACDSee Help, without registration or donation items. -->
+                <MenuItem x:Name="HelpMenu" l:Loc.Key="menu.help">
+                    <MenuItem x:Name="GuideMenu" l:Loc.Key="menu.help.guide" Click="OnActionClick" />
+                    <MenuItem x:Name="ShortcutsMenu" l:Loc.Key="menu.help.shortcuts" InputGesture="F1" Click="OnActionClick" />
+                    <Separator />
+                    <MenuItem x:Name="HomepageMenu" l:Loc.Key="menu.help.homepage" Click="OnActionClick" />
+                    <Separator />
+                    <MenuItem x:Name="UpdateMenu" l:Loc.Key="update.check" Click="OnActionClick" />
+                    <MenuItem x:Name="AboutMenu" l:Loc.Key="menu.help.about" Click="OnActionClick" />
+                </MenuItem>
+            </Menu>
+        </Border>
+        <Border x:Name="ToolBarHost" Grid.Row="2" Background="{DynamicResource Background}" Padding="8,4"
+                BorderBrush="{DynamicResource Border}" BorderThickness="0,0,0,1">
+            <Grid x:Name="ToolbarLayoutHost" ColumnDefinitions="*,Auto,Auto,Auto">
+            <StackPanel x:Name="ToolbarItems" Orientation="Horizontal" Spacing="4" ClipToBounds="True" l:Loc.Name="toolbar.name">
+                <Button x:Name="OpenButton" Classes="tool" Click="OnActionClick">
+                    <Panel Width="20" Height="20">
+                        <Path Fill="{DynamicResource OpenIconFill}" Data="{StaticResource FileOpenFillGeometry}" />
+                        <Path Stroke="{DynamicResource TextPrimary}" StrokeThickness="1.5" StrokeJoin="Round"
+                              StrokeLineCap="Round" Data="{StaticResource FileOpenOutlineGeometry}" />
+                    </Panel>
+                </Button>
+                <Button x:Name="SaveAsButton" Classes="tool" Click="OnActionClick" IsEnabled="False" ToolTip.ShowOnDisabled="True">
+                    <Panel Width="20" Height="20">
+                        <Path Fill="{DynamicResource SaveIconFill}" Data="{StaticResource SaveFillGeometry}" />
+                        <Path Stroke="{DynamicResource TextPrimary}" StrokeThickness="1.5" StrokeLineCap="Round"
+                              StrokeJoin="Round" Data="{StaticResource SaveOutlineGeometry}" />
+                    </Panel>
+                </Button>
+                <Rectangle Classes="toolSeparator" />
+                <Button x:Name="PreviousImageButton" Classes="tool" Click="OnActionClick" IsEnabled="False" ToolTip.ShowOnDisabled="True">
+                    <Path Width="20" Height="20" Stroke="{DynamicResource TextPrimary}" StrokeThickness="1.5"
+                          StrokeLineCap="Round" StrokeJoin="Round" Data="{StaticResource NavigatePreviousGeometry}" />
+                </Button>
+                <Button x:Name="NextImageButton" Classes="tool" Click="OnActionClick" IsEnabled="False" ToolTip.ShowOnDisabled="True">
+                    <Path Width="20" Height="20" Stroke="{DynamicResource TextPrimary}" StrokeThickness="1.5"
+                          StrokeLineCap="Round" StrokeJoin="Round" Data="{StaticResource NavigateNextGeometry}" />
+                </Button>
+                <Rectangle Classes="toolSeparator" />
+                <Button x:Name="ZoomInButton" Classes="tool" Click="OnActionClick" IsEnabled="False" ToolTip.ShowOnDisabled="True">
+                    <Panel Width="20" Height="20">
+                        <Path Fill="{DynamicResource ZoomInIconFill}" Data="{StaticResource ZoomLensFillGeometry}" />
+                        <Path Stroke="{DynamicResource TextPrimary}" StrokeThickness="1.5" StrokeLineCap="Round"
+                              StrokeJoin="Round" Data="{StaticResource ZoomInOutlineGeometry}" />
+                    </Panel>
+                </Button>
+                <Button x:Name="ZoomOutButton" Classes="tool" Click="OnActionClick" IsEnabled="False" ToolTip.ShowOnDisabled="True">
+                    <Panel Width="20" Height="20">
+                        <Path Fill="{DynamicResource ZoomOutIconFill}" Data="{StaticResource ZoomLensFillGeometry}" />
+                        <Path Stroke="{DynamicResource TextPrimary}" StrokeThickness="1.5" StrokeLineCap="Round"
+                              StrokeJoin="Round" Data="{StaticResource ZoomOutOutlineGeometry}" />
+                    </Panel>
+                </Button>
+                <Button x:Name="FitButton" Classes="tool" Click="OnActionClick" IsEnabled="False" ToolTip.ShowOnDisabled="True">
+                    <Panel Width="20" Height="20">
+                        <Path Fill="{DynamicResource FitIconFill}" Data="{StaticResource FitFillGeometry}" />
+                        <Path Stroke="{DynamicResource TextPrimary}" StrokeThickness="1.5" StrokeLineCap="Round"
+                              StrokeJoin="Round" Data="{StaticResource FitOutlineGeometry}" />
+                    </Panel>
+                </Button>
+                <Button x:Name="ActualSizeButton" Classes="tool" Click="OnActionClick" IsEnabled="False"
+                        ToolTip.ShowOnDisabled="True">
+                    <Panel Width="20" Height="20">
+                        <Path Fill="{DynamicResource ActualSizeIconFill}" Data="{StaticResource ActualSizeFillGeometry}" />
+                        <Path Stroke="{DynamicResource TextPrimary}" StrokeThickness="1.5" StrokeLineCap="Round"
+                              StrokeJoin="Round" Data="{StaticResource ActualSizeOutlineGeometry}" />
+                    </Panel>
+                </Button>
+                <!-- FastStone-style smoothing switch: off = default interpolation, on = high-quality (D-039). -->
+                <CheckBox x:Name="SmoothCheck" l:Loc.Key="toolbar.smooth" Click="OnActionClick" FontSize="12" Margin="6,0,2,0"
+                          VerticalAlignment="Center" />
+                <Rectangle Classes="toolSeparator" />
+                <Button x:Name="RotateLeftButton" Classes="tool" Click="OnActionClick" IsEnabled="False" ToolTip.ShowOnDisabled="True">
+                    <Panel Width="20" Height="20">
+                        <Path Fill="{DynamicResource RotateLeftIconFill}" Data="{StaticResource RotateFillGeometry}" />
+                        <Path Stroke="{DynamicResource TextPrimary}" StrokeThickness="1.5" StrokeLineCap="Round"
+                              StrokeJoin="Round" Data="{StaticResource RotateLeftOutlineGeometry}" />
+                    </Panel>
+                </Button>
+                <Button x:Name="ResizeButton" Classes="tool" Click="OnActionClick" IsEnabled="False" ToolTip.ShowOnDisabled="True">
+                    <Panel Width="20" Height="20">
+                        <Path Fill="{DynamicResource ResizeIconFill}" Data="{StaticResource ResizeFillGeometry}" />
+                        <Path Stroke="{DynamicResource TextPrimary}" StrokeThickness="1.5" StrokeLineCap="Round"
+                              StrokeJoin="Round" Data="{StaticResource ResizeOutlineGeometry}" />
+                    </Panel>
+                </Button>
+                <Button x:Name="CropButton" Classes="tool" Click="OnActionClick" IsEnabled="False" ToolTip.ShowOnDisabled="True">
+                    <Panel Width="20" Height="20">
+                        <Path Fill="{DynamicResource CropIconFill}" Data="{StaticResource CropFillGeometry}" />
+                        <Path Stroke="{DynamicResource TextPrimary}" StrokeThickness="1.5" StrokeLineCap="Round"
+                              StrokeJoin="Round" Data="{StaticResource CropOutlineGeometry}" />
+                    </Panel>
+                </Button>
+                <Button x:Name="RotateRightButton" Classes="tool" Click="OnActionClick" IsEnabled="False" ToolTip.ShowOnDisabled="True">
+                    <Panel Width="20" Height="20">
+                        <Path Fill="{DynamicResource RotateRightIconFill}" Data="{StaticResource RotateFillGeometry}" />
+                        <Path Stroke="{DynamicResource TextPrimary}" StrokeThickness="1.5" StrokeLineCap="Round"
+                              StrokeJoin="Round" Data="{StaticResource RotateRightOutlineGeometry}" />
+                    </Panel>
+                </Button>
+                <Rectangle Classes="toolSeparator" />
+                <Button x:Name="FullScreenButton" Classes="tool" Click="OnActionClick">
+                    <Panel Width="20" Height="20">
+                        <Path Fill="{DynamicResource FullScreenIconFill}" Data="{StaticResource FullScreenFillGeometry}" />
+                        <Path Stroke="{DynamicResource TextPrimary}" StrokeThickness="1.5" StrokeLineCap="Round"
+                              StrokeJoin="Round" Data="{StaticResource FullScreenOutlineGeometry}" />
+                    </Panel>
+                </Button>
+                <Button x:Name="MetadataButton" Classes="tool" Click="OnActionClick">
+                    <Panel Width="20" Height="20">
+                        <Path Fill="{DynamicResource MetadataIconFill}" Data="{StaticResource MetadataFillGeometry}" />
+                        <Path Stroke="{DynamicResource TextPrimary}" StrokeThickness="1.5" StrokeJoin="Round"
+                              Data="{StaticResource MetadataOutlineGeometry}" />
+                    </Panel>
+                </Button>
+                <Button x:Name="PlayPauseButton" Classes="tool" Click="OnActionClick" IsVisible="False">
+                    <Panel Width="20" Height="20">
+                        <Path x:Name="PlayPauseFill" Fill="{DynamicResource PlayIconFill}"
+                              Data="{StaticResource PauseGeometry}" />
+                        <Path x:Name="PlayPauseOutline" Stroke="{DynamicResource TextPrimary}" StrokeThickness="1.5"
+                              StrokeJoin="Round" Data="{StaticResource PauseGeometry}" />
+                    </Panel>
+                </Button>
+                <TextBlock x:Name="AnimationFramePosition" IsVisible="False" FontSize="12" VerticalAlignment="Center" Margin="4,0" />
+                <StackPanel x:Name="PageControls" Orientation="Horizontal" Spacing="4" IsVisible="False">
+                    <Rectangle Classes="toolSeparator" />
+                    <Button x:Name="PreviousPageButton" Classes="tool" Click="OnActionClick">
+                        <Path Width="20" Height="20" Data="M13,4 L7,10 L13,16"
+                              Stroke="{DynamicResource TextPrimary}" StrokeThickness="1.5" StrokeLineCap="Round" />
+                    </Button>
+                    <TextBlock x:Name="PagePosition" VerticalAlignment="Center" FontSize="12" MinWidth="44"
+                               TextAlignment="Center" l:Loc.Name="toolbar.pagePosition" />
+                    <Button x:Name="NextPageButton" Classes="tool" Click="OnActionClick">
+                        <Path Width="20" Height="20" Data="M7,4 L13,10 L7,16"
+                              Stroke="{DynamicResource TextPrimary}" StrokeThickness="1.5" StrokeLineCap="Round" />
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+                <Button x:Name="ToolbarOverflowButton" Grid.Column="2" Classes="tool" Margin="4,0,0,0" Content="⋯"
+                        Click="OnToolbarOverflow" IsVisible="False" l:Loc.Tip="toolbar.more" l:Loc.Name="toolbar.moreName" />
+                <Button x:Name="ToolbarCustomizeButton" Grid.Column="3" Classes="tool" Margin="4,0,0,0" Click="OnActionClick"
+                        l:Loc.Tip="toolbar.customize" l:Loc.Name="toolbar.customize">
+                    <Panel Width="20" Height="20">
+                        <Path Fill="{DynamicResource CustomizeIconFill}" Data="{StaticResource CustomizeToolbarFillGeometry}" />
+                        <Path Stroke="{DynamicResource TextPrimary}" StrokeThickness="1.5"
+                              StrokeLineCap="Round" Data="{StaticResource CustomizeToolbarGeometry}" />
+                    </Panel>
+                </Button>
+            </Grid>
+        </Border>
+        <Border x:Name="MenuRevealStrip" Grid.Row="2" Background="Transparent" Height="4" VerticalAlignment="Top" IsVisible="False" />
+        <Grid x:Name="ViewerLayout" Grid.Row="3" ColumnDefinitions="*,Auto">
+        <Border x:Name="ViewerHost" Background="{DynamicResource Canvas}" ClipToBounds="True" Focusable="True">
+            <!-- Right-click menu: the essential items of the ACDSee Quick View / FastStone image menus, same handlers
+                 as the menu bar. Only offered while an image is shown; smoothing and copy stay in the menu bar
+                 (user instruction 2026-10-13). -->
+            <Border.ContextMenu>
+                    <local:PositionedContextMenu x:Name="ViewerContextMenu" Opening="OnViewerContextMenuOpening"
+                                 Placement="AnchorAndGravity" PlacementAnchor="TopLeft" PlacementGravity="BottomRight">
+                    <MenuItem x:Name="ContextNextMenu" l:Loc.Key="menu.go.next" InputGesture="Right" Click="OnActionClick" />
+                    <MenuItem x:Name="ContextPreviousMenu" l:Loc.Key="menu.go.previous" InputGesture="Left" Click="OnActionClick" />
+                    <Separator />
+                    <MenuItem x:Name="ContextRotateLeftMenu" l:Loc.Key="menu.tools.rotateLeft" InputGesture="L" Click="OnActionClick" />
+                    <MenuItem x:Name="ContextRotateRightMenu" l:Loc.Key="menu.tools.rotateRight" InputGesture="R" Click="OnActionClick" />
+                    <MenuItem x:Name="ContextMosaicMenu" l:Loc.Key="editor.mosaic" ToggleType="CheckBox" Click="OnActionClick" />
+                    <Separator />
+                    <MenuItem x:Name="ContextZoomInMenu" l:Loc.Key="menu.view.zoomIn" InputGesture="OemPlus" Click="OnActionClick" />
+                    <MenuItem x:Name="ContextZoomOutMenu" l:Loc.Key="menu.view.zoomOut" InputGesture="OemMinus" Click="OnActionClick" />
+                    <MenuItem x:Name="ContextFitMenu" l:Loc.Key="menu.view.fit" InputGesture="D0" Click="OnActionClick" />
+                    <MenuItem x:Name="ContextActualSizeMenu" l:Loc.Key="menu.view.actualSize" InputGesture="D1" Click="OnActionClick" />
+                    <Separator />
+                    <MenuItem x:Name="ContextFullScreenMenu" l:Loc.Key="menu.view.fullScreen" InputGesture="F" Click="OnActionClick" />
+                    <MenuItem x:Name="ContextAutoHideMenu" l:Loc.Key="menu.view.autoHideMenu" ToggleType="CheckBox" Click="OnActionClick" />
+                    <MenuItem x:Name="ContextMetadataMenu" l:Loc.Key="menu.view.metadata" ToggleType="CheckBox" Click="OnActionClick" />
+                    <MenuItem x:Name="ContextWallpaperMenu" l:Loc.Key="menu.tools.wallpaper">
+                        <MenuItem x:Name="ContextWallpaperFillMenu" l:Loc.Key="menu.tools.wallpaperFill" Click="OnActionClick" />
+                        <MenuItem x:Name="ContextWallpaperFitMenu" l:Loc.Key="menu.tools.wallpaperFit" Click="OnActionClick" />
+                        <MenuItem x:Name="ContextWallpaperStretchMenu" l:Loc.Key="menu.tools.wallpaperStretch" Click="OnActionClick" />
+                        <MenuItem x:Name="ContextWallpaperTileMenu" l:Loc.Key="menu.tools.wallpaperTile" Click="OnActionClick" />
+                        <MenuItem x:Name="ContextWallpaperCenterMenu" l:Loc.Key="menu.tools.wallpaperCenter" Click="OnActionClick" />
+                    </MenuItem>
+                </local:PositionedContextMenu>
+            </Border.ContextMenu>
+            <Panel>
+                <StackPanel x:Name="EmptyState" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
+                    <Image Width="280" HorizontalAlignment="Center" Stretch="Uniform"
+                           Source="avares://Picvium/Assets/picvium-wordmark-960.png"
+                           RenderOptions.BitmapInterpolationMode="HighQuality"
+                           AutomationProperties.Name="Picvium" />
+                    <TextBlock l:Loc.Key="brand.slogan" FontSize="15" MaxWidth="460" TextWrapping="Wrap" TextAlignment="Center"
+                               Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Center" />
+                    <TextBlock x:Name="EmptyOpenHint" Margin="0,24,0,0" FontSize="13" MaxWidth="460" TextWrapping="Wrap" TextAlignment="Center"
+                               Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Center" />
+                </StackPanel>
+                <!-- Sized by ViewFit in device pixels; alpha is composited over the canvas color.
+                     Display interpolation becomes configurable in T1-05. -->
+                <Image x:Name="Viewer" IsVisible="False" Stretch="Fill" IsHitTestVisible="False"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       RenderOptions.BitmapInterpolationMode="MediumQuality" />
+                <Canvas x:Name="PdfDetailLayer" IsHitTestVisible="False">
+                    <Image x:Name="PdfDetail" IsVisible="False" Stretch="Fill" IsHitTestVisible="False"
+                           RenderOptions.BitmapInterpolationMode="HighQuality" />
+                </Canvas>
+                <Border x:Name="PreviewBanner" IsVisible="False" HorizontalAlignment="Stretch" VerticalAlignment="Top"
+                        Margin="24" Padding="12,6" CornerRadius="6" Background="{DynamicResource SurfaceElevated}"
+                        BorderBrush="{DynamicResource Border}" BorderThickness="1" IsHitTestVisible="False">
+                    <TextBlock l:Loc.Key="info.previewTip" FontSize="13" TextWrapping="Wrap" />
+                </Border>
+                <Border x:Name="ExifOverlay" IsVisible="False" IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Top"
+                        Margin="16" Padding="12" CornerRadius="6" Background="#B30B0F14" MaxWidth="600">
+                    <TextBlock x:Name="ExifOverlayText" Foreground="White" FontSize="13" TextWrapping="Wrap" />
+                </Border>
+                <Border x:Name="PixelInspector" IsVisible="False" IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                        Margin="16,0,16,56" Padding="10,6" CornerRadius="6" Background="#B30B0F14">
+                    <TextBlock x:Name="PixelInspectorText" Foreground="White" FontSize="12" TextWrapping="Wrap" />
+                </Border>
+                <!-- Compact, click-through shortcut hint, just below the document centre. -->
+                <Border x:Name="PageNavigationHint" IsVisible="False" Opacity="0" IsHitTestVisible="False"
+                        HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20,96,20,0"
+                        MaxWidth="480" Padding="16,10" CornerRadius="10" Background="#B30B0F14"
+                        BorderBrush="#30FFFFFF" BorderThickness="1">
+                    <Border.Transitions>
+                        <Transitions>
+                            <DoubleTransition Property="Opacity" Duration="0:0:0.4" />
+                        </Transitions>
+                    </Border.Transitions>
+                    <TextBlock x:Name="PageNavigationHintText" FontSize="14"
+                               Foreground="White" TextWrapping="Wrap" TextAlignment="Center" />
+                </Border>
+                <Border x:Name="ZoomHint" IsVisible="False" IsHitTestVisible="False" Focusable="False"
+                        HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="16,0,16,48"
+                        MinWidth="96" Padding="18,10" CornerRadius="10" Background="#B30B0F14"
+                        BorderBrush="#30FFFFFF" BorderThickness="1">
+                    <TextBlock x:Name="ZoomHintText" FontSize="18" FontWeight="SemiBold"
+                               Foreground="White" TextAlignment="Center" />
+                </Border>
+                <Border x:Name="StatusBanner" IsVisible="False" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                        Margin="24" Padding="12,6" CornerRadius="6" Background="{DynamicResource SurfaceElevated}"
+                        BorderBrush="{DynamicResource Border}" BorderThickness="1">
+                    <TextBlock x:Name="StatusText" FontSize="13" TextWrapping="Wrap" MaxWidth="640" />
+                </Border>
+            </Panel>
+        </Border>
+        <Border x:Name="MetadataHost" Grid.Column="1" Width="320" IsVisible="False"
+                Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Border}" BorderThickness="1,0,0,0"
+                l:Loc.Name="meta.sidebarName" />
+        </Grid>
+        <Border x:Name="QuickEditHost" Grid.Row="4" IsVisible="False" Background="{DynamicResource Surface}"
+                BorderBrush="{DynamicResource Border}" BorderThickness="0,1,0,0" />
+        <!-- view.thumbnails (T2-02): optional filmstrip of the folder, virtualized, thumbnails decoded on demand. -->
+        <Border x:Name="ThumbnailStrip" Grid.Row="5" IsVisible="False" Background="{DynamicResource Surface}"
+                BorderBrush="{DynamicResource Border}" BorderThickness="0,1,0,0" l:Loc.Name="thumbs.name">
+            <ListBox x:Name="ThumbnailList" Height="104" Background="Transparent" BorderThickness="0" Padding="6,4"
+                     ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <VirtualizingStackPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+            </ListBox>
+        </Border>
+        <Border x:Name="ImageInformationBar" Grid.Row="6" Padding="12,5"
+                Background="{DynamicResource Background}" BorderBrush="{DynamicResource Border}" BorderThickness="0,1,0,0"
+                l:Loc.Name="info.name">
+            <!-- User-specified order (T-UI-06): [file i/n] | name | resolution bits format | size | modified | zoom.
+                 Capture/creation dates stay in the EXIF panel and the tooltips. -->
+            <Grid x:Name="InformationLayout" ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*">
+                <TextBlock x:Name="PositionInfo" Classes="imageInfo" l:Loc.Name="info.position" />
+                <Border x:Name="InformationSeparator1" Grid.Column="1" Classes="infoSeparator" />
+                <TextBlock x:Name="InformationFileName" Grid.Column="2" Classes="imageInfo" MinWidth="96"
+                           TextTrimming="CharacterEllipsis" l:Loc.Name="info.fileName" />
+                <Border x:Name="InformationSeparator2" Grid.Column="3" Classes="infoSeparator" />
+                <TextBlock x:Name="DimensionsInfo" Grid.Column="4" Classes="imageInfo" l:Loc.Name="info.dimensions" />
+                <TextBlock x:Name="DepthInfo" Grid.Column="5" Classes="imageInfo" Margin="8,0,0,0" l:Loc.Name="info.depth" />
+                <TextBlock x:Name="FormatInfo" Grid.Column="6" Classes="imageInfo" Margin="8,0,0,0" l:Loc.Name="info.format" />
+                <Border x:Name="InformationSeparator3" Grid.Column="7" Classes="infoSeparator" />
+                <TextBlock x:Name="SizeInfo" Grid.Column="8" Classes="imageInfo" l:Loc.Name="info.size" />
+                <Border x:Name="InformationSeparator4" Grid.Column="9" Classes="infoSeparator" />
+                <TextBlock x:Name="ModifiedDateInfo" Grid.Column="10" Classes="imageInfo" l:Loc.Name="info.modified" />
+                <Border x:Name="InformationSeparator5" Grid.Column="11" Classes="infoSeparator" />
+                <TextBlock x:Name="ZoomInfo" Grid.Column="12" Classes="imageInfo" l:Loc.Name="info.zoom" />
+            </Grid>
+        </Border>
+        <Panel x:Name="ResizeEdges" Grid.RowSpan="7">
+            <Border Height="5" Margin="8,0" VerticalAlignment="Top" Background="Transparent"
+                    Cursor="SizeNorthSouth" chrome:WindowDecorationProperties.ElementRole="ResizeN" />
+            <Border Height="5" Margin="8,0" VerticalAlignment="Bottom" Background="Transparent"
+                    Cursor="SizeNorthSouth" chrome:WindowDecorationProperties.ElementRole="ResizeS" />
+            <Border Width="5" Margin="0,8" HorizontalAlignment="Left" Background="Transparent"
+                    Cursor="SizeWestEast" chrome:WindowDecorationProperties.ElementRole="ResizeW" />
+            <Border Width="5" Margin="0,8" HorizontalAlignment="Right" Background="Transparent"
+                    Cursor="SizeWestEast" chrome:WindowDecorationProperties.ElementRole="ResizeE" />
+            <Border Width="8" Height="8" HorizontalAlignment="Left" VerticalAlignment="Top" Background="Transparent"
+                    Cursor="TopLeftCorner" chrome:WindowDecorationProperties.ElementRole="ResizeNW" />
+            <Border Width="8" Height="8" HorizontalAlignment="Right" VerticalAlignment="Top" Background="Transparent"
+                    Cursor="TopRightCorner" chrome:WindowDecorationProperties.ElementRole="ResizeNE" />
+            <Border Width="8" Height="8" HorizontalAlignment="Left" VerticalAlignment="Bottom" Background="Transparent"
+                    Cursor="BottomLeftCorner" chrome:WindowDecorationProperties.ElementRole="ResizeSW" />
+            <Border Width="8" Height="8" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="Transparent"
+                    Cursor="BottomRightCorner" chrome:WindowDecorationProperties.ElementRole="ResizeSE" />
+        </Panel>
+    </Grid>
+</Window>

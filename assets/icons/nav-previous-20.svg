@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+  <!-- Picvium original drawing for nav.prev (UI_DESIGN_SYSTEM.md 7.2: neutral command, outline layer only).
+       Same coordinates as NavigatePreviousGeometry in src/Picvium.App/Styles/DesignTokens.axaml. -->
+  <path d="M16,10 H4.75 M9.25,5.25 L4.5,10 L9.25,14.75"
+        fill="none" stroke="#0B0F14" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

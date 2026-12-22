@@ -1,0 +1,113 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Installed only on editor/owned windows; the viewer keeps the shared Light components. -->
+  <Style Selector="Window"><Setter Property="FontWeight" Value="Normal" /></Style>
+  <Style Selector="TextBlock"><Setter Property="Foreground" Value="{DynamicResource TextPrimary}" /></Style>
+  <Style Selector="Button">
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+    <Setter Property="FontWeight" Value="Normal" />
+  </Style>
+  <Style Selector="Button:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Hover}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+  </Style>
+  <Style Selector="Button:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Selected}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Accent}" />
+  </Style>
+  <Style Selector="ToggleButton.editorPanelToggle">
+    <Setter Property="Background" Value="{DynamicResource EditorToolbar}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Border}" />
+  </Style>
+  <Style Selector="ToggleButton.editorPanelToggle:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Hover}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+  </Style>
+  <Style Selector="ToggleButton.editorPanelToggle:checked /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Selected}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Accent}" />
+  </Style>
+  <Style Selector="Button:disabled /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource EditorToolbar}" />
+    <Setter Property="Foreground" Value="{DynamicResource EditorMutedText}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource EditorSeparator}" />
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+  <Style Selector="Button.primary">
+    <Setter Property="Background" Value="{DynamicResource Accent}" />
+    <Setter Property="Foreground" Value="{DynamicResource EditorOnAccentText}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Accent}" />
+  </Style>
+  <Style Selector="Button.primary TextBlock"><Setter Property="Foreground" Value="{DynamicResource EditorOnAccentText}" /></Style>
+  <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Accent}" />
+    <Setter Property="Foreground" Value="{DynamicResource EditorOnAccentText}" />
+  </Style>
+  <Style Selector="Button.primary:disabled TextBlock"><Setter Property="Foreground" Value="{DynamicResource EditorMutedText}" /></Style>
+  <Style Selector="Button:disabled TextBlock"><Setter Property="Foreground" Value="{DynamicResource EditorMutedText}" /></Style>
+  <Style Selector="Button.editorAiLink">
+    <Setter Property="Background" Value="{DynamicResource EditorInput}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Highlight}" />
+  </Style>
+  <Style Selector="Button.editorBack">
+    <Setter Property="Background" Value="{DynamicResource EditorBackBackground}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource EditorBackAccent}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="MinHeight" Value="40" />
+    <Setter Property="Margin" Value="0,0,0,4" />
+  </Style>
+  <Style Selector="Button.editorBack TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource EditorBackAccent}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Button.editorBack:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource EditorBackHover}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource EditorBackAccent}" />
+  </Style>
+  <Style Selector="Button.editorBack:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource EditorBackHover}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource EditorBackAccent}" />
+  </Style>
+  <Style Selector="Path.editorBackIcon"><Setter Property="Stroke" Value="{DynamicResource TextPrimary}" /></Style>
+  <Style Selector="Button.editorBack:disabled Path.editorBackIcon"><Setter Property="Opacity" Value="0.4" /></Style>
+  <Style Selector="TextBox, NumericUpDown, ComboBox">
+    <Setter Property="Background" Value="{DynamicResource EditorInput}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+  </Style>
+  <Style Selector="NumericUpDown:focus-within"><Setter Property="BorderBrush" Value="{DynamicResource Accent}" /></Style>
+  <Style Selector="NumericUpDown:disabled">
+    <Setter Property="Background" Value="{DynamicResource EditorToolbar}" />
+    <Setter Property="Foreground" Value="{DynamicResource EditorMutedText}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource EditorSeparator}" />
+  </Style>
+  <Style Selector="ComboBoxItem"><Setter Property="Foreground" Value="{DynamicResource TextPrimary}" /></Style>
+  <Style Selector="ComboBoxItem:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource Hover}" /></Style>
+  <Style Selector="ComboBoxItem:selected /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Selected}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Accent}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="Expander">
+    <Setter Property="Background" Value="{DynamicResource Surface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource EditorSeparator}" />
+    <Setter Property="CornerRadius" Value="6" />
+  </Style>
+  <Style Selector="Expander /template/ ToggleButton#ExpanderHeader">
+    <Setter Property="Background" Value="{DynamicResource Surface}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource EditorSeparator}" />
+  </Style>
+  <Style Selector="Border.editorSelectedTool">
+    <Setter Property="Background" Value="{DynamicResource Selected}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Accent}" />
+    <Setter Property="BorderThickness" Value="3,0,0,0" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="10,7" />
+  </Style>
+  <Style Selector="ToolTip">
+    <Setter Property="Background" Value="{DynamicResource SurfaceElevated}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Border}" />
+  </Style>
+</Styles>

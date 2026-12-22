@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <ProbeQuantum Condition="'$(ProbeQuantum)' == ''">Q16</ProbeQuantum>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Magick.NET-Q8-x64" Condition="'$(ProbeQuantum)' == 'Q8'" />
+    <PackageReference Include="Magick.NET-Q16-AnyCPU" Condition="'$(ProbeQuantum)' == 'Q16'" />
+  </ItemGroup>
+</Project>

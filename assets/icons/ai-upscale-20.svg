@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+  <!-- Picvium original drawing for ai.upscale (UI_DESIGN_SYSTEM.md 7): a picture with an AI sparkle. Same coordinates as
+       AiUpscaleFillGeometry / AiUpscaleOutlineGeometry in src/Picvium.App/Styles/DesignTokens.axaml. -->
+  <!-- Fill layer: pastel pistachio #B9EBA5 (UI_DESIGN_SYSTEM.md 7.3). -->
+  <path d="M3.75,6.75 H12.25 V16.25 H3.75 Z M15.25,1.75 Q15.75,4.25 18.25,4.75 Q15.75,5.25 15.25,7.75 Q14.75,5.25 12.25,4.75 Q14.75,4.25 15.25,1.75 Z"
+        fill="#B9EBA5"/>
+  <!-- Outline layer: theme foreground (TextPrimary), 1.5 DIP. -->
+  <path d="M3.75,6.75 H12.25 V16.25 H3.75 Z M5.75,14.25 L8,11.75 L10.25,14.25 M15.25,1.75 Q15.75,4.25 18.25,4.75 Q15.75,5.25 15.25,7.75 Q14.75,5.25 12.25,4.75 Q14.75,4.25 15.25,1.75 Z"
+        fill="none" stroke="#0B0F14" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

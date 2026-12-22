@@ -1,0 +1,28 @@
+<Project>
+  <!-- Central package versions. Versions verified on nuget.org (2026-10-13); see devdocs/DECISIONS.md. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <ItemGroup Label="UI">
+    <PackageVersion Include="Avalonia" Version="12.1.4" />
+    <PackageVersion Include="Avalonia.Desktop" Version="12.1.4" />
+    <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.1.4" />
+  </ItemGroup>
+
+  <ItemGroup Label="Imaging">
+    <PackageVersion Include="Magick.NET-Q16-AnyCPU" Version="15.0.0" />
+    <PackageVersion Include="bblanchon.PDFium.Win32" Version="157.0.8100" />
+  </ItemGroup>
+
+  <ItemGroup Label="Tests">
+    <PackageVersion Include="Avalonia.Headless" Version="12.1.4" />
+    <PackageVersion Include="xunit.v3.mtp-v2" Version="4.0.2" />
+  </ItemGroup>
+
+  <ItemGroup Label="Dev tools (not shipped)">
+    <!-- Q8 is a development comparison probe only; it is not referenced by the app. -->
+    <PackageVersion Include="Magick.NET-Q8-x64" Version="15.0.0" />
+    <PackageVersion Include="Svg.Skia" Version="5.2.3" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+  <!-- Picvium original drawing for edit.crop (UI_DESIGN_SYSTEM.md 7). Same coordinates as CropFillGeometry /
+       CropOutlineGeometry in src/Picvium.App/Styles/DesignTokens.axaml. -->
+  <!-- Fill layer: pastel orchid #F2ACE0 (UI_DESIGN_SYSTEM.md 7.3). -->
+  <path d="M6.25,6.25 H13.75 V13.75 H6.25 Z" fill="#F2ACE0"/>
+  <!-- Outline layer: theme foreground (TextPrimary), 1.5 DIP. -->
+  <path d="M6.25,2.5 V13.75 H17.5 M2.5,6.25 H13.75 V17.5"
+        fill="none" stroke="#0B0F14" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

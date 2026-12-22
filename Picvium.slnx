@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Picvium.App/Picvium.App.csproj" />
+    <Project Path="src/Picvium.Core/Picvium.Core.csproj" />
+    <Project Path="src/Picvium.Imaging/Picvium.Imaging.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Picvium.App.Tests/Picvium.App.Tests.csproj" />
+    <Project Path="tests/Picvium.Core.Tests/Picvium.Core.Tests.csproj" />
+    <Project Path="tests/Picvium.Imaging.Tests/Picvium.Imaging.Tests.csproj" />
+    <Project Path="tests/Picvium.IntegrationTests/Picvium.IntegrationTests.csproj" />
+  </Folder>
+</Solution>
