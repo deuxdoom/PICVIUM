@@ -40,7 +40,7 @@ public partial class MainWindow
         "file.open" or "file.openFolder" => (L.T("guide.open"), L.T("guide.navigate")),
         "file.reload" => (L.T("guide.reload"), L.T("guide.save")),
         "file.recentFiles" or "file.recentFolders" or "file.clearRecent" => (L.T("guide.recent"), null),
-        "file.rename" or "file.copyTo" or "file.moveTo" or "tools.reveal" => (L.T("guide.manage"), null),
+        "file.rename" or "file.copyTo" or "file.moveTo" or "file.copyPath" or "tools.reveal" => (L.T("guide.manage"), null),
         "file.delete" => (L.T("guide.delete"), null),
         "file.pasteImage" or "edit.copyImage" => (L.T("guide.clipboard"), L.T("save.keepSource")),
         "file.saveAs" => (L.T("guide.save"), L.T("editor.rasterNote")),

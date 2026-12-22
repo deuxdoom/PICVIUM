@@ -163,6 +163,13 @@ public partial class MainWindow
         if (path is null) return;
         if (folders) await OpenFolderAsync(path); else await OpenAsync(path);
     }
+    private async Task CopyPathAsync()
+    {
+        if (_shownPath is not { } path || IsClipboardSource) return;
+        var copied = await ClipboardText.TryCopyAsync(this, path);
+        if (!_windowClosed) ShowStatus(L.T(copied ? "clipboard.copied" : "clipboard.failed"), autoDismiss: copied);
+    }
+
     private void ClearRecent()
     {
         _preferences = _preferences with { History = _preferences.History with { Files = [], Folders = [], Destinations = [] } };
@@ -172,6 +179,10 @@ public partial class MainWindow
     {
         if (Clipboard is not { } clipboard) return;
         var token = _preferencesLifetime.Token;
+        // Files copied in a file manager open in place, like a drop; only pixels need a temporary source.
+        var files = (await clipboard.TryGetFilesAsync())?.Select(f => f.TryGetLocalPath()).OfType<string>().ToArray();
+        if (_windowClosed) return;
+        if (files is { Length: > 0 }) { await OpenPathsAsync(files); return; }
         using var bitmap = await clipboard.TryGetBitmapAsync();
         if (_windowClosed) return;
         if (bitmap is null) { ShowStatus(L.T("files.noClipboardImage"), autoDismiss: true); return; }

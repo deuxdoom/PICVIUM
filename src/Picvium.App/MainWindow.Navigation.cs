@@ -189,6 +189,15 @@ public partial class MainWindow
         _ = LoadAsync(target, null, navigating: true);
     }
 
+    /// <summary>A wheel, side button or key step. At an end of a list that does not wrap it says why nothing moves.</summary>
+    private void Step(NavigationStep step)
+    {
+        if (_folder?.Target(step) is not null) { Navigate(step); return; }
+        // Not over a running load or the reason why the shown file cannot be read.
+        if (_folder is not { Count: > 0 } || !HasImage || _openRequest is not null) return;
+        ShowStatus(L.T(step is NavigationStep.Previous or NavigationStep.First ? "nav.atFirst" : "nav.atLast"), autoDismiss: true);
+    }
+
     private async Task PickAndOpenFolderAsync()
     {
         if (_pickerOpen)
@@ -382,16 +391,23 @@ public partial class MainWindow
         var paths = e.DataTransfer.TryGetFiles()?.Select(f => f.TryGetLocalPath()).OfType<string>().ToArray();
         if (paths is not { Length: > 0 })
             return;
-        var path = paths[0];
         e.Handled = true;
-        try
-        {
-            if (paths.Length > 1) { await OpenSelectionAsync(paths); return; }
-            var folder = await Task.Run(() => Directory.Exists(path), _preferencesLifetime.Token);
-            if (_windowClosed) return;
-            if (folder) await OpenFolderAsync(path); else await OpenAsync(path);
-        }
+        try { await OpenPathsAsync(paths); }
         catch (OperationCanceledException) { }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Trace.TraceError($"Opening dropped files failed: {ex}");
+            if (!_windowClosed) ShowStatus(L.T("status.requestFailed"));
+        }
+    }
+
+    /// <summary>Items dropped or pasted from a file manager: one folder, one file, or several files as their own list.</summary>
+    private async Task OpenPathsAsync(string[] paths)
+    {
+        if (paths.Length > 1) { await OpenSelectionAsync(paths); return; }
+        var folder = await Task.Run(() => Directory.Exists(paths[0]), _preferencesLifetime.Token);
+        if (_windowClosed) return;
+        if (folder) await OpenFolderAsync(paths[0]); else await OpenAsync(paths[0]);
     }
 
 }

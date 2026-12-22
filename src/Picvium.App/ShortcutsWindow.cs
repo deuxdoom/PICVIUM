@@ -164,6 +164,7 @@ internal sealed partial class ShortcutsWindow
         Add("info.zoomFit", "0, " + Cmd(Key.D0)); Add("menu.view.actualSize", "1, " + Cmd(Key.D1));
         heading = "shortcuts.mouse";
         Add(_wheel is 1 or 2 ? "settings.wheel" + _wheel : "shortcuts.wheelAction", L.T("shortcuts.wheel"));
+        Add("shortcuts.wheelAction", L.T("shortcuts.sideButtons"));
         foreach (var gesture in new[] { "ctrlWheel", "click", "drag", "rightClick", "drop" })
             Add($"shortcuts.{gesture}Action", L.T($"shortcuts.{gesture}"));
     }

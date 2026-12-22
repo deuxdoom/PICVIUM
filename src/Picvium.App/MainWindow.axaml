@@ -158,6 +158,7 @@
                     <MenuItem x:Name="RenameMenu" l:Loc.Key="files.rename" Click="OnActionClick" />
                     <MenuItem x:Name="CopyToMenu" l:Loc.Key="files.copy" Click="OnActionClick" />
                     <MenuItem x:Name="MoveToMenu" l:Loc.Key="files.move" Click="OnActionClick" />
+                    <MenuItem x:Name="CopyPathMenu" l:Loc.Key="files.copyPath" Click="OnActionClick" />
                     <Separator />
                     <MenuItem x:Name="ExitMenu" l:Loc.Key="menu.file.exit" InputGesture="Escape" Click="OnActionClick" />
                 </MenuItem>
@@ -498,7 +499,7 @@
                 <Border x:Name="StatusBanner" IsVisible="False" HorizontalAlignment="Center" VerticalAlignment="Bottom"
                         Margin="24" Padding="12,6" CornerRadius="6" Background="{DynamicResource SurfaceElevated}"
                         BorderBrush="{DynamicResource Border}" BorderThickness="1">
-                    <TextBlock x:Name="StatusText" FontSize="13" TextWrapping="Wrap" MaxWidth="640" />
+                    <TextBlock x:Name="StatusText" AutomationProperties.LiveSetting="Polite" FontSize="13" TextWrapping="Wrap" MaxWidth="640" />
                 </Border>
             </Panel>
         </Border>

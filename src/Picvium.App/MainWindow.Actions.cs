@@ -31,6 +31,7 @@ public partial class MainWindow
         Add("file.rename", RenameMenu, _ => RenameFileAsync(), () => CanManageFile, ["F2"]);
         Add("file.copyTo", CopyToMenu, _ => CopyMoveFileAsync(false), () => CanManageFile);
         Add("file.moveTo", MoveToMenu, _ => CopyMoveFileAsync(true), () => CanManageFile);
+        Add("file.copyPath", CopyPathMenu, _ => CopyPathAsync(), () => _shownPath is not null && !IsClipboardSource);
         Add("file.recentFiles", RecentFilesMenu, _ => ShowRecentAsync(false), () => !_pickerOpen);
         Add("file.recentFolders", RecentFoldersMenu, _ => ShowRecentAsync(true), () => !_pickerOpen);
         Add("file.clearRecent", ClearRecentMenu, _ => Do(ClearRecent), () => !_preferencesLoading);
@@ -245,6 +246,12 @@ public partial class MainWindow
             // Full-screen users have no status bar. At the zoom limit still show the current percentage.
             if (IsFullScreen && action.Id is "view.zoomIn" or "view.zoomOut" && !Actions.CanExecute(action.Id))
             { ShowZoomHint(); return true; }
+            NavigationStep? step = action.Id switch
+            {
+                "nav.prev" => NavigationStep.Previous, "nav.next" => NavigationStep.Next,
+                "nav.first" => NavigationStep.First, "nav.last" => NavigationStep.Last, _ => null,
+            };
+            if (step is { } end && !Actions.CanExecute(action.Id)) { Step(end); return true; }
             _ = ExecuteActionAsync(action.Id);
             return true;
         }

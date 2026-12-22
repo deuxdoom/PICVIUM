@@ -63,6 +63,7 @@ public partial class MainWindow
         InitializeSlideshow();
         InitializeQuickEditing();
         InitializeZoom();
+        InitializeFullScreenCursor();
         InitializePdfView();
         InitializeTools();
         InitializeMetadata();
@@ -109,6 +110,7 @@ public partial class MainWindow
         }
         foreach (var request in _loadingThumbnails.Values.ToArray()) request.Cancel();
         _slideTimer.Stop();
+        KeepSlideshowAwake();
         _resumePlayback = _playPauseShowsPause;
         if (_resumePlayback || _frameRequest is not null) Pause();
     }

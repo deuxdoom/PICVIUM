@@ -137,8 +137,9 @@ public partial class MainWindow
             else if (_fitMode && _zoom < 1 - 1e-9) cursor = _viewerCursors.ZoomIn;
         }
         if (_quickMosaicMode && _dragStart is null) cursor = _quickCrosshair;
+        if (_cursorHidden) cursor = _noCursor ??= new Cursor(StandardCursorType.None);
         Viewer.Cursor = cursor;
-        ViewerHost.Cursor = _quickMosaicMode || _dragStart is not null ? cursor : Cursor.Default;
+        ViewerHost.Cursor = _cursorHidden || _quickMosaicMode || _dragStart is not null ? cursor : Cursor.Default;
         old?.Dispose();
     }
 
@@ -208,8 +209,17 @@ public partial class MainWindow
 
     private void OnViewerPointerPressed(object? sender, PointerPressedEventArgs e)
     {
-        if (e.Pointer.Type == PointerType.Touch || !HasImage || _dragStart is not null || _quickSelectionOrigin is not null) return;
+        if (e.Pointer.Type == PointerType.Touch || _dragStart is not null || _quickSelectionOrigin is not null) return;
         var buttons = e.GetCurrentPoint(ViewerHost).Properties;
+        // The side buttons step like the arrow keys, also past a file that cannot be shown.
+        if (buttons.PointerUpdateKind is PointerUpdateKind.XButton1Pressed or PointerUpdateKind.XButton2Pressed)
+        {
+            if (_quickMosaicMode) return;
+            Step(buttons.PointerUpdateKind == PointerUpdateKind.XButton1Pressed ? NavigationStep.Previous : NavigationStep.Next);
+            e.Handled = true;
+            return;
+        }
+        if (!HasImage) return;
         if (buttons.IsMiddleButtonPressed) _panButton = MouseButton.Middle;
         else if (buttons.IsLeftButtonPressed && !_quickMosaicMode) _panButton = MouseButton.Left;
         else return;
@@ -283,7 +293,7 @@ public partial class MainWindow
         _wheel += e.Delta.Y;
         if (Math.Abs(_wheel) < 1)
             return;
-        Navigate(_wheel > 0 ? NavigationStep.Previous : NavigationStep.Next);
+        Step(_wheel > 0 ? NavigationStep.Previous : NavigationStep.Next);
         _wheel = 0;
     }
 
@@ -306,6 +316,8 @@ public partial class MainWindow
     {
         var full = IsFullScreen;
         if (!full) HideZoomHint();
+        RestoreCursor();
+        KeepSlideshowAwake();
         TitleBar.IsVisible = !full;
         UpdateMenuAutoHide();
         ToolBarHost.IsVisible = !full && _showToolBar;

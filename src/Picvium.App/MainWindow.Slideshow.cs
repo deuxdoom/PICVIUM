@@ -1,5 +1,7 @@
+using Avalonia.Controls;
 using Avalonia.Threading;
 using Picvium.App.Localization;
+using Picvium.App.Platform;
 using Picvium.Core.Viewing;
 
 namespace Picvium.App;
@@ -8,7 +10,7 @@ public partial class MainWindow
 {
     private readonly DispatcherTimer _slideTimer = new();
     private SlideshowSequence? _slideshow;
-    private bool _slidePaused, _slideEnteredFullScreen;
+    private bool _slidePaused, _slideEnteredFullScreen, _slideKeepsAwake;
     private void InitializeSlideshow()
     {
         _slideTimer.Tick += async (_, _) =>
@@ -21,7 +23,15 @@ public partial class MainWindow
             if (target is null) { StopSlideshow(); ShowStatus(L.T("slide.finished"), autoDismiss: true); return; }
             await LoadAsync(target, null, navigating: true);
         };
-        Closed += (_, _) => { _slideTimer.Stop(); _slideshow = null; };
+        Closed += (_, _) => { _slideTimer.Stop(); _slideshow = null; KeepSlideshowAwake(); };
+    }
+    /// <summary>A playing slideshow gets no input, so the display would turn off; every other state releases it.</summary>
+    private void KeepSlideshowAwake()
+    {
+        var awake = _slideshow is not null && !_slidePaused && !_windowClosed && !_viewerSuspended && WindowState != WindowState.Minimized;
+        if (awake == _slideKeepsAwake) return;
+        _slideKeepsAwake = awake;
+        DisplayWake.Keep(awake);
     }
     private void StartSlideshow()
     {
@@ -38,6 +48,7 @@ public partial class MainWindow
     private void ScheduleSlide()
     {
         _slideTimer.Stop();
+        KeepSlideshowAwake();
         if (_slideshow is null || _slidePaused || _windowClosed || _viewerSuspended) return;
         _slideTimer.Interval = TimeSpan.FromSeconds(_preferences.Viewer.SlideSeconds);
         _slideTimer.Start();
@@ -51,6 +62,7 @@ public partial class MainWindow
     private void StopSlideshow()
     {
         _slideTimer.Stop(); _slideshow = null; _slidePaused = false;
+        KeepSlideshowAwake();
         if (_slideEnteredFullScreen && IsFullScreen && !_windowClosed) ToggleFullScreen();
         _slideEnteredFullScreen = false;
         if (!_windowClosed) RefreshActionControls();
