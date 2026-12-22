@@ -23,7 +23,7 @@ internal static class EditorThemePlatform
         {
             ["Background"] = background, ["EditorTitleBar"] = surface, ["EditorToolbar"] = surface, ["EditorSidebar"] = surface,
             ["Canvas"] = background, ["Surface"] = surface, ["SurfaceElevated"] = surface, ["EditorInput"] = background,
-            ["Border"] = foreground, ["EditorSeparator"] = foreground, ["TextPrimary"] = foreground, ["TextSecondary"] = foreground,
+            ["Border"] = foreground, ["EditorSeparator"] = foreground, ["TextPrimary"] = foreground, ["TextSecondary"] = foreground, ["DangerText"] = foreground,
             ["EditorMutedText"] = SystemColor(17), ["Accent"] = selected, ["AccentText"] = selected, ["FocusRing"] = selected,
             ["Highlight"] = selected, ["Hover"] = selected, ["Selected"] = selected, ["EditorOnAccentText"] = selectedText,
             ["EditorCheckerBackground"] = background, ["EditorCheckerTile"] = background == surface ? foreground : surface,

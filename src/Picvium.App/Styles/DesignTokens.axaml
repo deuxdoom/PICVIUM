@@ -16,6 +16,8 @@
   <SolidColorBrush x:Key="FocusRing">#0077A8</SolidColorBrush>
   <SolidColorBrush x:Key="Highlight">#7B61FF</SolidColorBrush>
   <SolidColorBrush x:Key="Danger">#E5484D</SolidColorBrush>
+  <!-- Danger is a fill; warning text needs 4.5:1 on every surface of its palette. -->
+  <SolidColorBrush x:Key="DangerText">#B3261E</SolidColorBrush>
   <SolidColorBrush x:Key="Hover">#0F0B0F14</SolidColorBrush>
   <SolidColorBrush x:Key="Selected">#2900C8FF</SolidColorBrush>
   <!-- Icon fills: one soft pastel per command (UI_DESIGN_SYSTEM.md 7.3, user instruction 2026-10-14). The TextPrimary

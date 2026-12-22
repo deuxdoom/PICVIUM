@@ -415,10 +415,7 @@ internal sealed class AiUpscaleWindow : Window
     private static TextBlock Text(string name) => new() { Name = name, TextWrapping = TextWrapping.Wrap };
 
     private void Warn(TextBlock text, bool warning)
-    {
-        if (warning) text.Foreground = Brushes.Firebrick;
-        else text.Bind(TextBlock.ForegroundProperty, this.GetResourceObservable("TextPrimary"));
-    }
+        => text.Bind(TextBlock.ForegroundProperty, this.GetResourceObservable(warning ? "DangerText" : "TextPrimary"));
 
     private static RadioButton Choice(string name, string group, string title, string hint, bool isChecked) => new()
     {

@@ -18,6 +18,7 @@
   <SolidColorBrush x:Key="FocusRing">#00C8FF</SolidColorBrush>
   <SolidColorBrush x:Key="Highlight">#7B61FF</SolidColorBrush>
   <SolidColorBrush x:Key="Danger">#E5484D</SolidColorBrush>
+  <SolidColorBrush x:Key="DangerText">#FF9EA1</SolidColorBrush>
   <SolidColorBrush x:Key="Hover">#3B434C</SolidColorBrush>
   <SolidColorBrush x:Key="Selected">#25414C</SolidColorBrush>
   <SolidColorBrush x:Key="EditorOnAccentText">#0B0F14</SolidColorBrush>

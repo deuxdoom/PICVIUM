@@ -163,7 +163,12 @@ internal partial class EditorWindow
         _copyPickedColor.IsEnabled = _pickedColor is not null;
         EditorToolPanel.Children.Add(_copyPickedColor);
     }
-    private async Task CopyPickedColorAsync() { if(_pickedColor is { } text && Clipboard is { } clipboard) await clipboard.SetTextAsync(text); }
+    private async Task CopyPickedColorAsync()
+    {
+        if (_pickedColor is not { } text) return;
+        var copied = await ClipboardText.TryCopyAsync(this, text);
+        if (!_closed) EditorStatus.Text = L.T(copied ? "clipboard.copied" : "clipboard.failed");
+    }
     private void SampleEditorColor(int x,int y)
     {
         var frame=_draftPreview ?? _basis!; var px=Math.Clamp((int)((long)x*frame.PixelSize.Width/frame.ImageSize.Width),0,frame.PixelSize.Width-1); var py=Math.Clamp((int)((long)y*frame.PixelSize.Height/frame.ImageSize.Height),0,frame.PixelSize.Height-1);

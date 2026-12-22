@@ -41,7 +41,7 @@ public partial class MainWindow
     private (string Path, int? Page, bool Navigating)? _pendingViewerLoad;
     private Func<Task>? _pendingFolderLoad, _resumeViewerLoad;
     private IDisposable? _resumeViewerLease;
-    private IDisposable? _statusDismissal;
+    private IDisposable? _statusDismissal, _loadingNotice;
     // Native decoders may finish after cancellation. Rapid navigation queues only the latest request instead
     // of starting a full-size native decode for every key press alongside those still winding down.
     private static readonly SemaphoreSlim ViewerDecodeSlot = new(1);
@@ -194,7 +194,7 @@ public partial class MainWindow
         _requestedPage = page;
         UpdatePageControls();
         if (page is null)
-            ShowStatus(L.F("status.loading", name));
+            ScheduleLoadingNotice(name, request);
         try
         {
             // A PDF page has no native pixel size. Rasterize for the available displays, including a later
@@ -299,6 +299,7 @@ public partial class MainWindow
         {
             if (_openRequest == request)
             {
+                CancelLoadingNotice();
                 _openRequest = null;
                 _pendingViewerLoad = null;
                 _requestedPage = null;
@@ -413,8 +414,26 @@ public partial class MainWindow
             _statusDismissal = DispatcherTimer.RunOnce(HideStatus, TimeSpan.FromSeconds(3));
     }
 
+    // Most pictures open at once. A notice for every step would only flash, so it waits for a noticeable delay.
+    private void ScheduleLoadingNotice(string name, CancellationTokenSource request)
+    {
+        CancelLoadingNotice();
+        _loadingNotice = DispatcherTimer.RunOnce(() =>
+        {
+            _loadingNotice = null;
+            if (_openRequest == request && !request.IsCancellationRequested) ShowStatus(L.F("status.loading", name));
+        }, TimeSpan.FromMilliseconds(200));
+    }
+
+    private void CancelLoadingNotice()
+    {
+        _loadingNotice?.Dispose();
+        _loadingNotice = null;
+    }
+
     private void HideStatus()
     {
+        CancelLoadingNotice();
         _statusDismissal?.Dispose();
         _statusDismissal = null;
         StatusBanner.IsVisible = false;

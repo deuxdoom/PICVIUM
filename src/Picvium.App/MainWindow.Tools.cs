@@ -39,7 +39,7 @@ public partial class MainWindow
             shown.CopyPixels(target);
         await clipboard.SetBitmapAsync(copy);
         await clipboard.FlushAsync();
-        ShowStatus(L.T("tools.copied"));
+        if (!_windowClosed) ShowStatus(L.T("tools.copied"), autoDismiss: true);
     }
 
     /// <summary>Moves the shown file to the recycle bin after asking, then shows the next (or previous) image.</summary>
@@ -128,6 +128,9 @@ public partial class MainWindow
             _ => L.T("tools.wallpaperCenter"),
         };
         using var sourceLease = LeaseSource(source);
+        // Encoding a large picture takes seconds; a second request must not write the same wallpaper file.
+        _fileOperation = true; RefreshActionControls(); UpdateMetadata();
+        ShowStatus(L.T("tools.wallpaperSetting"));
         try
         {
             var token = _preferencesLifetime.Token;
@@ -138,7 +141,7 @@ public partial class MainWindow
             if (_quickSession is { } session) await session.SaveAsync(_quickHistory.Edits, target, png, png.DefaultQuality, token);
             else await ImageEncoder.SaveAsync(source, page, [], target, png, png.DefaultQuality, token);
             await Task.Run(() => DesktopShell.SetWallpaper(target, style), token);
-            if (!_windowClosed) ShowStatus(L.F("tools.wallpaperSet", label));
+            if (!_windowClosed) ShowStatus(L.F("tools.wallpaperSet", label), autoDismiss: true);
         }
         catch (OperationCanceledException) { }
         catch (Exception ex) when (ex is ImageDecodeException or IOException or UnauthorizedAccessException
@@ -146,6 +149,7 @@ public partial class MainWindow
         {
             if (!_windowClosed) ShowStatus(L.F("tools.wallpaperFailed", ex.Message));
         }
+        finally { _fileOperation = false; if (!_windowClosed) { RefreshActionControls(); UpdateMetadata(); } }
     }
 
     private void RevealFile()

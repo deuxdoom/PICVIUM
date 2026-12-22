@@ -194,6 +194,14 @@ public partial class MainWindow
         finally { ReleaseUnusedClipboardSources(); }
     }
 
+    // A dropped or pasted selection may include documents and folders. A picture without a known extension still counts.
+    private static bool IsOpenable(string path, CancellationToken token)
+    {
+        if (ExtensionCandidates.TryGetValue(Path.GetExtension(path), out var format) && format.IsAvailable) return true;
+        try { return ImageDecoder.DetectFormat(path, token) is { } detected && ImageFormats.Get(detected).IsAvailable; }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return false; }
+    }
+
     internal async Task OpenSelectionAsync(IEnumerable<string> paths, string? current = null)
     {
         if (!await ConfirmQuickTransitionAsync()) return;
@@ -210,12 +218,13 @@ public partial class MainWindow
             files = await Task.Run(() => paths.Select(Path.GetFullPath).Distinct(PathComparer).Where(path =>
             {
                 token.ThrowIfCancellationRequested();
-                return File.Exists(path);
+                return File.Exists(path) && (current is not null || IsOpenable(path, token));
             }).ToArray(), token);
             if (_windowClosed || token.IsCancellationRequested) return;
             if (files.Length == 0)
             {
                 if (current is not null) ShowEmpty();
+                else ShowStatus(L.T("status.noOpenable"), autoDismiss: true);
                 return;
             }
             var selected = current is not null && files.Contains(current, PathComparer) ? current : files[0];

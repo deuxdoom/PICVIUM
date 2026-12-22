@@ -54,14 +54,18 @@ internal sealed class SettingsWindow : Window
         var ok = new Button { Name = "SettingsApply", Content = L.T(canSave ? "common.applySave" : "common.applySession"), MinWidth = 112, IsDefault = true };
         var cancel = new Button { Name = "SettingsCancel", Content = L.T("common.cancel"), MinWidth = 80, IsCancel = true };
         ok.Classes.Add("primary"); reset.HorizontalAlignment = HorizontalAlignment.Left;
-        ok.Click += (_, _) => Close(current with
+        ok.Click += (_, _) =>
         {
-            Appearance = current.Appearance with { ShowToolbar = toolbar.IsChecked == true, ShowStatusBar = status.IsChecked == true,
-                Language = language.SelectedIndex >= 0 ? languages[language.SelectedIndex].Code : current.Appearance.Language },
-            Viewer = viewer.Value(smooth.IsChecked == true),
-            Updates = current.Updates with { CheckOnStartup = updates.IsChecked == true },
-            Export = current.Export with { JpegQuality = (int)(jpeg.Value ?? 90), WebpQuality = (int)(webp.Value ?? 90), AvifQuality = (int)(avif.Value ?? 80), JpegXlQuality = (int)(jxl.Value ?? 90), Options = encoding.Value() },
-        });
+            if (!viewer.Validate()) return;
+            Close(current with
+            {
+                Appearance = current.Appearance with { ShowToolbar = toolbar.IsChecked == true, ShowStatusBar = status.IsChecked == true,
+                    Language = language.SelectedIndex >= 0 ? languages[language.SelectedIndex].Code : current.Appearance.Language },
+                Viewer = viewer.Value(smooth.IsChecked == true),
+                Updates = current.Updates with { CheckOnStartup = updates.IsChecked == true },
+                Export = current.Export with { JpegQuality = (int)(jpeg.Value ?? 90), WebpQuality = (int)(webp.Value ?? 90), AvifQuality = (int)(avif.Value ?? 80), JpegXlQuality = (int)(jxl.Value ?? 90), Options = encoding.Value() },
+            });
+        };
         cancel.Click += (_, _) => Close(null);
         var grid = new Grid { RowDefinitions = new("*,Auto") };
         grid.Children.Add(new ScrollViewer { Content = body });
