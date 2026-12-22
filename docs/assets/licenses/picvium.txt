@@ -4,7 +4,7 @@ Copyright © 2026 deuxdoom. All Rights Reserved.
 
 **1. License Grant**
 
-PICVIUM is proprietary software distributed free of charge for personal, non-commercial use. The source code of PICVIUM itself is not published ("closed-source"); this does not apply to Third-Party Components (see Section 5), some of which are open source.
+PICVIUM is proprietary software distributed free of charge for personal, non-commercial use. The source code is available for inspection in the [official repository](https://github.com/deuxdoom/PICVIUM/tree/main/src). Sections 2 and 5 govern restrictions and Third-Party Components.
 
 Subject to Section 5, users are granted a limited, non-exclusive, non-transferable license to download, install, and use the official, unmodified binary version of PICVIUM.
 
