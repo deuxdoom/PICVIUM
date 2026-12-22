@@ -39,7 +39,7 @@ internal static class ViewerUi
         {
             // Deterministic language and the product fonts, whatever the OS language of the test machine.
             System.Globalization.CultureInfo.CurrentUICulture = System.Globalization.CultureInfo.GetCultureInfo("ko-KR");
-            if (Picvium.App.Localization.LanguageService.Current != "ko" || !Picvium.App.Localization.UiFonts.IsReady("ko"))
+            if (Picvium.App.Localization.LanguageService.Current != "ko" || !Picvium.App.Localization.UiFonts.IsReady)
                 await Picvium.App.Localization.LanguageService.ApplyAsync("ko");
             try { return await action(); }
             finally { (_verificationMouse as IDisposable)?.Dispose(); _verificationMouse = null; }

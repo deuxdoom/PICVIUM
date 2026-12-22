@@ -26,9 +26,10 @@ public sealed class AboutPreferencesUiTests : IDisposable
             && !string.IsNullOrEmpty(t.Text) && t.Bounds.Width > 0 && t.FindAncestorOfType<TextBox>() is null))
         {
             Assert.DoesNotContain("about.", text.Text!);
+            // The space a line wraps at hangs past the edge without being drawn, so only the visible width counts.
             foreach (var line in text.TextLayout.TextLines)
-                Assert.True(line.WidthIncludingTrailingWhitespace <= text.Bounds.Width + 1,
-                    $"{LanguageService.Current}: {text.Text} clipped ({line.WidthIncludingTrailingWhitespace}/{text.Bounds.Width})");
+                Assert.True(line.Width <= text.Bounds.Width + 0.5, $"{LanguageService.Current}: {text.Text} clipped ({line.Width}/{text.Bounds.Width})");
+            Assert.True(text.TextLayout.Height <= text.Bounds.Height + 0.5, $"{LanguageService.Current}: {text.Text} cut off below ({text.TextLayout.Height}/{text.Bounds.Height})");
         }
     }
 

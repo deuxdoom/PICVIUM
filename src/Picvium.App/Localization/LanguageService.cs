@@ -4,6 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Media.Fonts;
 using Avalonia.Threading;
+using Picvium.App.Platform;
 using Picvium.Core.Localization;
 
 namespace Picvium.App.Localization;
@@ -62,7 +63,7 @@ internal static class LanguageService
     public static async Task ApplyAsync(string code, CancellationToken cancellationToken = default)
     {
         var catalog = await LoadAsync(code, cancellationToken);
-        await UiFonts.EnsureAsync(code, cancellationToken);
+        await UiFonts.EnsureAsync(cancellationToken);
         cancellationToken.ThrowIfCancellationRequested();
         Dispatcher.UIThread.VerifyAccess();
         UiFonts.Apply(code);
@@ -71,14 +72,16 @@ internal static class LanguageService
 }
 
 /// <summary>
-/// Bundled UI fonts (fonts/ beside the executable, SIL OFL 1.1): Pretendard for Korean, Pretendard Std for Latin and
-/// Cyrillic UI text with Pretendard for Hangul file names, Pretendard JP for Japanese, Noto Sans SC/TC for Chinese.
-/// The large CJK files load only when their language is chosen. Text is drawn without hinting (user instruction).
+/// UI fonts. The bundled SUIT (fonts/ beside the executable, SIL OFL 1.1) draws Korean and English. It has no accented
+/// Latin, Cyrillic, kana or Han characters, so the other languages use the operating system's own sans-serif for all
+/// of their text instead of mixing two designs in one word. Text is drawn without hinting (user instruction).
 /// </summary>
 internal static class UiFonts
 {
     public static readonly Uri CollectionKey = new("fonts:Picvium");
     public const string ResourceKey = "UiFontFamily";
+    private const string Bundled = "fonts:Picvium#SUIT";
+    private static readonly string[] Files = ["SUIT-Regular.otf", "SUIT-SemiBold.otf"];
     // One collection per font manager: a new Avalonia platform instance (tests) starts without the fonts.
     private static PicviumFontCollection? _collection;
     private static FontManager? _manager;
@@ -92,29 +95,19 @@ internal static class UiFonts
         public override Uri Key => CollectionKey;
     }
 
-    private static string[] Files(string code) => code switch
+    /// <summary>Primary family first; characters it lacks fall through to the next family, then to the OS default.</summary>
+    public static string FamilyName(string code)
     {
-        "ko" => ["Pretendard-Regular.otf", "Pretendard-SemiBold.otf"],
-        "ja" => ["PretendardJP-Regular.otf", "PretendardJP-SemiBold.otf"],
-        "zh-Hans" => ["PretendardStd-Regular.otf", "PretendardStd-SemiBold.otf", "NotoSansSC-Regular.otf", "NotoSansSC-Bold.otf"],
-        "zh-Hant" => ["PretendardStd-Regular.otf", "PretendardStd-SemiBold.otf", "NotoSansTC-Regular.otf", "NotoSansTC-Bold.otf"],
-        _ => ["PretendardStd-Regular.otf", "PretendardStd-SemiBold.otf", "Pretendard-Regular.otf", "Pretendard-SemiBold.otf"],
-    };
+        var system = SystemFontFamilies.For(code);
+        var families = !IsReady ? system : code is "ko" or "en" ? system.Prepend(Bundled) : system.Append(Bundled);
+        // The OS default font closes every list, so text never fails to resolve a typeface.
+        return string.Join(", ", families.Append("$Default"));
+    }
 
-    /// <summary>Primary family first; characters it lacks fall through to the next family, then to the OS fonts.</summary>
-    public static string FamilyName(string code) => code switch
-    {
-        "ko" => "fonts:Picvium#Pretendard",
-        "ja" => "fonts:Picvium#Pretendard JP",
-        "zh-Hans" => "fonts:Picvium#Pretendard Std, fonts:Picvium#Noto Sans SC",
-        "zh-Hant" => "fonts:Picvium#Pretendard Std, fonts:Picvium#Noto Sans TC",
-        _ => "fonts:Picvium#Pretendard Std, fonts:Picvium#Pretendard",
-    };
+    /// <summary>The bundled files loaded; without them every language uses the OS fonts.</summary>
+    public static bool IsReady => ReferenceEquals(_manager, FontManager.Current) && Files.All(Loaded.Contains);
 
-    /// <summary>Families whose files loaded; a language whose fonts are missing keeps the OS default font.</summary>
-    public static bool IsReady(string code) => ReferenceEquals(_manager, FontManager.Current) && Files(code).All(Loaded.Contains);
-
-    public static async Task EnsureAsync(string code, CancellationToken cancellationToken = default)
+    public static async Task EnsureAsync(CancellationToken cancellationToken = default)
     {
         Dispatcher.UIThread.VerifyAccess();
         if (!ReferenceEquals(_manager, FontManager.Current))
@@ -125,7 +118,7 @@ internal static class UiFonts
             Loaded.Clear();
         }
         var collection = _collection!;
-        var missing = Files(code).Where(f => !Loaded.Contains(f)).ToArray();
+        var missing = Files.Where(f => !Loaded.Contains(f)).ToArray();
         if (missing.Length == 0) return;
         var data = await Task.Run(() => missing.Select(name =>
         {
@@ -150,15 +143,13 @@ internal static class UiFonts
         }
     }
 
-    /// <summary>Switches every window and popup to the language's fonts (a dynamic resource), if they loaded.</summary>
+    /// <summary>Switches every window and popup to the language's fonts (a dynamic resource).</summary>
     public static void Apply(string code)
     {
         if (Application.Current is not { } app) return;
-        // The OS default font closes every list, so text never fails to resolve a typeface.
-        var family = new FontFamily(FamilyName(code) + ", $Default");
+        var family = new FontFamily(FamilyName(code));
         // Never hand the UI a family the font manager cannot resolve; the OS default font is the fallback.
-        app.Resources[ResourceKey] = IsReady(code) && FontManager.Current.TryGetGlyphTypeface(new Typeface(family), out _)
-            ? family : FontFamily.Default;
+        app.Resources[ResourceKey] = FontManager.Current.TryGetGlyphTypeface(new Typeface(family), out _) ? family : FontFamily.Default;
     }
 
     /// <summary>No hinting for every window, menu and tooltip root (text keeps its designed outlines).</summary>

@@ -101,11 +101,11 @@ public sealed class LanguageViewerTests : IDisposable
 
                 Assert.True(await window.Actions.ExecuteAsync("app.language.ja"));
                 Assert.Equal("ファイル(_F)", fileMenu.Header);
-                Assert.Contains("Pretendard JP", ((FontFamily)Application.Current!.Resources[UiFonts.ResourceKey]!).ToString());
+                Assert.Equal(SystemFontFamilies.For("ja")[0], ((FontFamily)Application.Current!.Resources[UiFonts.ResourceKey]!).FamilyNames.PrimaryFamilyName);
                 Assert.Equal("キーボード ショートカット", shortcuts.Title);
                 Assert.True(await window.Actions.ExecuteAsync("app.language.zhHant"));
                 Assert.Equal("檔案(_F)", fileMenu.Header);
-                Assert.Contains("Noto Sans TC", Application.Current!.Resources[UiFonts.ResourceKey]!.ToString());
+                Assert.Equal(SystemFontFamilies.For("zh-Hant")[0], ((FontFamily)Application.Current!.Resources[UiFonts.ResourceKey]!).FamilyNames.PrimaryFamilyName);
                 ViewerUi.SaveFrame(window, "language-zh-Hant");
                 await ViewerUi.Until(() => File.Exists(Path.Combine(paths.SettingsDirectory, "settings.ini")));
                 foreach (var owned in window.OwnedWindows.ToArray()) owned.Close();
@@ -220,8 +220,8 @@ public sealed class LanguageViewerTests : IDisposable
                 var popup = TopLevel.GetTopLevel(ViewerUi.Control<MenuItem>(window, "OpenMenu"))!;
                 Assert.Equal(ViewerUi.NativeDesktop, !ReferenceEquals(window, popup));
                 Assert.Equal(TextHintingMode.None, TextOptions.GetTextHintingMode(popup));
-                Assert.Contains("Pretendard", popup.FontFamily.ToString());
-                Assert.Contains("Pretendard", ViewerUi.Control<MenuItem>(window, "OpenMenu").FontFamily.ToString());
+                Assert.Contains("#SUIT", popup.FontFamily.ToString());
+                Assert.Contains("#SUIT", ViewerUi.Control<MenuItem>(window, "OpenMenu").FontFamily.ToString());
             }
             finally { window.Close(); }
             return 0;

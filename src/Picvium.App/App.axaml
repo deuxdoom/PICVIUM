@@ -19,8 +19,8 @@
             </FluentTheme.Palettes>
         </FluentTheme>
         <StyleInclude Source="avares://Picvium/Styles/Components.axaml" />
-        <!-- UI font per language (UiFonts: Pretendard / Pretendard Std / Pretendard JP / Noto Sans SC·TC), set once the
-             language's font files are loaded. Every window, menu and tooltip root uses it. -->
+        <!-- UI font per language (UiFonts: SUIT for Korean and English, the OS sans-serif for the others), set once
+             the bundled files are loaded. Every window, menu and tooltip root uses it. -->
         <Style Selector=":is(TopLevel)">
             <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}" />
         </Style>

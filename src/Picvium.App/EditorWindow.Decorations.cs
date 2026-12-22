@@ -7,6 +7,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Picvium.App.Localization;
 using Picvium.Core.Editing;
+using Picvium.Imaging;
 
 namespace Picvium.App;
 
@@ -59,9 +60,12 @@ internal partial class EditorWindow
         try { _effectDraft=ImageEdit.Annotate(_annotation); UpdateEditorState(); _=PreviewEditorDraftAsync(); }
         catch(ArgumentException) { EditorStatus.Text=L.T("editor.annotationLimit"); }
     }
+    // In the order of AnnotationFont; the family is the one this computer really draws with.
+    private static string[] DecorationFontNames()=>new[] { "Latin","한국어","日本語","简体中文","繁體中文" }
+        .Select((language,index)=>ImageEditing.DecorationFontName((AnnotationFont)index) is { } family ? $"{family} · {language}" : language).ToArray();
     private ComboBox DecorationFonts(AnnotationFont selected,Action<AnnotationFont> set)
     {
-        var fonts=new ComboBox { Name="EditorDecorationFont",ItemsSource=new[]{"Pretendard Std","Pretendard 한국어","Pretendard 日本語","Noto Sans 简体中文","Noto Sans 繁體中文"},SelectedIndex=(int)selected,HorizontalAlignment=HorizontalAlignment.Stretch };
+        var fonts=new ComboBox { Name="EditorDecorationFont",ItemsSource=DecorationFontNames(),SelectedIndex=(int)selected,HorizontalAlignment=HorizontalAlignment.Stretch };
         fonts.SelectionChanged+=(_,_)=> { if(!_buildingTool && fonts.SelectedIndex>=0) set((AnnotationFont)fonts.SelectedIndex); }; AddEditorField("editor.annotationFont",fonts); return fonts;
     }
     private void DecorationText(string initial,Action<string> set)

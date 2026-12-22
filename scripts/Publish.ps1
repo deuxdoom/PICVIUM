@@ -13,7 +13,7 @@
     (T1-FMT-D3b): they go to <dev temp>/publish-<rid>, never dist/, and are not run on their operating system.
     Windows-only parts (Picvium.Raw, Picvium.Gpr, PDFium and their notices) must not appear in them.
     Windows uses selective ReadyToRun for startup; -Compact keeps all managed IL for the smallest package.
-    fonts/*.otf.br are verified lossless copies, expanded in memory by the UI only for the selected language.
+    fonts/*.otf.br are verified lossless copies, expanded in memory by the UI.
     Not a verified public release.
 #>
 [CmdletBinding()]
@@ -48,7 +48,7 @@ Get-ChildItem -LiteralPath $staging -File | Where-Object { $_.Name -ne $executab
 Get-ChildItem -LiteralPath $staging -Recurse -File -Filter '*.pdb' | Remove-Item -Force
 $notices = New-Item -ItemType Directory -Path (Join-Path $staging 'licenses') -Force
 Copy-Item -LiteralPath (Join-Path $root 'License.md'), (Join-Path $root 'THIRD_PARTY_NOTICES.md') -Destination $notices.FullName
-# Lossless font packing: the loader expands only the chosen language in memory; no disk extraction or glyph subsetting.
+# Lossless font packing: the loader expands them in memory; no disk extraction or glyph subsetting.
 $fontBytes = 0L; $packedFontBytes = 0L
 $fontCache = Join-Path $PicviumDev.DevTempRoot 'packed-fonts-v1'
 Assert-PicviumOwnedPath -Path $fontCache -Root $PicviumDev.DevTempRoot

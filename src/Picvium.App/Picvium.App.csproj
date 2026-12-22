@@ -28,7 +28,7 @@
 
   <ItemGroup>
     <!-- UI languages load from lang/ beside the executable (T-I18N-01); Korean and English are also embedded as
-         complete fallbacks. UI fonts (SIL OFL 1.1) live in fonts/ and load per language. -->
+         complete fallbacks. The UI font SUIT (SIL OFL 1.1) lives in fonts/; scripts it lacks use OS fonts. -->
     <Content Include="lang/*.lang" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../licenses/photocraft/*" Link="licenses/photocraft/%(Filename)%(Extension)"
              CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />

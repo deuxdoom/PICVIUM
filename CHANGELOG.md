@@ -26,6 +26,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - 뷰어에 안내 문구가 표시되면 화면 읽기 프로그램이 읽을 수 있도록 지정했습니다.
 - 히스토그램 창을 **Esc**로 닫습니다.
 - 이미지를 넘기거나 확대할 때 도구 모음과 메뉴 상태를 반복해서 계산하지 않도록 줄였습니다.
+- 동봉 글꼴을 SUIT 하나로 줄여 프로그램 용량을 약 27MB 낮췄습니다. 한국어와 영어 화면은 SUIT로 표시하고, 나머지 언어는 Windows의 기본 고딕 글꼴(Yu Gothic UI, Microsoft YaHei UI, Microsoft JhengHei UI, Segoe UI)로 표시합니다.
+- 글자 주석과 워터마크의 글꼴 목록도 SUIT와 운영체제 고딕 글꼴로 바꿨습니다. 고른 글꼴에 없는 글자가 있으면 입력한 글자를 모두 그릴 수 있는 글꼴을 자동으로 사용합니다.
 
 ### Fixed
 

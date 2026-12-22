@@ -71,15 +71,14 @@ under `licenses/dotnet/`. No new NuGet PackageReference.
 
 ### Bundled UI and annotation fonts (`fonts/` beside the executable, SIL Open Font License 1.1)
 
-Added 2026-10-13 (D-057). Static OTF files copied unmodified from the official releases; the OFL text of each family ships
-next to the fonts (`fonts/OFL-*.txt`). OFL-1.1 allows bundling with software; the fonts are not sold on their own.
+SUIT is the only bundled family since 1.0.8 (D-186); 1.0.7 and earlier shipped Pretendard and Noto Sans instead. The static OTF
+files come unmodified from the official release and the package stores them Brotli-compressed (`fonts/*.otf.br`). The OFL text ships
+next to the fonts (`fonts/OFL-SUIT.txt`). OFL-1.1 allows bundling with software; the font is not sold on its own.
+Characters that SUIT lacks are drawn with fonts already installed in the operating system, which are not redistributed.
 
-| Font | Version | Files | License | Source (SHA-256 recorded in devdocs/DECISIONS.md D-057) |
+| Font | Version | Files | License | Source (SHA-256 recorded in devdocs/DECISIONS.md D-186) |
 |---|---|---|---|---|
-| Pretendard | 1.3.9 (font version 1.309) | Regular, SemiBold | OFL-1.1, Reserved Font Name "Pretendard" | github.com/orioncactus/pretendard releases v1.3.9 |
-| Pretendard Std | 1.3.9 (1.309) | Regular, SemiBold | OFL-1.1, Reserved Font Name "Pretendard Std" | same release |
-| Pretendard JP | 1.3.9 (1.309) | Regular, SemiBold | OFL-1.1, Reserved Font Name "Pretendard JP" | same release |
-| Noto Sans SC / Noto Sans TC (Noto Sans CJK subset OTF) | 2.004 | Regular, Bold | OFL-1.1 (Google LLC / Adobe) | github.com/notofonts/noto-cjk release Sans2.004 |
+| SUIT | 2.0.5 (font version 2.040) | Regular, SemiBold | OFL-1.1, Reserved Font Name "SUIT" | github.com/sun-typeface/SUIT releases v2.0.5 |
 
 Build-time only (not shipped): Avalonia.BuildServices 11.3.2 (MIT) — Avalonia build telemetry; opt-out documented in [devdocs/ENVIRONMENT.md](devdocs/ENVIRONMENT.md).
 

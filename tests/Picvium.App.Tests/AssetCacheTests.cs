@@ -15,7 +15,7 @@ public sealed class AssetCacheTests : IDisposable
     [Fact]
     public void PackedFontsRestoreEveryByteAndOriginalOtfTakesPrecedence()
     {
-        var expected = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "fonts", "Pretendard-Regular.otf"));
+        var expected = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "fonts", "SUIT-Regular.otf"));
         var path = Path.Combine(_folder, "font.otf");
         using (var output = File.Create(path + ".br"))
         using (var packer = new BrotliStream(output, CompressionLevel.Fastest)) packer.Write(expected);

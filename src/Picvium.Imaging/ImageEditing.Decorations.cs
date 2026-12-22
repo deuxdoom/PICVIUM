@@ -6,12 +6,8 @@ namespace Picvium.Imaging;
 
 public static partial class ImageEditing
 {
-    private static string DecorationFont(AnnotationFont font,CancellationToken token)
-    {
-        var name=font switch { AnnotationFont.Latin=>"PretendardStd-Regular.otf",AnnotationFont.Korean=>"Pretendard-Regular.otf",AnnotationFont.Japanese=>"PretendardJP-Regular.otf",AnnotationFont.SimplifiedChinese=>"NotoSansSC-Regular.otf",AnnotationFont.TraditionalChinese=>"NotoSansTC-Regular.otf",_=>throw new ArgumentOutOfRangeException(nameof(font)) };
-        var path=Path.Combine(AppContext.BaseDirectory,"fonts",name);
-        return AnnotationFonts.Resolve(path,token);
-    }
+    /// <summary>The family used for ordinary text in this language, for the font list; null when the OS has none.</summary>
+    public static string? DecorationFontName(AnnotationFont font)=>AnnotationFonts.FamilyName(font);
     internal static void Annotate(MagickImage image,AnnotationSettings settings,CancellationToken token)
     {
         settings.Validate(); token.ThrowIfCancellationRequested();
@@ -21,7 +17,7 @@ public static partial class ImageEditing
         switch(settings.Kind)
         {
             case AnnotationKind.Text:
-                draws.StrokeColor(MagickColors.Transparent).FillColor(color).Font(DecorationFont(settings.Font,token)).FontPointSize(settings.FontSize).Text(x,y+settings.FontSize,settings.Text); break;
+                draws.StrokeColor(MagickColors.Transparent).FillColor(color).Font(AnnotationFonts.Choose(settings.Font,settings.Text,token)).FontPointSize(settings.FontSize).Text(x,y+settings.FontSize,settings.Text); break;
             case AnnotationKind.Rectangle: draws.Rectangle(Math.Min(x,endX),Math.Min(y,endY),Math.Max(x,endX),Math.Max(y,endY)); break;
             case AnnotationKind.Ellipse: draws.Ellipse((x+endX)/2d,(y+endY)/2d,Math.Abs(endX-x)/2d,Math.Abs(endY-y)/2d,0,360); break;
             case AnnotationKind.Line: draws.Line(x,y,endX,endY); break;
@@ -35,7 +31,7 @@ public static partial class ImageEditing
     {
         settings.Validate(); token.ThrowIfCancellationRequested(); if(settings.Text.Length==0) return;
         var edge=Math.Min(image.Width,image.Height); var margin=edge*settings.MarginPercent/100; var size=Math.Clamp(edge*settings.SizePercent/100,1,2048);
-        var font=DecorationFont(settings.Font,token); image.Settings.Font=font; image.Settings.FontPointsize=size;
+        var font=AnnotationFonts.Choose(settings.Font,settings.Text,token); image.Settings.Font=font; image.Settings.FontPointsize=size;
         var draws=new Drawables().Font(font).FontPointSize(size).FillColor(new MagickColor(settings.Color)).StrokeColor(MagickColors.Transparent).FillOpacity(new Percentage(settings.Opacity));
         var metrics=image.FontTypeMetrics(settings.Text) ?? throw new InvalidDataException("The font metrics are unavailable."); var width=Math.Max(1,image.Width-2*margin);
         if(metrics.TextWidth>width) { size*=width/metrics.TextWidth; draws.FontPointSize(size); image.Settings.FontPointsize=size; metrics=image.FontTypeMetrics(settings.Text) ?? throw new InvalidDataException("The font metrics are unavailable."); }

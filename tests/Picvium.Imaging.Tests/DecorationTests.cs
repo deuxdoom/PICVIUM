@@ -34,7 +34,9 @@ public sealed class DecorationTests : IDisposable
     [InlineData(AnnotationFont.Japanese,"写真")]
     [InlineData(AnnotationFont.SimplifiedChinese,"图像")]
     [InlineData(AnnotationFont.TraditionalChinese,"圖像")]
-    public void BundledFontsDrawTextAndWatermarksWithoutAnOsFontLookup(AnnotationFont font,string text)
+    [InlineData(AnnotationFont.Korean,"café")]
+    [InlineData(AnnotationFont.Latin,"Фото")]
+    public void TextAndWatermarksAreDrawnInEveryAnnotationLanguage(AnnotationFont font,string text)
     {
         using var image=TestImages.Solid(0,0,0,400,200); var token=TestContext.Current.CancellationToken;
         ImageEncoder.Apply(image,ImageEdit.Annotate(new() { Text=text,Font=font,FontSize=30,X=20,Y=20,Color="#FFFFFF" }),token);
