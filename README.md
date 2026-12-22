@@ -9,6 +9,10 @@
 <p align="center">Clear the clutter. Keep the moments.<br>이미지 뷰어 &amp; 에디터 · PICVIUM / 픽비움</p>
 
 <p align="center">
+  <a href="https://litt.ly/deuxdoom"><img src="docs/assets/icons/support-coffee.svg" width="228" height="46" alt="개발자에게 커피 한 잔으로 후원하기"></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/deuxdoom/PICVIUM/releases/latest"><img src="https://img.shields.io/github/v/release/deuxdoom/PICVIUM?style=flat-square&amp;label=RELEASE&amp;logo=github&amp;logoColor=white&amp;labelColor=0B0F14&amp;color=00C8FF" alt="최신 릴리스"></a>
   <a href="https://github.com/deuxdoom/PICVIUM/releases"><img src="https://img.shields.io/github/downloads/deuxdoom/PICVIUM/total?style=flat-square&amp;label=DOWNLOADS&amp;logo=github&amp;logoColor=white&amp;labelColor=0B0F14&amp;color=7B61FF" alt="전체 다운로드 수"></a>
   <img src="https://img.shields.io/badge/WINDOWS-10%20%2F%2011%20x64-00C8FF?style=flat-square&amp;logo=windows&amp;logoColor=white&amp;labelColor=0B0F14" alt="Windows 10/11 64비트">
