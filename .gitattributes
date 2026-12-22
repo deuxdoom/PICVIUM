@@ -1,0 +1,5 @@
+# Keep shell hooks executable on Unix and binary fixtures byte-for-byte intact.
+scripts/git-hooks/* text eol=lf
+tests/**/Fixtures/** -text
+*.otf binary
+**/RawBridge.cpp text eol=lf

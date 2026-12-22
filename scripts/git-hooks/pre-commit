@@ -1,0 +1,11 @@
+#!/bin/sh
+# Check every staged path against the public source and distribution policy.
+. "$(git rev-parse --show-toplevel)/scripts/git-hooks/allowlist.sh"
+# core.quotepath=off: non-ASCII paths are listed as-is, not quoted and octal-escaped (which never matches the list).
+bad=$(git -c core.quotepath=off diff --cached --name-only --diff-filter=ACMRT | rejected_paths) || exit 1
+if [ -n "$bad" ]; then
+  echo "pre-commit: These paths are outside the PICVIUM public file policy:" >&2
+  echo "$bad" | sed 's/^/  /' >&2
+  exit 1
+fi
+exit 0

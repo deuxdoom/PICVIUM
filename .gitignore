@@ -1,11 +1,72 @@
-# github.com/deuxdoom/PICVIUM is a DISTRIBUTION-ONLY repository (devdocs/DECISIONS.md D-011).
-# Everything is ignored by default; only the distribution files below are allow-listed.
-# Source code, tests, scripts, tools, assets, developer docs and build output stay local and are never committed.
-# A second guard (scripts/git-hooks, enabled via core.hooksPath) rejects anything outside this list even with `git add -f`.
+# Public source and distribution files. Keep in sync with scripts/git-hooks/allowlist.sh.
 /*
 !/.gitignore
+!/.gitattributes
+!/.editorconfig
+!/Picvium.slnx
+!/Directory.Build.props
+!/Directory.Packages.props
+!/global.json
+!/THIRD_PARTY_NOTICES.md
 !/README.md
 !/CHANGELOG.md
 !/License.md
 !/docs/
 !/licenses/
+
+# Code, generated test fixtures, build and packaging inputs.
+!/src/
+!/tests/
+!/tools/
+!/scripts/
+!/installer/
+!/assets/
+/assets/*
+!/assets/icons/
+/assets/icons/*
+!/assets/icons/*.svg
+
+# Only the branding exports referenced by the app and installer.
+!/design/
+/design/*
+!/design/branding/
+!/design/wordmark/
+/design/*/**
+!/design/*/exports/
+!/design/*/exports/png/
+!/design/*/exports/png/light/
+!/design/*/exports/png/dark/
+!/design/branding/exports/platform/
+!/design/branding/exports/platform/picvium.ico
+!/design/branding/exports/png/dark/picvium-icon-32.png
+!/design/branding/exports/png/dark/picvium-icon-256.png
+!/design/branding/exports/png/light/picvium-icon-128.png
+!/design/branding/exports/png/light/picvium-icon-512.png
+!/design/wordmark/exports/png/light/picvium-wordmark-320.png
+!/design/wordmark/exports/png/light/picvium-wordmark-480.png
+!/design/wordmark/exports/png/light/picvium-wordmark-960.png
+!/design/wordmark/exports/png/dark/picvium-wordmark-320.png
+
+# Local data, including files created under otherwise public directories.
+bin/
+obj/
+artifacts/
+TestResults/
+__pycache__/
+.vs/
+.vscode/
+*.pyc
+*.user
+*.suo
+*.log
+*.tmp
+*.bak
+*.ini
+.env*
+*.pfx
+*.p12
+*.pem
+*.key
+*.snk
+*.secrets.json
+secrets.json
