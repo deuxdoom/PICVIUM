@@ -160,11 +160,17 @@ public partial class MainWindow
     private async Task<bool> SavePreferencesCoreAsync()
     {
         if (_preferencesStore is null || !_preferencesCanSave) return true;
-        var snapshot = _preferences;
         try
         {
-            await _preferencesStore.SaveAsync(snapshot, _preferencesLifetime.Token);
-            if (ReferenceEquals(snapshot, _preferences)) _preferencesDirty = false;
+            // Everyone who asks while a save runs waits for this task, so a change made meanwhile is written here too.
+            PicviumSettings snapshot;
+            do
+            {
+                snapshot = _preferences;
+                await _preferencesStore.SaveAsync(snapshot, _preferencesLifetime.Token);
+            }
+            while (!ReferenceEquals(snapshot, _preferences));
+            _preferencesDirty = false;
             return true;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or OperationCanceledException)

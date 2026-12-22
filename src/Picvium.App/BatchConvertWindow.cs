@@ -8,6 +8,7 @@ using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using Avalonia.Styling;
 using Picvium.App.Localization;
+using Picvium.App.Platform;
 using Picvium.Core.Batch;
 using Picvium.Imaging;
 using Picvium.Imaging.Batch;
@@ -26,7 +27,7 @@ internal sealed partial class BatchConvertWindow : Window
     private readonly Grid _form;
     private readonly TextBlock _preview, _policy, _warning, _status, _current, _detail;
     private readonly ProgressBar _progress;
-    private readonly Button _add, _remove, _start, _close;
+    private readonly Button _add, _remove, _start, _close, _openOutput;
     private BatchPlan? _plan;
     private BatchProgress? _latest;
     private BatchResult? _result;
@@ -62,14 +63,11 @@ internal sealed partial class BatchConvertWindow : Window
         ScrollViewer.SetHorizontalScrollBarVisibility(_files, Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled);
         _files.SelectionChanged += (_, _) => { UpdateSelection(); UpdateControls(); };
         _add.Click += async (_, _) => await PickFilesAsync();
-        _remove.Click += (_, _) =>
+        _remove.Click += (_, _) => RemoveSelected();
+        _files.KeyDown += (_, e) =>
         {
-            foreach (var row in _files.SelectedItems!.Cast<Row>().ToArray())
-            {
-                _sources.Remove(row.Source);
-                _folderRoots.Remove(row.Source);
-            }
-            Changed();
+            if (e.Key != Key.Delete || !_remove.IsEnabled) return;
+            e.Handled = true; RemoveSelected();
         };
         _format = new ComboBox
         {
@@ -101,6 +99,8 @@ internal sealed partial class BatchConvertWindow : Window
         _current.TextWrapping = TextWrapping.NoWrap;
         _progress = new ProgressBar { Name = "BatchProgress", Minimum = 0, Maximum = 1, Height = 6, IsVisible = false };
         _start = Button("BatchStart", "batch.start"); _close = Button("BatchClose", "common.close");
+        _openOutput = Button("BatchOpenOutput", "batch.openOutput"); _openOutput.IsVisible = false;
+        _openOutput.Click += async (_, _) => await OpenOutputAsync();
         _start.IsDefault = true;
         _start.Click += async (_, _) => await StartAsync();
         _close.Click += (_, _) => CloseOrCancel();
@@ -114,7 +114,7 @@ internal sealed partial class BatchConvertWindow : Window
                 At(new StackPanel { Spacing = 4, Children = { _preview, _policy, _warning } }, 3, 0),
                 At(new StackPanel { Spacing = 4, Children = { _progress, _status, _current, _detail } }, 4, 0),
                 At(new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right,
-                    Spacing = 8, Children = { _start, _close } }, 5, 0),
+                    Spacing = 8, Children = { _openOutput, _start, _close } }, 5, 0),
             },
         };
         _format.SelectionChanged += (_, _) => { _quality.Value = qualityDefault(Format); Changed(); };
@@ -128,6 +128,7 @@ internal sealed partial class BatchConvertWindow : Window
         };
         Closed += (_, _) => { _closed = true; _planRequest?.Cancel(); _scanRequest?.Cancel(); Strings.Instance.PropertyChanged -= LanguageChanged; };
         Strings.Instance.PropertyChanged += LanguageChanged;
+        AcceptDroppedFiles();
         AddSources(sources);
     }
 
@@ -155,6 +156,24 @@ internal sealed partial class BatchConvertWindow : Window
         if (string.IsNullOrWhiteSpace(_output.Text) && _sources.Count > 0)
             _output.Text = Path.Combine(Path.GetDirectoryName(_sources[0])!, "converted");
         Changed();
+    }
+
+    private void RemoveSelected()
+    {
+        foreach (var row in _files.SelectedItems!.Cast<Row>().ToArray())
+        {
+            _sources.Remove(row.Source);
+            _folderRoots.Remove(row.Source);
+        }
+        Changed();
+    }
+
+    private async Task OpenOutputAsync()
+    {
+        try { await DesktopShell.OpenFolder(this, Path.GetFullPath(_output.Text ?? "")); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or UriFormatException
+            or System.ComponentModel.Win32Exception)
+        { ReportInputError(ex.Message); }
     }
 
     private void ReportInputError(string message)
@@ -213,6 +232,8 @@ internal sealed partial class BatchConvertWindow : Window
         if (_addFolder is not null) _addFolder.IsEnabled = idle;
         _form.IsEnabled = idle; _quality.IsVisible = _qualityLabel.IsVisible = Format.HasQuality;
         _quality.IsEnabled = Format.HasQuality;
+        // Any later change of the list or the folder clears the result, so the text still names the folder just written.
+        _openOutput.IsVisible = idle && _result is { Succeeded: > 0 };
         _start.IsEnabled = idle && _plan is not null && (!Format.HasQuality || _quality.Value is >= 1 and <= 100);
         Loc.SetKey(_close, _running is null && _scanRequest is null ? "common.close" : "common.cancel");
         _close.IsEnabled = (_scanRequest is { IsCancellationRequested: false } || !_picker) && _running?.IsCancellationRequested != true;

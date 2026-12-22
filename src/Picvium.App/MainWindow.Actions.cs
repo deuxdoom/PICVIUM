@@ -16,7 +16,8 @@ public partial class MainWindow
     internal ActionRegistry Actions { get; } = new();
     private readonly Dictionary<Control, string> _actionControls = [];
     private readonly Dictionary<string, KeyGesture[]> _actionGestures = new(StringComparer.Ordinal);
-    private bool _actionsReady;
+    private bool _actionsReady, _actionRefreshPending;
+    private int _actionRefreshHold;
 
     private void InitializeActions()
     {
@@ -177,9 +178,26 @@ public partial class MainWindow
         ShortcutsChanged?.Invoke(this, EventArgs.Empty);
     }
 
+    /// <summary>One display update touches zoom, edit, page and file information, and each of them recalculates every
+    /// command and the toolbar layout. Inside <paramref name="update"/> that happens once, at the end.</summary>
+    private void RefreshActionsOnce(Action update)
+    {
+        _actionRefreshHold++;
+        try { update(); }
+        finally
+        {
+            if (--_actionRefreshHold == 0 && _actionRefreshPending)
+            {
+                _actionRefreshPending = false;
+                RefreshActionControls();
+            }
+        }
+    }
+
     private void RefreshActionControls()
     {
         if (!_actionsReady) return;
+        if (_actionRefreshHold > 0) { _actionRefreshPending = true; return; }
         RotateMenu.IsEnabled = CanEdit;
         WallpaperMenu.IsEnabled = ContextWallpaperMenu.IsEnabled = CanSave;
         foreach (var (control, id) in _actionControls)

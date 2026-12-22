@@ -1,6 +1,7 @@
 using System.Runtime.InteropServices;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Picvium.App.Localization;
@@ -33,6 +34,7 @@ internal sealed class HistogramWindow : Window
             catch (OperationCanceledException) when (token.IsCancellationRequested) { }
             catch (Exception ex) { if (!_closed) text.Text=ex.Message; }
         };
+        KeyDown+=(_,e) => { if (e.Key==Key.Escape) { e.Handled=true; Close(); } };
         Closed+=(_,_) => { _closed=true; _lifetime.Cancel(); _lifetime.Dispose(); };
     }
 }

@@ -82,7 +82,9 @@ public partial class MainWindow
     }
 
     /// <summary>Lays the image out for the current zoom and pan.</summary>
-    private void UpdateView()
+    private void UpdateView() => RefreshActionsOnce(UpdateViewLayout);
+
+    private void UpdateViewLayout()
     {
         if (!HasImage)
         {

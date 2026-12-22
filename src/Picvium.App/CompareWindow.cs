@@ -40,7 +40,7 @@ internal sealed class CompareWindow : Window
         _panes = paths.Select(path => new Pane(path)).ToArray();
         var root = new Grid { RowDefinitions = new("Auto,*,Auto") };
         var tools = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(8) };
-        void Tool(string key, Action action) { var button = new Button { Content = L.T(key), Margin = new Thickness(4,0) }; button.Click += (_, _) => action(); tools.Children.Add(button); }
+        void Tool(string key, Action action) { var button = new Button { Content = MainWindow.CleanActionName(L.T(key)), Margin = new Thickness(4,0) }; button.Click += (_, _) => action(); tools.Children.Add(button); }
         Tool("menu.view.fit", () => SetView(1, new(.5,.5)));
         Tool("menu.view.zoomOut", () => SetView(_factor / 1.25, _center)); Tool("menu.view.zoomIn", () => SetView(_factor * 1.25, _center));
         _zoom.VerticalAlignment = VerticalAlignment.Center; tools.Children.Add(_zoom); root.Children.Add(tools);

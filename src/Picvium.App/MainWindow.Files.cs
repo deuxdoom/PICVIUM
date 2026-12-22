@@ -85,7 +85,7 @@ public partial class MainWindow
         var recent = _preferences.History.Destinations;
         string? directory;
         if (recent.Count > 0)
-            directory = await FileTextDialog.ShowAsync(this, title, L.T("files.destination"), recent[0], recent);
+            directory = await FileTextDialog.ShowAsync(this, title, L.T("files.destination"), recent[0], recent, folder: true);
         else
         {
             _pickerOpen = true;

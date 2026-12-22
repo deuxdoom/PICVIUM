@@ -159,14 +159,7 @@ public sealed class BatchConvertViewerTests : IDisposable
                     Find<ComboBox>(dialog, "BatchFormat").SelectedIndex = 0; // longest warning shown
                     await ViewerUi.Settle();
                     Assert.Equal(L.T("batch.title"), dialog.Title);
-                    foreach (var button in dialog.GetVisualDescendants().OfType<Button>().Where(b => b.Name?.StartsWith("Batch") == true))
-                    {
-                        var text = button.GetVisualDescendants().OfType<TextBlock>().FirstOrDefault();
-                        if (text is null) continue;
-                        var needed = new FormattedText(text.Text ?? "", System.Globalization.CultureInfo.CurrentUICulture,
-                            FlowDirection.LeftToRight, text.Typeface(), text.FontSize, Brushes.Black).Width;
-                        Assert.True(needed <= text.Bounds.Width + 1, $"{language.Code}: {button.Name} {needed} > {text.Bounds.Width}");
-                    }
+                    VerifyButtonText(dialog, language.Code);
                     var form = Find<Grid>(dialog, "BatchOptions");
                     foreach (var child in form.Children)
                         Assert.True(child.Bounds.Right <= form.Bounds.Width + 1, $"{language.Code}: {child.Name} overflows the form");
@@ -178,14 +171,30 @@ public sealed class BatchConvertViewerTests : IDisposable
                     Find<ListBox>(dialog, "BatchFiles").SelectedIndex = 1;
                     await ViewerUi.Settle();
                     VerifyCompactLayout(dialog, language.Code);
+                    Assert.True(Find<Button>(dialog, "BatchOpenOutput").IsVisible, language.Code); // only laid out once a file succeeded
+                    VerifyButtonText(dialog, language.Code);
                     Assert.Contains(L.T("batch.reason.UnsupportedFormat"), Find<TextBlock>(dialog, "BatchDetail").Text);
                     ViewerUi.SaveFrame(dialog, "batch-min-result-" + language.Code);
+                    Directory.Delete(P("converted"), recursive: true); // otherwise the next language only skips the existing file
                 }
             }
             finally { dialog.Close(); owner.Close(); }
             await shown;
             return 0;
         });
+
+    private static void VerifyButtonText(Window dialog, string code)
+    {
+        // A hidden button keeps the bounds of its last layout, so only shown buttons say anything about fitting.
+        foreach (var button in dialog.GetVisualDescendants().OfType<Button>().Where(b => b.IsEffectivelyVisible && b.Name?.StartsWith("Batch") == true))
+        {
+            var text = button.GetVisualDescendants().OfType<TextBlock>().FirstOrDefault();
+            if (text is null) continue;
+            var needed = new FormattedText(text.Text ?? "", System.Globalization.CultureInfo.CurrentUICulture,
+                FlowDirection.LeftToRight, text.Typeface(), text.FontSize, Brushes.Black).Width;
+            Assert.True(needed <= text.Bounds.Width + 1, $"{code}: {button.Name} {needed} > {text.Bounds.Width}");
+        }
+    }
 
     private static void VerifyCompactLayout(Window dialog, string code)
     {

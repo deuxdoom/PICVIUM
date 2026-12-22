@@ -364,9 +364,12 @@ public partial class MainWindow
         HideStatus();
         FileNameText.Text = name;
         Title = $"{name} - Picvium";
-        ApplyOpeningZoom();
-        UpdateFit();
-        UpdatePageControls();
+        RefreshActionsOnce(() =>
+        {
+            ApplyOpeningZoom();
+            UpdateFit();
+            UpdatePageControls();
+        });
     }
 
     private void UpdatePageControls()
