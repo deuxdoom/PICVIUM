@@ -3,6 +3,21 @@
 All notable changes to PICVIUM releases are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.8] - 배포 예정
+
+### Added
+
+- **도움말 → Picvium 정보**에 커피잔 모양의 **후원하기** 버튼을 추가했습니다. 누르면 기본 브라우저에서 [개발자 후원 페이지](https://litt.ly/deuxdoom)가 열립니다.
+- README와 소개 페이지 상단에도 **개발자에게 커피 한 잔** 버튼을 추가했습니다. 정보창과 소개 페이지의 버튼 문구는 선택한 언어에 맞춰 바뀝니다.
+
+### Changed
+
+- GitHub 저장소에서 [소스 코드](src)와 [테스트](tests)를 열람할 수 있도록 공개 범위를 넓혔습니다. 기존 [라이선스](License.md)의 사용·수정·재배포 조건은 유지합니다.
+
+### Fixed
+
+- Git이 커밋 범위나 파일 목록을 읽지 못했을 때 공개 대상 파일 검사가 잘못 통과하던 문제를 고쳤습니다.
+
 ## [1.0.7] - 2026-12-13
 
 ### Added

@@ -13,10 +13,10 @@
     <Company>deuxdoom</Company>
     <Authors>deuxdoom</Authors>
     <Copyright>Copyright © 2026 deuxdoom</Copyright>
-    <Version>1.0.7</Version>
-    <AssemblyVersion>1.0.7.0</AssemblyVersion>
-    <FileVersion>1.0.7.0</FileVersion>
-    <InformationalVersion>1.0.7</InformationalVersion>
+    <Version>1.0.8</Version>
+    <AssemblyVersion>1.0.8.0</AssemblyVersion>
+    <FileVersion>1.0.8.0</FileVersion>
+    <InformationalVersion>1.0.8</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <NeutralLanguage>ko-KR</NeutralLanguage>
     <PicviumInstallerAppId>Picvium.Installed.3257a48c-0c39-4ef5-9406-c57d1be2ace5</PicviumInstallerAppId>
