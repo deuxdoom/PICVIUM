@@ -3,16 +3,16 @@
 All notable changes to PICVIUM releases are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [1.0.8] - 배포 예정
+## [1.0.8] - 2026-12-22
 
 ### Added
 
-- **도움말 → Picvium 정보**에 커피잔 모양의 **후원하기** 버튼을 추가했습니다. 누르면 기본 브라우저에서 [개발자 후원 페이지](https://litt.ly/deuxdoom)가 열립니다.
 - 마우스의 뒤로·앞으로 버튼으로 이전·다음 이미지를 엽니다.
 - 탐색기에서 복사한 파일이나 폴더를 뷰어에서 **Ctrl+V**로 바로 엽니다. 여러 파일을 복사하면 그 파일들만 목록으로 봅니다.
 - **파일 → 전체 경로 복사**로 보고 있는 파일의 경로를 클립보드에 담습니다. F1에서 단축키를 지정할 수 있습니다.
 - 일괄 변환 창에 파일과 폴더를 끌어 놓아 추가합니다. 목록에서 **Delete** 키로 항목을 빼고, 변환이 끝나면 **결과 폴더 열기**로 저장한 위치를 엽니다.
 - 파일 복사·이동에서 대상 폴더를 **찾아보기**로 고를 수 있습니다.
+- **도움말 → Picvium 정보**에 커피잔 모양의 **후원하기** 버튼을 추가했습니다.
 
 ### Changed
 

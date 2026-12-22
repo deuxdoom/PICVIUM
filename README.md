@@ -60,9 +60,7 @@ PICVIUM은 사진·그래픽·카메라 RAW·벡터·문서 이미지를 한 창
 
 [앱 소스 코드](src)와 [테스트](tests)를 이 저장소에서 살펴볼 수 있습니다. 공식 실행 파일은 [GitHub 릴리스](https://github.com/deuxdoom/PICVIUM/releases)에서 받으세요.
 
-**[1.0.8 · 배포 예정](CHANGELOG.md#108---배포-예정)** · 그림 프로그램에서 저장한 SVG를 더 폭넓게 열고, 마우스 뒤로·앞으로 버튼과 복사한 파일의 붙여 넣기를 지원합니다. 일괄 변환에 파일을 끌어 놓을 수 있으며, Picvium 정보창에 **후원하기** 버튼을 추가했습니다.
-
-**[1.0.7](https://github.com/deuxdoom/PICVIUM/releases/tag/1.0.7) · 2026-12-13** · 확대 위치를 유지한 채 모자이크를 적용하고 자주 쓰는 명령에 단축키를 지정할 수 있습니다. 기능별 도움말과 HDR 사진의 SDR 표시도 추가했습니다. [다운로드](#usage)
+**[1.0.8](https://github.com/deuxdoom/PICVIUM/releases/tag/1.0.8) · 2026-12-22** · 탐색기에서 복사한 파일을 **Ctrl+V**로 열고 마우스 뒤로·앞으로 버튼으로 사진을 넘길 수 있습니다. 그림 프로그램에서 저장한 SVG를 더 폭넓게 열며, 동봉 글꼴을 줄여 설치 파일이 약 27MB 작아졌습니다. [다운로드](#usage)
 
 PICVIUM은 사진을 뜻하는 **PIC**과 한국어 **비움**에서 출발했습니다. 쌓인 사진을 돌아보고, 필요한 만큼 다듬으며 남기고 싶은 순간에 집중하도록 돕습니다.
 
@@ -86,7 +84,8 @@ PICVIUM은 사진을 뜻하는 **PIC**과 한국어 **비움**에서 출발했�
 ### 보기
 
 - 창 맞춤·실제 크기(100%), 마우스 위치를 기준으로 한 휠 확대·축소, 끌어서 이동, 고품질 보간(부드럽게) 전환, 전체 화면
-- 같은 폴더의 이전·다음·처음·마지막 이미지 이동과 폴더 썸네일 줄(도구 모음 버튼으로 켜고 끄기)
+- 같은 폴더의 이전·다음·처음·마지막 이미지 이동(마우스 뒤로·앞으로 버튼 지원)과 폴더 썸네일 줄(도구 모음 버튼으로 켜고 끄기)
+- 탐색기에서 복사한 파일이나 폴더를 **Ctrl+V**로 열기, 슬라이드쇼 재생 중 화면 꺼짐·절전 방지
 - GIF·APNG·WebP·JPEG XL 애니메이션 재생, 여러 페이지 파일(TIFF·PDF 등)의 페이지 이동
 - EXIF 방향은 한 번만 적용해 이중 회전이 없습니다.
 - PQ·HLG 신호를 확인한 AVIF·HEIC 사진은 SDR로 톤 매핑하고, 지원하는 Ultra HDR JPEG는 내장 SDR 이미지를 표시합니다. 저장한 사본은 SDR입니다. HDR 원본을 따로 보관하세요.
@@ -131,7 +130,7 @@ PICVIUM은 사진을 뜻하는 **PIC**과 한국어 **비움**에서 출발했�
 
 - 일반 크기 변경과 별개인 Real-ESRGAN 업스케일. 사진·일러스트 모델, 2·4·8배 확대, 실제 GPU 확인, 진행·취소와 결과 비교, 새 파일 저장을 제공합니다.
 - AI 업스케일은 Windows x64와 Vulkan GPU가 필요합니다. 추론 크기는 48MP·한 변 32,768px로 제한하며, 모델이 새 세부를 만들 수 있어 저장 전 결과를 확인합니다.
-- 여러 파일을 JPEG·PNG·BMP·TIFF·WebP·AVIF·GIF·JPEG XL로 변환합니다. 크기·회전·이름 규칙·폴더/하위 폴더·메타데이터·레시피·일괄 AI를 선택하고 진행·취소·파일별 결과를 확인합니다. 첫 이미지·페이지만 처리하며 동시 처리는 최대 2개, AI는 한 파일씩 진행합니다. 기존 파일은 덮어쓰지 않고 건너뜁니다.
+- 여러 파일을 JPEG·PNG·BMP·TIFF·WebP·AVIF·GIF·JPEG XL로 변환합니다. 크기·회전·이름 규칙·폴더/하위 폴더·메타데이터·레시피·일괄 AI를 선택하고 진행·취소·파일별 결과를 확인합니다. 파일과 폴더를 끌어 놓아 추가하고, 끝나면 **결과 폴더 열기**로 저장한 위치를 엽니다. 첫 이미지·페이지만 처리하며 동시 처리는 최대 2개, AI는 한 파일씩 진행합니다. 기존 파일은 덮어쓰지 않고 건너뜁니다.
 
 ### 사용자 지정과 Windows 연동
 
@@ -176,17 +175,17 @@ PICVIUM은 사진을 뜻하는 **PIC**과 한국어 **비움**에서 출발했�
 - RAW는 내장 미리보기가 아니라 전체 RAW 데이터를 현상해 보여 주며, 썸네일에만 내장 미리보기를 씁니다.
 - DNG는 무손실·손실 JPEG, 비압축, 부동소수점 HDR, DNG 1.7 JPEG XL 압축, 스마트폰·드론·필름 스캐너 DNG를 확인했습니다.
 - 형식은 확장자가 아니라 파일 내용으로 판별합니다. 확장자만 바뀐 파일도 실제 형식으로 엽니다.
-- EPS는 TIFF/WMF 내장 미리보기만 표시하며 PostScript를 실행하지 않습니다. SVG textPath 등 확인된 미지원 변형은 안내합니다.
+- EPS는 TIFF/WMF 내장 미리보기만 표시하며 PostScript를 실행하지 않습니다. SVG는 그림 프로그램이 넣은 편집기 전용 정보를 제외하고 표시하며 스크립트·외부 파일은 차단합니다. textPath 등 확인된 미지원 변형은 안내합니다.
 - 기본 저장은 현재 이미지·페이지의 정지 이미지입니다. 뷰어 환경설정에서 명시적으로 켜면 GIF/WebP/APNG 애니메이션을 8비트 합성 프레임으로 보존합니다. 프레임 이동·속도 조절·현재 프레임 별도 저장도 제공합니다.
 
 <a id="usage"></a>
 
 ## 🚀 다운로드 및 실행
 
-**현재 공개 버전 1.0.7 · 2026-12-13 · Windows x64** · [전체 변경 기록](CHANGELOG.md)
+**현재 공개 버전 1.0.8 · 2026-12-22 · Windows x64** · [전체 변경 기록](CHANGELOG.md)
 
-1. 설치형은 `PICVIUM_v107_Setup.exe`를 실행합니다. 기본 위치는 `C:\Program Files\PICVIUM`이며 변경할 수 있습니다(관리자 권한 필요).
-2. 포터블은 `PICVIUM_v107_Portable.zip` 전체를 원하는 폴더에 풀고 `Picvium.exe`를 실행합니다.
+1. 설치형은 `PICVIUM_v108_Setup.exe`를 실행합니다. 기본 위치는 `C:\Program Files\PICVIUM`이며 변경할 수 있습니다(관리자 권한 필요).
+2. 포터블은 `PICVIUM_v108_Portable.zip` 전체를 원하는 폴더에 풀고 `Picvium.exe`를 실행합니다.
 
 최근 파일·폴더·대상 경로는 설정에 각각 최대 12개 저장되며 파일 메뉴에서 지울 수 있습니다. JPEG 방향 태그 회전은 확인 후 원본을 변경하며 방향 태그를 지원하는 앱에서 보입니다.
 
@@ -194,13 +193,13 @@ PICVIUM은 사진을 뜻하는 **PIC**과 한국어 **비움**에서 출발했�
 
 | 파일 | 크기(바이트) | SHA-256 |
 | --- | ---: | --- |
-| [PICVIUM_v107_Setup.exe](https://github.com/deuxdoom/PICVIUM/releases/download/1.0.7/PICVIUM_v107_Setup.exe) | 121,234,280 | `C233214135A0ABDC5A5D4C57B9C7690BA10B887602688F8BEF8EA1B2480819C0` |
-| [PICVIUM_v107_Portable.zip](https://github.com/deuxdoom/PICVIUM/releases/download/1.0.7/PICVIUM_v107_Portable.zip) | 141,573,545 | `E5C49C134F40CF5557A2197EE5251753B91FB875A910EEE6E53DAA593D7115B2` |
+| [PICVIUM_v108_Setup.exe](https://github.com/deuxdoom/PICVIUM/releases/download/1.0.8/PICVIUM_v108_Setup.exe) | 94,165,092 | `A4884D46F690D9023ED17D24871309C489D01EB7584EA757894B6DBB92207A18` |
+| [PICVIUM_v108_Portable.zip](https://github.com/deuxdoom/PICVIUM/releases/download/1.0.8/PICVIUM_v108_Portable.zip) | 114,454,837 | `CC74C0F143FC8EF187E5D2A7DD94863367470628C0056DEC740FD4ACAF64280A` |
 
-[릴리스 노트](https://github.com/deuxdoom/PICVIUM/releases/tag/1.0.7) · [SHA256SUMS.txt](https://github.com/deuxdoom/PICVIUM/releases/download/1.0.7/SHA256SUMS.txt)
+[릴리스 노트](https://github.com/deuxdoom/PICVIUM/releases/tag/1.0.8) · [SHA256SUMS.txt](https://github.com/deuxdoom/PICVIUM/releases/download/1.0.8/SHA256SUMS.txt)
 
 ```powershell
-Get-FileHash PICVIUM_v107_Setup.exe, PICVIUM_v107_Portable.zip -Algorithm SHA256
+Get-FileHash PICVIUM_v108_Setup.exe, PICVIUM_v108_Portable.zip -Algorithm SHA256
 ```
 
 <a id="folders"></a>
@@ -213,7 +212,7 @@ Get-FileHash PICVIUM_v107_Setup.exe, PICVIUM_v107_Portable.zip -Algorithm SHA256
 Picvium.exe     # 실행 파일
 lib/            # 네이티브 라이브러리, .NET 런타임 (dotnet/), AI 엔진·모델 (realesrgan/)
 lang/           # 화면 언어 파일 9개
-fonts/          # 화면 글꼴 (SIL OFL 1.1)
+fonts/          # 화면 글꼴 SUIT (SIL OFL 1.1)
 themes/         # 도구 모음 아이콘 테마 (default와 직접 추가한 테마)
 licenses/       # 제3자 라이선스 고지
 ```
