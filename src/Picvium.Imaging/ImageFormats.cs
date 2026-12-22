@@ -262,7 +262,7 @@ public static class ImageFormats
         try
         {
             using var bytes = new MemoryStream(h.ToArray(), writable: false);
-            using var xml = XmlReader.Create(bytes, new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null });
+            using var xml = XmlReader.Create(bytes, new XmlReaderSettings { DtdProcessing = DtdProcessing.Ignore, XmlResolver = null });
             xml.MoveToContent();
             return xml.LocalName == "svg" && xml.NamespaceURI is "" or "http://www.w3.org/2000/svg";
         }

@@ -9,6 +9,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **도움말 → Picvium 정보**에 커피잔 모양의 **후원하기** 버튼을 추가했습니다. 누르면 기본 브라우저에서 [개발자 후원 페이지](https://litt.ly/deuxdoom)가 열립니다.
 
+### Fixed
+
+- Inkscape·Illustrator·matplotlib·Graphviz 등에서 저장한 SVG가 편집기 전용 정보, 문서 형식 선언(DOCTYPE), 외부 링크 때문에 차단되던 문제를 고쳤습니다. 그림에 쓰이지 않는 정보만 제외하고 표시하며, 스크립트·외부 파일·엔터티 선언은 계속 차단합니다.
+- 임시 폴더의 글꼴 사본이 손상되면 글자 주석과 워터마크를 계속 넣을 수 없던 문제를 고쳤습니다. 손상된 사본을 자동으로 다시 만듭니다.
+
 ---
 
 ## [1.0.7] - 2026-12-13

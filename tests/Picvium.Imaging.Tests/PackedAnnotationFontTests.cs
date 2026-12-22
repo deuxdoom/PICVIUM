@@ -20,4 +20,28 @@ public sealed class PackedAnnotationFontTests
         }
         finally { Directory.Delete(root,true); }
     }
+
+    [Theory]
+    [InlineData(100)]
+    [InlineData(4096)]
+    public void DamagedCacheFileIsReplacedByTheBundledFont(int damagedLength)
+    {
+        var root=Directory.CreateTempSubdirectory("picvium-packed-font-").FullName; string? resolved=null;
+        try
+        {
+            var token=TestContext.Current.CancellationToken; var bytes=RandomNumberGenerator.GetBytes(4096);
+            string Packed(string name)
+            {
+                var source=Path.Combine(root,name);
+                using(var file=File.Create(source+".br")) using(var compressed=new BrotliStream(file,CompressionLevel.Fastest)) compressed.Write(bytes);
+                return source;
+            }
+            resolved=AnnotationFonts.Resolve(Packed("first.otf"),token);
+            File.WriteAllBytes(resolved,new byte[damagedLength]);
+            // Another source path skips the in-memory result, as a new process does.
+            Assert.Equal(resolved,AnnotationFonts.Resolve(Packed("second.otf"),token));
+            Assert.Equal(bytes,File.ReadAllBytes(resolved));
+        }
+        finally { if(resolved is not null) File.Delete(resolved); Directory.Delete(root,true); }
+    }
 }

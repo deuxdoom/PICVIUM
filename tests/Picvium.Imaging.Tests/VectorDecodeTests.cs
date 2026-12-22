@@ -160,6 +160,46 @@ public sealed class VectorDecodeTests : IDisposable
     public void ActiveContentAndExternalResourcePathsAreBlocked(string content)
         => Assert.Equal(ImageDecodeFailure.Blocked, Assert.Throws<ImageDecodeException>(() => ImageDecoder.Decode(Write(Svg(content)), CancellationToken.None)).Failure);
 
+    [Theory]
+    [InlineData("inkscape")]
+    [InlineData("doctype")]
+    [InlineData("doctype-utf16")]
+    [InlineData("link")]
+    [InlineData("packet")]
+    public void DrawingProgramDocumentsRenderWithoutTheirEditorData(string program)
+    {
+        const string drawing = "<rect width='64' height='48' fill='red'/>";
+        const string type = "<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://127.0.0.1:9/never[read].dtd\">\n";
+        var content = program switch
+        {
+            "inkscape" => Svg("""
+                <sodipodi:namedview id='base' pagecolor='#ffffff'><inkscape:grid type='xygrid'/></sodipodi:namedview>
+                <defs><inkscape:path-effect id='effect' effect='spiro'/></defs>
+                <g inkscape:label='Layer 1' inkscape:groupmode='layer' sodipodi:onload='x'>
+                """ + drawing + "</g>", "width='64' height='48' inkscape:version='1.3' sodipodi:docname='a.svg' "
+                + "xmlns:inkscape='http://www.inkscape.org/namespaces/inkscape' xmlns:sodipodi='http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd'"),
+            "link" => Svg("<g id='top'><a xmlns:xlink='http://www.w3.org/1999/xlink' xlink:href='https://example.invalid/'>" + drawing
+                + "</a><a href='#top'><title>top</title></a></g>"),
+            "packet" => Svg("<metadata><?xpacket begin='' id='W5M0'?><x:xmpmeta xmlns:x='adobe:ns:meta/'/><?xpacket end='w'?></metadata>" + drawing),
+            _ => "<?xml version=\"1.0\"?>\n<!-- Generator -->\n" + type + Svg(drawing),
+        };
+        // The wrong extension also proves that the content is recognised as SVG.
+        var path = Write(content, "drawing.dat", program == "doctype-utf16" ? Encoding.Unicode : null);
+        using var image = ImageDecoder.Decode(path, CancellationToken.None);
+        Assert.Equal(ImageFileFormat.Svg, image.Format);
+        Assert.Equal(new ImagePixelSize(64, 48), image.Size);
+        Assert.Equal([255, 0, 0, 255], TestImages.Rgba(TestImages.CopyOut(image), 64, 32, 24));
+    }
+
+    [Theory]
+    [InlineData("<!DOCTYPE svg [<!ENTITY x 'text'>]>", "")]
+    [InlineData("<!-- <!DOCTYPE svg> --><!DOCTYPE svg PUBLIC 'a' 'b' [<!ATTLIST rect fill CDATA 'red'>]>", "")]
+    [InlineData("<!DOCTYPE svg PUBLIC 'a' 'b'>", "<text>&undeclared;</text>")]
+    [InlineData("<?xml-stylesheet href='http://127.0.0.1:9/a.css'?>", "")]
+    public void DeclarationsThatCouldChangeThePictureAreBlocked(string prolog, string content)
+        => Assert.Equal(ImageDecodeFailure.Blocked, Assert.Throws<ImageDecodeException>(()
+            => ImageDecoder.Decode(Write(prolog + Svg(content)), CancellationToken.None)).Failure);
+
     [Fact]
     public void ExternalFileAndHttpAreNeverFetched()
     {

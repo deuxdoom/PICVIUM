@@ -15,6 +15,7 @@ internal static class SvgSource
     internal const int MaxBytes = 16 << 20;
     internal const int MaxRasterDimension = 4096;
     private const string SvgNamespace = "http://www.w3.org/2000/svg";
+    private const string XlinkNamespace = "http://www.w3.org/1999/xlink";
     private static readonly HashSet<string> Elements = new(StringComparer.Ordinal)
     {
         "svg", "g", "defs", "symbol", "use", "path", "rect", "circle", "ellipse", "line", "polyline", "polygon",
@@ -40,13 +41,12 @@ internal static class SvgSource
         var bytes = ReadBounded(unzip ?? stream, token);
         try
         {
-            if (bytes.AsSpan().IndexOf("<!DOCTYPE"u8) >= 0
-                || bytes.AsSpan().IndexOf(Encoding.Unicode.GetBytes("<!DOCTYPE")) >= 0
-                || bytes.AsSpan().IndexOf(Encoding.BigEndianUnicode.GetBytes("<!DOCTYPE")) >= 0) throw Blocked();
+            CheckDocumentTypes(bytes);
             using var input = new MemoryStream(bytes, writable: false);
             var settings = new XmlReaderSettings
             {
-                DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null, MaxCharactersInDocument = MaxBytes,
+                // A plain document type is skipped, never read: no entity is declared and no address is opened.
+                DtdProcessing = DtdProcessing.Ignore, XmlResolver = null, MaxCharactersInDocument = MaxBytes,
             };
             using (var guard = XmlReader.Create(input, settings))
             {
@@ -55,7 +55,7 @@ internal static class SvgSource
                 {
                     token.ThrowIfCancellationRequested();
                     if (guard.Depth > 128 || ++nodes > 100_000) throw TooLarge();
-                    if (guard.NodeType == XmlNodeType.ProcessingInstruction) throw Blocked();
+                    if (guard.NodeType == XmlNodeType.ProcessingInstruction && guard.Name == "xml-stylesheet") throw Blocked();
                 }
             }
             input.Position = 0;
@@ -64,19 +64,25 @@ internal static class SvgSource
             var root = document.Root;
             if (root is null || root.Name.LocalName != "svg" || root.Name.NamespaceName is not ("" or SvgNamespace))
                 throw new ImageDecodeException(ImageDecodeFailure.UnsupportedFormat, "The XML root is not SVG.");
-            if (document.DescendantNodes().OfType<XProcessingInstruction>().Any()) throw Blocked();
-            root.Descendants().Where(e => e.Name.LocalName == "metadata").ToList().ForEach(e => e.Remove());
+            // Editor data such as Inkscape's sodipodi:namedview or an XMP packet is never drawn.
+            document.DescendantNodes().OfType<XProcessingInstruction>().ToList().ForEach(p => p.Remove());
+            root.Descendants().Where(e => e.Name.LocalName == "metadata" || e.Name.NamespaceName is not ("" or SvgNamespace))
+                .ToList().ForEach(e => e.Remove());
             var count = 0;
             long embeddedPixels = 0;
             foreach (var element in root.DescendantsAndSelf())
             {
                 token.ThrowIfCancellationRequested();
                 if (++count > 100_000 || element.Ancestors().Take(129).Count() > 128) throw TooLarge();
-                if (element.Name.NamespaceName is not ("" or SvgNamespace) || !Elements.Contains(element.Name.LocalName)) throw Blocked();
+                if (!Elements.Contains(element.Name.LocalName)) throw Blocked();
                 // The bundled RSVG renderer silently omits textPath. Do not report a partial picture as a successful decode.
                 if (element.Name.LocalName == "textPath")
                     throw new ImageDecodeException(ImageDecodeFailure.UnsupportedFormat, "SVG text on a path is not supported by the renderer.");
                 if (element.Name.NamespaceName == "") element.Name = XName.Get(element.Name.LocalName, SvgNamespace);
+                // A link target is never followed or drawn, so only its content stays.
+                element.Attributes().Where(a => !a.IsNamespaceDeclaration
+                    && (a.Name.NamespaceName is not ("" or XlinkNamespace) && a.Name.Namespace != XNamespace.Xml
+                        || a.Name.LocalName == "href" && element.Name.LocalName == "a")).ToList().ForEach(a => a.Remove());
                 foreach (var attribute in element.Attributes().Where(a => !a.IsNamespaceDeclaration))
                 {
                     var name = attribute.Name.LocalName;
@@ -87,11 +93,11 @@ internal static class SvgSource
                 if (element.Name.LocalName == "style") element.Value = Css(element.Value, dimensions: true);
             }
             // The shipped renderer needs SVG 1.1 XLink for embedded images. SVG 2 href has the same target semantics.
-            root.SetAttributeValue(XNamespace.Xmlns + "xlink", "http://www.w3.org/1999/xlink");
+            root.SetAttributeValue(XNamespace.Xmlns + "xlink", XlinkNamespace);
             foreach (var element in root.DescendantsAndSelf())
                 if (element.Attribute("href") is { } href)
                 {
-                    element.SetAttributeValue(XName.Get("href", "http://www.w3.org/1999/xlink"), href.Value);
+                    element.SetAttributeValue(XName.Get("href", XlinkNamespace), href.Value);
                     href.Remove();
                 }
             CheckExpansion(root);
@@ -106,6 +112,32 @@ internal static class SvgSource
                 "The SVG XML could not be read safely.", ex);
         }
         catch (RegexMatchTimeoutException ex) { throw new ImageDecodeException(ImageDecodeFailure.TooLarge, "SVG validation exceeded its limit.", ex); }
+    }
+
+    /// <summary>Allows only a plain document type (name and public or system identifier). An internal subset can
+    /// declare entities and attribute defaults, so skipping it could silently change the picture.</summary>
+    private static void CheckDocumentTypes(ReadOnlySpan<byte> bytes)
+    {
+        foreach (var encoding in new[] { Encoding.UTF8, Encoding.Unicode, Encoding.BigEndianUnicode })
+        {
+            var marker = encoding.GetBytes("<!DOCTYPE");
+            for (var rest = bytes; rest.IndexOf(marker) is >= 0 and var start;)
+            {
+                rest = rest[(start + marker.Length)..];
+                var text = encoding.GetString(rest[..Math.Min(rest.Length, 4096)]);
+                var quote = '\0';
+                var end = 0;
+                for (; end < text.Length; end++)
+                {
+                    var c = text[end];
+                    if (quote != '\0') { if (c == quote) quote = '\0'; }
+                    else if (c is '"' or '\'') quote = c;
+                    else if (c == '[') throw Blocked();
+                    else if (c == '>') break;
+                }
+                if (end == text.Length) throw Blocked();
+            }
+        }
     }
 
     private static byte[] ReadBounded(Stream stream, CancellationToken token)

@@ -19,19 +19,18 @@ internal static class AnnotationFonts
             for(DirectoryInfo? current=new(directory);current is not null;current=current.Parent)
                 if(current.Exists && current.Attributes.HasFlag(FileAttributes.ReparsePoint)) throw new IOException("The annotation font cache cannot use links.");
             Directory.CreateDirectory(directory); var path=Path.Combine(directory,"font-"+hash+".otf");
-            if(File.Exists(path))
+            bool Intact() { using var input=File.OpenRead(path); return input.Length==bytes.Length && Convert.ToHexString(SHA256.HashData(input))==hash; }
+            if(File.Exists(path) && File.GetAttributes(path).HasFlag(FileAttributes.ReparsePoint)) throw new IOException("The annotation font cache cannot use links.");
+            if(!File.Exists(path) || !Intact())
             {
-                if(File.GetAttributes(path).HasFlag(FileAttributes.ReparsePoint)) throw new IOException("The annotation font cache cannot use links.");
-                using var input=File.OpenRead(path); if(input.Length!=bytes.Length || Convert.ToHexString(SHA256.HashData(input))!=hash) throw new InvalidDataException("The annotation font cache is damaged.");
-            }
-            else
-            {
+                // A cut or changed cache file would otherwise make every later annotation fail; the bundled font replaces it.
+                File.Delete(path);
                 var temporary=Path.Combine(directory,"font-"+Guid.NewGuid().ToString("N")+".tmp");
                 try
                 {
                     using(var output=new FileStream(temporary,FileMode.CreateNew,FileAccess.Write,FileShare.None)) { output.Write(bytes); output.Flush(true); }
                     token.ThrowIfCancellationRequested();
-                    try { File.Move(temporary,path,false); } catch(IOException) when(File.Exists(path)) { using var input=File.OpenRead(path); if(Convert.ToHexString(SHA256.HashData(input))!=hash) throw; }
+                    try { File.Move(temporary,path,false); } catch(IOException) when(File.Exists(path)) { if(!Intact()) throw; }
                 }
                 finally { if(File.Exists(temporary)) File.Delete(temporary); }
             }
