@@ -46,6 +46,11 @@
 .hero .button { min-height: 52px; }
 .hero .primary { background: #e6edf2; color: #18232e; box-shadow: 0 6px 24px #0002; }
 .hero .primary:hover { background: #fff; }
+.hero .support-coffee {
+  gap: 9px; padding: 10px 20px; color: #50341e; background: #fff3d9; border: 1px solid #eac58b;
+}
+.hero .support-coffee img { flex: none; }
+.hero .support-coffee:hover { background: #ffe9ba; }
 .hero-copy > * { animation: hero-arrive .9s var(--ease-out) both; }
 .hero-copy > :nth-child(2) { animation-delay: .06s; }
 .hero-copy > :nth-child(3) { animation-delay: .12s; }
