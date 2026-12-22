@@ -164,6 +164,10 @@
 .download-steps li { counter-increment: step; display: flex; align-items: baseline; gap: 13px; font-size: 13px; color: #d2dce8; padding-block: 8px; }
 .download-steps li:before { content: '0' counter(step); color: #85c8df; font-size: 10px; font-variant-numeric: tabular-nums; }
 .package-note { font-size: 11px; line-height: 1.8; color: #94a9be; }
+.manual-update {
+  margin-top: 18px; padding: 13px 15px; border: 1px solid #85c8df40; border-radius: 10px; background: #85c8df0d;
+  color: #d2dce8; font-size: 12.5px; line-height: 1.8;
+}
 .download-links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 20px; }
 .download-links a { font-size: 12px; padding-block: 8px; color: #bed6e9; text-underline-offset: 4px; }
 .download-links a:hover { text-decoration: underline; }
@@ -383,6 +387,7 @@
 [data-theme="light"] .package-meta,
 [data-theme="light"] .checksum { border-color: #9fb5c42b; }
 [data-theme="light"] .version-tag { color: #4d7b6a; border-color: #91b5a657; background: #deebe466; }
+[data-theme="light"] .manual-update { color: #445c70; border-color: #6c8ca166; background: #dce5ee66; }
 [data-theme="light"] .download-steps li { color: #445c70; }
 [data-theme="light"] .download-steps li:before { color: #6c8ca1; }
 [data-theme="light"] .download-links a { color: #456b84; }

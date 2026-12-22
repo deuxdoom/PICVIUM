@@ -60,7 +60,9 @@ PICVIUM은 사진·그래픽·카메라 RAW·벡터·문서 이미지를 한 창
 
 [앱 소스 코드](src)와 [테스트](tests)를 이 저장소에서 살펴볼 수 있습니다. 공식 실행 파일은 [GitHub 릴리스](https://github.com/deuxdoom/PICVIUM/releases)에서 받으세요.
 
-**[1.0.8](https://github.com/deuxdoom/PICVIUM/releases/tag/1.0.8) · 2026-12-22** · 탐색기에서 복사한 파일을 **Ctrl+V**로 열고 마우스 뒤로·앞으로 버튼으로 사진을 넘길 수 있습니다. 그림 프로그램에서 저장한 SVG를 더 폭넓게 열며, 동봉 글꼴을 줄여 설치 파일이 약 27MB 작아졌습니다. [다운로드](#usage)
+**[1.0.9](https://github.com/deuxdoom/PICVIUM/releases/tag/1.0.9) · 2026-12-22** · 앱 안에서 내려받은 업데이트가 적용되지 않던 문제를 고쳤습니다. 1.0.8 이하에서 자동 업데이트가 되지 않으면 [새 파일을 받아 덮어씌워 주세요](#manual-update). [다운로드](#usage)
+
+**[1.0.8](https://github.com/deuxdoom/PICVIUM/releases/tag/1.0.8) · 2026-12-22** · 탐색기에서 복사한 파일을 **Ctrl+V**로 열고 마우스 뒤로·앞으로 버튼으로 사진을 넘길 수 있습니다. 그림 프로그램에서 저장한 SVG를 더 폭넓게 열며, 동봉 글꼴을 줄여 설치 파일이 약 27MB 작아졌습니다.
 
 PICVIUM은 사진을 뜻하는 **PIC**과 한국어 **비움**에서 출발했습니다. 쌓인 사진을 돌아보고, 필요한 만큼 다듬으며 남기고 싶은 순간에 집중하도록 돕습니다.
 
@@ -182,10 +184,20 @@ PICVIUM은 사진을 뜻하는 **PIC**과 한국어 **비움**에서 출발했�
 
 ## 🚀 다운로드 및 실행
 
-**현재 공개 버전 1.0.8 · 2026-12-22 · Windows x64** · [전체 변경 기록](CHANGELOG.md)
+**현재 공개 버전 1.0.9 · 2026-12-22 · Windows x64** · [전체 변경 기록](CHANGELOG.md)
 
-1. 설치형은 `PICVIUM_v108_Setup.exe`를 실행합니다. 기본 위치는 `C:\Program Files\PICVIUM`이며 변경할 수 있습니다(관리자 권한 필요).
-2. 포터블은 `PICVIUM_v108_Portable.zip` 전체를 원하는 폴더에 풀고 `Picvium.exe`를 실행합니다.
+1. 설치형은 `PICVIUM_v109_Setup.exe`를 실행합니다. 기본 위치는 `C:\Program Files\PICVIUM`이며 변경할 수 있습니다(관리자 권한 필요).
+2. 포터블은 `PICVIUM_v109_Portable.zip` 전체를 원하는 폴더에 풀고 `Picvium.exe`를 실행합니다.
+
+<a id="manual-update"></a>
+
+> [!IMPORTANT]
+> **1.0.8 이하에서 자동 업데이트가 되지 않으면** 먼저 Picvium을 종료한 뒤, 사용하는 방식에 맞는 새 파일을 내려받아 덮어씌워 주세요. 설정은 유지됩니다.
+>
+> - **설치형** · 새 `PICVIUM_v109_Setup.exe`를 실행하고 설치 위치를 바꾸지 않은 채 그대로 설치합니다.
+> - **포터블** · 새 `PICVIUM_v109_Portable.zip`을 지금 사용하는 폴더에 풀고 같은 이름의 파일을 모두 덮어씁니다.
+>
+> 1.0.9부터는 **도움말 → 업데이트 확인**에서 바로 업데이트할 수 있습니다.
 
 최근 파일·폴더·대상 경로는 설정에 각각 최대 12개 저장되며 파일 메뉴에서 지울 수 있습니다. JPEG 방향 태그 회전은 확인 후 원본을 변경하며 방향 태그를 지원하는 앱에서 보입니다.
 
@@ -193,13 +205,13 @@ PICVIUM은 사진을 뜻하는 **PIC**과 한국어 **비움**에서 출발했�
 
 | 파일 | 크기(바이트) | SHA-256 |
 | --- | ---: | --- |
-| [PICVIUM_v108_Setup.exe](https://github.com/deuxdoom/PICVIUM/releases/download/1.0.8/PICVIUM_v108_Setup.exe) | 94,165,092 | `A4884D46F690D9023ED17D24871309C489D01EB7584EA757894B6DBB92207A18` |
-| [PICVIUM_v108_Portable.zip](https://github.com/deuxdoom/PICVIUM/releases/download/1.0.8/PICVIUM_v108_Portable.zip) | 114,454,837 | `CC74C0F143FC8EF187E5D2A7DD94863367470628C0056DEC740FD4ACAF64280A` |
+| [PICVIUM_v109_Setup.exe](https://github.com/deuxdoom/PICVIUM/releases/download/1.0.9/PICVIUM_v109_Setup.exe) | 94,166,472 | `7C087C43EF1913A72E88BA9F7F148CC7776F47B15EB0D0221ED8DF48B7D8B1CD` |
+| [PICVIUM_v109_Portable.zip](https://github.com/deuxdoom/PICVIUM/releases/download/1.0.9/PICVIUM_v109_Portable.zip) | 114,457,303 | `DDB52D2E30B60D8FF574AC49E24279CA93610DB24C89B17A55D9B7D8C0242614` |
 
-[릴리스 노트](https://github.com/deuxdoom/PICVIUM/releases/tag/1.0.8) · [SHA256SUMS.txt](https://github.com/deuxdoom/PICVIUM/releases/download/1.0.8/SHA256SUMS.txt)
+[릴리스 노트](https://github.com/deuxdoom/PICVIUM/releases/tag/1.0.9) · [SHA256SUMS.txt](https://github.com/deuxdoom/PICVIUM/releases/download/1.0.9/SHA256SUMS.txt)
 
 ```powershell
-Get-FileHash PICVIUM_v108_Setup.exe, PICVIUM_v108_Portable.zip -Algorithm SHA256
+Get-FileHash PICVIUM_v109_Setup.exe, PICVIUM_v109_Portable.zip -Algorithm SHA256
 ```
 
 <a id="folders"></a>

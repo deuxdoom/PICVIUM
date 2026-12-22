@@ -3,9 +3,12 @@
 All notable changes to PICVIUM releases are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [1.0.9] - 배포 예정
+## [1.0.9] - 2026-12-22
 
-1.0.8 이하 버전에는 아래 업데이트 문제가 남아 있어 앱 안에서 이 버전으로 넘어올 수 없습니다. 새 버전을 직접 내려받아 설치하거나 기존 폴더에 덮어쓰면 설정이 그대로 유지됩니다.
+1.0.8 이하 버전에는 아래 업데이트 문제가 남아 있습니다. 자동 업데이트가 되지 않으면 Picvium을 종료하고 새 파일을 내려받아 덮어씌워 주세요. 설정은 유지됩니다.
+
+- **설치형** · `PICVIUM_v109_Setup.exe`를 실행하고 기존 설치 위치에 그대로 설치합니다.
+- **포터블** · `PICVIUM_v109_Portable.zip`을 사용하던 폴더에 풀고 같은 이름의 파일을 모두 덮어씁니다.
 
 ### Changed
 
