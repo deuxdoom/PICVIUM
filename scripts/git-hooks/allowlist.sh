@@ -12,5 +12,5 @@ rejected_paths() {
   # Pass the regular expressions verbatim, including literal dots.
   export PICVIUM_ALLOW PICVIUM_PRIVATE
   awk 'BEGIN { allowed = ENVIRON["PICVIUM_ALLOW"]; blocked = tolower(ENVIRON["PICVIUM_PRIVATE"]) }
-       $0 !~ allowed || tolower($0) ~ blocked'
+       NF && ($0 !~ allowed || tolower($0) ~ blocked)'
 }
