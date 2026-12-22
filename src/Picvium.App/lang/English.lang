@@ -514,6 +514,7 @@
     "update.recovery": "Update recovery is required. Check the retained update files and logs: {0}",
     "update.notice": "Version {0} is available. Open Help → Check for updates to install it.",
     "update.launchFailed": "Could not start the update: {0}",
+    "update.notApplied": "The update was not applied. Finish the current work, close other windows and try again from Help → Check for updates.",
     "editor.open": "Edit mode",
     "editor.title": "Image editor",
     "editor.tools": "Editing tools",

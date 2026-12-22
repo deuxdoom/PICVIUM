@@ -52,24 +52,36 @@ public partial class MainWindow
         var canInstall = await Task.Run(() => WindowsUpdateHost.CanInstall(AppContext.BaseDirectory));
         if (_windowClosed) return;
         using var client = new UpdateClient();
-        var dialog = _updateWindow = new UpdateWindow(WindowsUpdateHost.CurrentVersion, canInstall,
+        await OfferUpdateAsync(new UpdateWindow(WindowsUpdateHost.CurrentVersion, canInstall,
             token => client.CheckAsync(WindowsUpdateHost.CurrentVersion, token, WindowsUpdateHost.PackageKind(AppContext.BaseDirectory)),
-            (release, progress, token) => Task.Run(() => WindowsUpdateHost.PrepareAsync(AppContext.BaseDirectory, release, progress, token), token), _availableUpdate);
+            (release, progress, token) => Task.Run(() => WindowsUpdateHost.PrepareAsync(AppContext.BaseDirectory, release, progress, token), token), _availableUpdate),
+            async plan => await Task.Run(() => WindowsUpdateHost.LaunchHelperAsync(plan)));
+    }
+
+    /// <summary>Shows the offer and, once accepted, hands the verified package to <paramref name="launch"/> and closes the viewer.</summary>
+    internal async Task OfferUpdateAsync(UpdateWindow dialog, Func<UpdatePlan, Task<IDisposable>> launch)
+    {
+        _updateWindow = dialog;
         UpdatePlan? plan;
         try { plan = await dialog.ShowDialog<UpdatePlan?>(this); }
         finally { _updateWindow = null; }
         if (plan is null) return;
+        // A dialog answers from inside its Closed event, while it is still one of our owned windows. After a real click the
+        // code below would run right there and mistake the closing offer for another open window, so let it finish first.
+        await Task.Yield();
         var helperStarted = false;
         try
         {
-            if (_windowClosed || _saveRequest is not null || _editorOpening || OwnedWindows.Count > 0) return;
+            if (_windowClosed) return;
+            if (_saveRequest is not null || _editorOpening || OwnedWindows.Count > 0) { ShowStatus(L.T("update.notApplied")); return; }
             // Use the viewer's real Save/Discard/Cancel path before even starting a waiting helper.
-            if (!await ConfirmQuickTransitionAsync() || _windowClosed) return;
+            if (!await ConfirmQuickTransitionAsync()) { ShowStatus(L.T("update.notApplied")); return; }
+            if (_windowClosed) return;
             CaptureWindowPreferences();
             if (_preferencesCanSave && _preferencesDirty && !await PersistPreferencesAsync()) return;
             try
             {
-                using var helper = await Task.Run(() => WindowsUpdateHost.LaunchHelperAsync(plan));
+                using var helper = await launch(plan);
                 helperStarted = true;
                 // Consent is written only on actual Closed, after every Closing handler has accepted the shutdown.
                 Closed += ApproveUpdateExit;

@@ -3,6 +3,20 @@
 All notable changes to PICVIUM releases are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.9] - 배포 예정
+
+1.0.8 이하 버전에는 아래 업데이트 문제가 남아 있어 앱 안에서 이 버전으로 넘어올 수 없습니다. 새 버전을 직접 내려받아 설치하거나 기존 폴더에 덮어쓰면 설정이 그대로 유지됩니다.
+
+### Changed
+
+- 업데이트를 적용하지 못하면 이전 버전에 남아 있다는 사실과 다시 시도하는 방법을 뷰어에 안내합니다.
+
+### Fixed
+
+- 업데이트를 내려받고 마우스로 **재시작하여 적용**을 눌러도 프로그램이 다시 시작되지 않고 받은 파일만 지워지던 문제를 고쳤습니다. 설치 버전의 **종료 후 설치 프로그램 열기**에도 같은 수정을 적용했습니다.
+
+---
+
 ## [1.0.8] - 2026-12-22
 
 ### Added

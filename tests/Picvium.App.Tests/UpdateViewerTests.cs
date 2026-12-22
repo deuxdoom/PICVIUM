@@ -132,6 +132,67 @@ public sealed class UpdateViewerTests
         return 0;
     });
 
+    private static async Task<(MainWindow Owner, UpdatePlan Plan, Task Flow)> AcceptWithTheMouse(string folder, Func<UpdatePlan, Task<IDisposable>> launch, Action<MainWindow>? beforeAccepting = null)
+    {
+        var release = Release();
+        var plan = new UpdatePlan(folder, Path.Combine(folder, ".picvium-update", Guid.NewGuid().ToString("N")), "1.0.2", release, 1, 1, Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(plan.Workspace);
+        var owner = ViewerUi.Show();
+        var dialog = new UpdateWindow(new(1, 0, 2), true, _ => throw new InvalidOperationException(), (_, _, _) => Task.FromResult(plan), release);
+        // Avalonia handles every input event at Send priority. A clicked menu command therefore waits on the same context the
+        // clicked button closes the dialog on, and the viewer continues in the middle of that close. A flow started at any
+        // other priority (from this test, or through UI Automation) continues later and never meets the closing dialog.
+        Task flow = Task.CompletedTask;
+        await Dispatcher.UIThread.InvokeAsync(() => { flow = owner.OfferUpdateAsync(dialog, launch); }, DispatcherPriority.Send);
+        await ViewerUi.Until(() => Find<TextBlock>(dialog, "UpdateStatus").Text == L.T("update.available")); await ViewerUi.Settle();
+        ViewerUi.Click(Find<Button>(dialog, "UpdatePrimary"));
+        await ViewerUi.Until(() => Find<TextBlock>(dialog, "UpdateStatus").Text == L.T("update.ready")); await ViewerUi.Settle();
+        beforeAccepting?.Invoke(owner);
+        ViewerUi.Click(Find<Button>(dialog, "UpdatePrimary"));
+        return (owner, plan, flow);
+    }
+
+    [Fact]
+    public Task ClickingRestartStartsTheHelperAndClosesTheViewer() => ViewerUi.Run(async () =>
+    {
+        var folder = Directory.CreateTempSubdirectory("picvium-update-apply-").FullName; var launched = new List<UpdatePlan>();
+        try
+        {
+            var (owner, plan, flow) = await AcceptWithTheMouse(folder, p => { launched.Add(p); return Task.FromResult<IDisposable>(new MemoryStream()); });
+            await flow.WaitAsync(TimeSpan.FromSeconds(3));
+            Assert.Same(plan, Assert.Single(launched));
+            Assert.False(owner.IsVisible);
+            Assert.True(Directory.Exists(plan.Workspace)); // the waiting helper still needs the verified package
+        }
+        finally { Directory.Delete(folder, true); }
+        return 0;
+    });
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public Task AnUpdateThatIsNotAppliedSaysSoAndKeepsTheViewer(bool launchFails) => ViewerUi.Run(async () =>
+    {
+        var folder = Directory.CreateTempSubdirectory("picvium-update-blocked-").FullName; MainWindow? owner = null;
+        try
+        {
+            (owner, var plan, var flow) = await AcceptWithTheMouse(folder,
+                _ => launchFails ? Task.FromException<IDisposable>(new IOException("blocked")) : throw new InvalidOperationException("must not launch"),
+                launchFails ? null : o => new Window { Width = 200, Height = 100 }.Show(o));
+            await flow.WaitAsync(TimeSpan.FromSeconds(3));
+            Assert.True(owner.IsVisible);
+            Assert.True(ViewerUi.Control<Control>(owner, "StatusBanner").IsVisible);
+            Assert.Equal(launchFails ? L.F("update.launchFailed", "blocked") : L.T("update.notApplied"), ViewerUi.Control<TextBlock>(owner, "StatusText").Text);
+            Assert.False(Directory.Exists(plan.Workspace));
+        }
+        finally
+        {
+            foreach (var child in owner?.OwnedWindows.ToArray() ?? []) child.Close();
+            owner?.Close(); Directory.Delete(folder, true);
+        }
+        return 0;
+    });
+
     private static void AssertLayout(Window dialog, string context)
     {
         Dispatcher.UIThread.RunJobs();

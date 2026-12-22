@@ -514,6 +514,7 @@
     "update.recovery": "更新需要恢复。请检查保留的更新文件和日志：{0}",
     "update.notice": "版本{0}已发布。请打开帮助 → 检查更新进行安装。",
     "update.launchFailed": "无法启动更新：{0}",
+    "update.notApplied": "未应用更新。请完成当前操作并关闭其他窗口，然后通过帮助 → 检查更新重试。",
     "editor.open": "编辑模式",
     "editor.title": "图像编辑",
     "editor.tools": "编辑工具",

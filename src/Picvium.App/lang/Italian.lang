@@ -514,6 +514,7 @@
     "update.recovery": "È necessario ripristinare l’aggiornamento. Controllare i file e i registri conservati: {0}",
     "update.notice": "È disponibile la versione {0}. Apri Aiuto → Controlla aggiornamenti per installarla.",
     "update.launchFailed": "Impossibile avviare l’aggiornamento: {0}",
+    "update.notApplied": "L’aggiornamento non è stato applicato. Termina il lavoro in corso, chiudi le altre finestre e riprova da Aiuto → Controlla aggiornamenti.",
     "editor.open": "Modalità modifica",
     "editor.title": "Editor immagini",
     "editor.tools": "Strumenti di modifica",

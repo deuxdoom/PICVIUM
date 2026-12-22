@@ -514,6 +514,7 @@
     "update.recovery": "更新需要復原。請檢查保留的更新檔案和記錄：{0}",
     "update.notice": "版本{0}已發佈。請開啟說明 → 檢查更新以安裝。",
     "update.launchFailed": "無法啟動更新：{0}",
+    "update.notApplied": "未套用更新。請完成目前的操作並關閉其他視窗，然後從說明 → 檢查更新重試。",
     "editor.open": "編輯模式",
     "editor.title": "影像編輯",
     "editor.tools": "編輯工具",

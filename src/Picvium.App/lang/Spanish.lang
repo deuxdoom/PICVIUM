@@ -514,6 +514,7 @@
     "update.recovery": "Se requiere recuperar la actualización. Revise los archivos y registros conservados: {0}",
     "update.notice": "La versión {0} está disponible. Abra Ayuda → Buscar actualizaciones para instalarla.",
     "update.launchFailed": "No se pudo iniciar la actualización: {0}",
+    "update.notApplied": "La actualización no se aplicó. Termine el trabajo en curso, cierre las demás ventanas y vuelva a intentarlo en Ayuda → Buscar actualizaciones.",
     "editor.open": "Modo de edición",
     "editor.title": "Editor de imágenes",
     "editor.tools": "Herramientas",

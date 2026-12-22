@@ -514,6 +514,7 @@
     "update.recovery": "La mise à jour doit être récupérée. Consultez les fichiers et journaux conservés : {0}",
     "update.notice": "La version {0} est disponible. Ouvrez Aide → Rechercher des mises à jour pour l’installer.",
     "update.launchFailed": "Impossible de démarrer la mise à jour : {0}",
+    "update.notApplied": "La mise à jour n’a pas été appliquée. Terminez le travail en cours, fermez les autres fenêtres, puis réessayez depuis Aide → Rechercher des mises à jour.",
     "editor.open": "Mode édition",
     "editor.title": "Éditeur d’images",
     "editor.tools": "Outils de retouche",
